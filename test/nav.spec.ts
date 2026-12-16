@@ -17,7 +17,7 @@ describe('arrow routes', () => {
   })
 
   it('heads straight for the target when nothing is in the way', () => {
-    expect(nextWaypoint({ x: 100, z: 114 }, counter)).toEqual(counter)
+    expect(nextWaypoint({ x: 90, z: 116 }, counter)).toEqual(counter)
     expect(nextWaypoint(lawn, { x: 96, z: 30 })).toEqual({ x: 96, z: 30 }) // down the main path, between the front pens (4 Dec)
     expect(route(spawn, lawn)).toEqual([spawn, lawn])
   })
@@ -72,6 +72,28 @@ describe('sanctuary pens', () => {
     for (const p of site.sanctuaries!) {
       const out = outOfPens({ x: p.x + 1, z: p.z })
       expect(penRects(0).some((r) => within(out, r))).toBe(false)
+    }
+  })
+})
+
+describe('the arrows and the props', () => {
+  const { drawnRoute, pathClear } = require('../shared/nav') as typeof import('../shared/nav')
+  const { site } = require('../shared/layout') as typeof import('../shared/layout')
+  it('go round the feedback box', () => {
+    const { x, z } = site.lectern
+    for (const [a, b] of [[{ x: x - 5, z }, { x: x + 5, z }], [{ x, z: z - 5 }, { x, z: z + 5 }]]) {
+      const path = drawnRoute(a, b)
+      expect(path.length).toBeGreaterThan(2)
+      expect(pathClear(path, [a, b])).toBe(true)
+    }
+  })
+  it('go round every courtyard podium', () => {
+    for (const [x, z] of site.podiums) {
+      const a = { x, z: z - 3.6 }
+      const b = { x, z: z + 3.6 }
+      const path = drawnRoute(a, b)
+      expect(path.length).toBeGreaterThan(2)
+      expect(pathClear(path, [a, b])).toBe(true)
     }
   })
 })

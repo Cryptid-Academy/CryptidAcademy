@@ -42,6 +42,36 @@ const allWalls: Rect[] = [...(site.nav?.walls ?? []), ...presentRects] // built 
 const walls = (): Rect[] => allWalls
 const grow = (r: Rect, m: number): Rect => [r[0] - m, r[1] - m, r[2] + m, r[3] + m]
 
+// Everything else you can bump into (KJ, 16 Dec: the arrows ran through the feedback box and the courtyard podiums): layout.json's
+// solids and benches, and the props that bring their own collider. Sizes are those colliders', as world-aligned boxes. They are
+// given less room than a wall, or the gaps between them would close.
+const PROP_CLEAR_M = 0.6
+const box = (at: Pt | undefined, halfX: number, halfZ: number): Rect[] => (at ? [[at.x - halfX, at.z - halfZ, at.x + halfX, at.z + halfZ]] : [])
+function benches(): Rect[] {
+  const out: Rect[] = []
+  for (const seat of site.seats ?? []) {
+    if (seat.kind !== 'bench') continue
+    const r = box(seat, 0.7, 0.6)[0]
+    const last = out[out.length - 1]
+    if (last && r[0] <= last[2] + 0.2 && r[1] === last[1]) last[2] = r[2] // a pair side by side is one obstacle
+    else out.push(r)
+  }
+  return out
+}
+const inside = (a: Rect, b: Rect) => a[0] >= b[0] && a[1] >= b[1] && a[2] <= b[2] && a[3] <= b[3]
+export const propRects: Rect[] = [
+  ...(site.solids ?? []).map(([x0, z0, x1, z1]): Rect => [x0, z0, x1, z1]),
+  ...benches(),
+  ...site.podiums.flatMap(([x, z]) => box({ x, z }, 1.65, 1.65)), // plinth, stone step and plaque
+  ...box(site.lectern, 1.2, 1.2), // the feedback postbox
+  ...box(site.teaUrn, 1.1, 1.1),
+  ...box(site.phone, 0.5, 0.5),
+  ...box(site.firstsBook, 0.8, 0.8),
+  ...box(site.deansShelf, 0.85, 0.7),
+  ...box(site.upgrades, 0.8, 2.7),
+  ...[site.noticeboard, site.commissionsBoard].flatMap((b) => box(b, 1.75, 1.75)) // 4.8 m boards turned 45 degrees
+].filter((r) => !(site.nav?.walls ?? []).some((w) => inside(r, grow(w, 0.3)))) // what a wall already covers adds nothing
+
 // Under the Academy's roof: only the north hall is. The courtyard between the wings is a room to walk through but open to the sky.
 export const underRoof = (p: Pt) => roomAt(p) === 'north'
 
@@ -67,6 +97,7 @@ function inTheWay(ends: Pt[]): Rect[] {
     if (m !== undefined) out.push(grow(r, m))
   }
   for (const r of walls()) add(r, WALL_CLEAR_M)
+  for (const r of propRects) add(r, PROP_CLEAR_M)
   for (const r of penRects(0)) add(r, PEN_CLEAR_M)
   return out
 }
@@ -76,13 +107,14 @@ function inTheWay(ends: Pt[]): Rect[] {
 let graph: { points: Pt[]; sees: number[][] } | null = null
 function turningGraph() {
   if (graph) return graph
-  const solid = [...walls(), ...penRects(0)]
+  const solid = [...walls(), ...propRects, ...penRects(0)]
   const around = (r: Rect, m: number) => {
     const [x0, z0, x1, z1] = grow(r, m + CORNER_M)
     return [{ x: x0, z: z0 }, { x: x1, z: z0 }, { x: x1, z: z1 }, { x: x0, z: z1 }]
   }
   const all: Pt[] = []
   for (const r of walls()) all.push(...around(r, WALL_CLEAR_M))
+  for (const r of propRects) all.push(...around(r, PROP_CLEAR_M))
   for (const r of penRects(0)) all.push(...around(r, PEN_CLEAR_M))
   const points = all.filter((p) => !solid.some((r) => within(p, grow(r, TIGHT_M))))
   const blocks = inTheWay([])
@@ -158,7 +190,7 @@ const SAMPLE_M = 0.3
 // A place an arrow may lie: not in a wall, nor in a pen other than one the walk starts or ends in.
 export function clearAt(p: Pt, ends: Pt[]): boolean {
   const open = (r: Rect, skin: number) => !within(p, grow(r, skin)) || ends.some((e) => within(e, grow(r, skin)))
-  return walls().every((r) => open(r, SKIN_M)) && penRects(0).every((r) => open(r, PEN_SKIN_M))
+  return walls().every((r) => open(r, SKIN_M)) && propRects.every((r) => open(r, SKIN_M)) && penRects(0).every((r) => open(r, PEN_SKIN_M))
 }
 
 // Whether a drawn line stays in the clear all the way.

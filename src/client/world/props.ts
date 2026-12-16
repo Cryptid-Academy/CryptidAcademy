@@ -487,8 +487,9 @@ export function initProps() {
         title: text(1.65, 3.6, TextAlignMode.TAM_MIDDLE_CENTER),
         sub: text(1.25, 1.6, TextAlignMode.TAM_MIDDLE_CENTER),
         first: text(0.95, 2.7, TextAlignMode.TAM_TOP_CENTER),
-        rest: text(0.4, 2.2, TextAlignMode.TAM_TOP_CENTER),
-        you: text(-2.55, 2.0, TextAlignMode.TAM_MIDDLE_CENTER) // under ten rows, with room for a wrapped name
+        // One line of text each, so the space between them is ours to set (KJ, 16 Dec: 15 names, spaced out).
+        rest: Array.from({ length: ROWS_SHOWN - 1 }, (_, i) => text(0.27 - i * ROW_PITCH, 2.2, TextAlignMode.TAM_MIDDLE_CENTER)),
+        you: text(-4.2, 2.0, TextAlignMode.TAM_MIDDLE_CENTER)
       })
     })
     refreshLeaderboard()
@@ -514,9 +515,12 @@ export function refreshQuestBoard() {
   if (TextShape.get(questText).text !== text) TextShape.getMutable(questText).text = text
 }
 
-type BoardPanel = { board: (typeof BOARDS)[number]; title: Entity; sub: Entity; first: Entity; rest: Entity; you: Entity }
+type BoardPanel = { board: (typeof BOARDS)[number]; title: Entity; sub: Entity; first: Entity; rest: Entity[]; you: Entity }
 const panels: BoardPanel[] = []
 const LEADERS_SHOWN = 40
+const ROWS_SHOWN = 15
+const ROW_PITCH = 0.3
+const ROW_NAME_MAX = 20 // a longer name is cut short: a wrapped one would print over the row below
 const BOARD_TEXT_W = 4.0 // metres of each green cloth the lettering may use
 const shortName = (l: Leader) => l.name || `${l.address.slice(0, 6)}...${l.address.slice(-4)}`
 const ordinal = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] ?? 'th')}`
@@ -532,19 +536,23 @@ function drawBoard({ board, title, sub, first, rest, you }: BoardPanel) {
   const list = client.leaders
   if (list === null) {
     set(first, 'Records unavailable just now.')
-    set(rest, '')
+    for (const e of rest) set(e, '')
     set(you, '')
     return
   }
-  const rows = boardRows(list, board, 10)
+  const rows = boardRows(list, board, ROWS_SHOWN)
   if (rows.length === 0) {
     set(first, 'Nobody yet. Be the first.')
-    set(rest, '')
   } else {
     set(first, `1.  ${shortName(rows[0])}   ${board.say(rows[0])}`)
-    set(rest, rows.slice(1).map((l, i) => `${i + 2}. ${shortName(l)}, ${board.say(l)}`).join('\n'))
   }
-  // Your own standing, always (even outside the top ten).
+  rest.forEach((e, i) => {
+    const l = rows[i + 1]
+    if (!l) return set(e, '')
+    const name = shortName(l)
+    set(e, `${i + 2}. ${name.length > ROW_NAME_MAX ? `${name.slice(0, ROW_NAME_MAX - 1)}…` : name}, ${board.say(l)}`)
+  })
+  // Your own standing, always (even outside the list).
   const rec = client.record
   const mine = rec ? list.find((l) => l.address.toLowerCase() === rec.address.toLowerCase()) : undefined
   const place = mine ? boardRows(list, board, LEADERS_SHOWN).findIndex((l) => l.address === mine.address) : -1

@@ -1895,7 +1895,7 @@ export function initServer() {
   room.onMessage('walkResident', (d, c) => c && handleIntent(c.from, { type: 'walkResident', residentId: d.residentId }))
   room.onMessage('release', (d, c) => c && handleIntent(c.from, { type: 'release', residentId: d.residentId }))
   room.onMessage('snap', (d, c) => c && handleIntent(c.from, { type: 'snap', residentId: d.residentId, stars: d.stars }))
-  room.onMessage('saveSettings', (d, c) => c && handleIntent(c.from, { type: 'saveSettings', settings: { arrows: d.arrows, music: d.music, sfx: d.sfx, ambience: d.ambience, arrowsAsked: d.arrowsAsked, introSeen: d.introSeen, uiSize: d.uiSize } }))
+  room.onMessage('saveSettings', (d, c) => c && handleIntent(c.from, { type: 'saveSettings', settings: { arrows: d.arrows, music: d.music, sfx: d.sfx, ambience: d.ambience, arrowsAsked: d.arrowsAsked, introSeen: d.introSeen, hideNametags: d.hideNametags, uiSize: d.uiSize } }))
   room.onMessage('adminResetGoals', (d, c) => c && resetGoals(c.from, d.address))
   room.onMessage('adminResetQuests', (d, c) => c && resetQuests(c.from, d.address))
   room.onMessage('adminResetGuide', (d, c) => c && resetGuide(c.from, d.address))

@@ -226,7 +226,7 @@ function sendToServer(intent: InstantIntent) {
     case 'drink':
       return room.send('drink', { dummy: true })
     case 'saveSettings':
-      return room.send('saveSettings', { ...intent.settings, arrowsAsked: intent.settings.arrowsAsked === true, introSeen: intent.settings.introSeen === true, uiSize: intent.settings.uiSize ?? DEFAULT_UI_SIZE })
+      return room.send('saveSettings', { ...intent.settings, arrowsAsked: intent.settings.arrowsAsked === true, introSeen: intent.settings.introSeen === true, hideNametags: intent.settings.hideNametags === true, uiSize: intent.settings.uiSize ?? DEFAULT_UI_SIZE })
     case 'drop':
       return room.send('drop', { itemId: intent.itemId, count: intent.count })
     case 'feed':

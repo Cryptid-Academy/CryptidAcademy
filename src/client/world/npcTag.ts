@@ -7,7 +7,7 @@
 import { AvatarAnchorPointType, AvatarAttach, AvatarShape, engine, Entity, Transform } from '@dcl/sdk/ecs'
 import { isMobile } from '@dcl/sdk/platform'
 import { Vector3 } from '@dcl/sdk/math'
-import { applyDistance, applyScale, buildPlate, destroyPlate, Plate, renderPlate } from '../plate'
+import { applyDistance, applyScale, buildPlate, destroyPlate, nametagsShown, Plate, renderPlate } from '../plate'
 import { shooting } from '../ui/camera'
 
 export const NPC_TAG_Y = 2.2 // above the head; keeper speech sits above this
@@ -37,7 +37,7 @@ function follow(dt: number) {
       if (Vector3.distance(was, next) > 0.001) Transform.getMutable(t.root).position = next
     }
     applyDistance(t, at)
-    applyScale(t, !t.hidden && !shooting() && at.y > -5) // a parked NPC is under the ground
+    applyScale(t, nametagsShown() && !t.hidden && !shooting() && at.y > -5) // a parked NPC is under the ground
   }
 }
 

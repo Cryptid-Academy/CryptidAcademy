@@ -54,7 +54,7 @@ export const Messages = {
   release: Schemas.Map({ residentId: Schemas.String }), // let a resident go
   snap: Schemas.Map({ residentId: Schemas.String, stars: Schemas.Int }), // an album polaroid of a resident
   admire: Schemas.Map({ owner: Schemas.String }), // admire another player's Sanctuary
-  saveSettings: Schemas.Map({ arrows: Schemas.Boolean, music: Schemas.Float, sfx: Schemas.Float, ambience: Schemas.Float, arrowsAsked: Schemas.Boolean, introSeen: Schemas.Boolean, uiSize: Schemas.Int }), // the Settings panel (arrowsAsked 13 Nov: deploy client and server together)
+  saveSettings: Schemas.Map({ arrows: Schemas.Boolean, music: Schemas.Float, sfx: Schemas.Float, ambience: Schemas.Float, arrowsAsked: Schemas.Boolean, introSeen: Schemas.Boolean, hideNametags: Schemas.Boolean, uiSize: Schemas.Int }), // the Settings panel (arrowsAsked 13 Nov: deploy client and server together)
   adminResetGoals: Schemas.Map({ address: Schemas.String }), // admin only, checked on the server: restart a player's goal track
   adminResetQuests: Schemas.Map({ address: Schemas.String }), // admin only: restart a player's quests this week (and drop them from this week's credits log)
   adminResetGuide: Schemas.Map({ address: Schemas.String }), // admin only: forget every creature and sample a player has seen (field guide back to new)

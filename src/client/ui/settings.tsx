@@ -30,9 +30,9 @@ function Choice(id: string, label: string, on: boolean, pick: () => void) {
   )
 }
 
-// Five rows must fit the page without a scroll bar (KJ, 17 Nov: the explorer's scroll bars are ugly and cannot be styled):
+// Six rows must fit the page without a scroll bar (KJ, 17 Nov: the explorer's scroll bars are ugly and cannot be styled):
 // the rows shrink to share the panel's body, never taller than their usual height.
-const ROWS = 5
+const ROWS = 6
 function rowHeight(usual: number): number {
   const canvasH = UiCanvasInformation.getOrNull(engine.RootEntity)?.height ?? 0
   if (canvasH <= 0) return usual
@@ -72,6 +72,7 @@ export function SettingsBoard() {
       {/* First, so a size too big for the screen can always be undone. */}
       {Row('UI size', ['S', 'M', 'L', 'XL'].map((label, i) => Choice(`setUi${i}`, label, (s.uiSize ?? DEFAULT_UI_SIZE) === i, () => save({ uiSize: i }))))}
       {Row('Goal arrows (after onboarding)', [Choice('setArrowsOn', 'On', s.arrows, () => save({ arrows: true, arrowsAsked: true })), Choice('setArrowsOff', 'Off', !s.arrows, () => save({ arrows: false, arrowsAsked: true }))])}
+      {Row('Nametags', [Choice('setTagsOn', 'On', !s.hideNametags, () => save({ hideNametags: false })), Choice('setTagsOff', 'Off', !!s.hideNametags, () => save({ hideNametags: true }))])}
       {Volume('Music', 'music')}
       {Volume('Sound effects', 'sfx')}
       {Volume('Forest sounds', 'ambience')}

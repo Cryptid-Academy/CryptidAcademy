@@ -58,6 +58,7 @@ import { offering, offeringTo, offerPending, onOfferSent, startOffer } from '../
 import { CreatureDef, ItemDef, PathDef, Rarity, Spawn, SpawnConfig } from '../../../shared/types'
 import { raining } from '../rain'
 import { showTitleCard } from '../ui/titlecard'
+import { nametagsShown } from '../plate'
 import { avatarName, avatarPosition, carrying, client, isUnlocked, latency, myPen, notify, oncePerTap, playerXZ, refuse, reportHere, sendIntent, serverNow } from '../state'
 import { highlightAt } from '../highlight'
 import { scentTrail } from '../scentWisps'
@@ -999,6 +1000,7 @@ function updateLabel(s: Slot, def: CreatureDef, spawn: Spawn, pose: Pose, me: XZ
             : 'It looks hungry'
   }
   if (photoButtonFor(s.anchor)) text = '' // the Photograph button is the one prompt
+  if (!nametagsShown()) tag = ''
   s.plate('')
   if (TextShape.get(s.label).text !== text) TextShape.getMutable(s.label).text = text
   const shown = TextShape.get(s.tag)

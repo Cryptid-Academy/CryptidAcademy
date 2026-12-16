@@ -2,6 +2,10 @@
 // so everyone reads the same on every device.
 import { Billboard, BillboardMode, engine, Entity, Material, MeshRenderer, TextShape, Transform } from '@dcl/sdk/ecs'
 import { Color4, Vector3 } from '@dcl/sdk/math'
+import { settingsOf } from '../../shared/settings'
+import { client } from './state'
+
+export const nametagsShown = () => !settingsOf(client.record).hideNametags
 
 // The Academy's UI theme (ui/kit.tsx): parchment plate, ink name, maroon title, gold rim
 const NAME_COLOR = Color4.create(0.17, 0.11, 0.07, 1) // INK

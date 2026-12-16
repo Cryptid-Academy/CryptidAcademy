@@ -488,7 +488,7 @@ export function initProps() {
         sub: text(1.25, 1.6, TextAlignMode.TAM_MIDDLE_CENTER),
         first: text(0.95, 2.7, TextAlignMode.TAM_TOP_CENTER),
         rest: text(0.4, 2.2, TextAlignMode.TAM_TOP_CENTER),
-        you: text(-1.2, 2.0, TextAlignMode.TAM_MIDDLE_CENTER)
+        you: text(-2.55, 2.0, TextAlignMode.TAM_MIDDLE_CENTER) // under ten rows, with room for a wrapped name
       })
     })
     refreshLeaderboard()
@@ -519,6 +519,7 @@ const panels: BoardPanel[] = []
 const LEADERS_SHOWN = 40
 const BOARD_TEXT_W = 4.0 // metres of each green cloth the lettering may use
 const shortName = (l: Leader) => l.name || `${l.address.slice(0, 6)}...${l.address.slice(-4)}`
+const ordinal = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] ?? 'th')}`
 const set = (e: Entity, text: string) => {
   if (TextShape.get(e).text !== text) TextShape.getMutable(e).text = text // unchanged text is not rewritten (audit, 15 Dec)
 }
@@ -535,7 +536,7 @@ function drawBoard({ board, title, sub, first, rest, you }: BoardPanel) {
     set(you, '')
     return
   }
-  const rows = boardRows(list, board, 5)
+  const rows = boardRows(list, board, 10)
   if (rows.length === 0) {
     set(first, 'Nobody yet. Be the first.')
     set(rest, '')
@@ -543,10 +544,10 @@ function drawBoard({ board, title, sub, first, rest, you }: BoardPanel) {
     set(first, `1.  ${shortName(rows[0])}   ${board.say(rows[0])}`)
     set(rest, rows.slice(1).map((l, i) => `${i + 2}. ${shortName(l)}, ${board.say(l)}`).join('\n'))
   }
-  // Your own standing, always (even outside the top five).
+  // Your own standing, always (even outside the top ten).
   const rec = client.record
   const mine = rec ? list.find((l) => l.address.toLowerCase() === rec.address.toLowerCase()) : undefined
   const place = mine ? boardRows(list, board, LEADERS_SHOWN).findIndex((l) => l.address === mine.address) : -1
   const own = rec ? board.stat({ ...(mine ?? { address: rec.address, name: null, title: '' }), points: scholarPoints(rec), ...scholarStats(rec) }) : 0
-  set(you, rec ? `You: ${own}${place >= 0 ? `  (${place + 1}${place === 0 ? 'st' : place === 1 ? 'nd' : place === 2 ? 'rd' : 'th'})` : ''}` : '')
+  set(you, rec ? `You: ${own}${place >= 0 ? `  (${ordinal(place + 1)})` : ''}` : '')
 }

@@ -19,6 +19,7 @@ import { site } from '../../../shared/layout'
 import { forSale } from '../../../shared/upgrades'
 import upgradesJson from '../../../shared/data/upgrades.json'
 import { CreatureDef, PenView, Resident } from '../../../shared/types'
+import { nametagsShown } from '../plate'
 import { client, myPen, oncePerTap, playerXZ, reportHere, sendIntent } from '../state'
 import { room } from '../../shared/messages'
 import { openLarder } from '../ui/larder'
@@ -308,7 +309,13 @@ function refreshPen(i: number, s: PenSlot, me: { x: number; z: number } | null) 
 // While it is taken the sitter turns to face you (stage below).
 let posing: { root: Entity; yaw: number } | null = null
 let staged = false
+let tagsShown = true
 function stage() {
+  if (nametagsShown() !== tagsShown) {
+    tagsShown = !tagsShown
+    const k = tagsShown ? 1 : 0
+    for (const s of slots) for (const f of s.figures) Transform.getMutable(f.tag).scale = Vector3.create(k, k, k)
+  }
   const on = shooting()
   if (!on) posing = null
   if (on === staged) return

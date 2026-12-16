@@ -8,7 +8,7 @@
 import { AvatarAnchorPointType, AvatarAttach, AvatarModifierArea, AvatarModifierType, engine, Entity, PlayerIdentityData, Transform } from '@dcl/sdk/ecs'
 import { Vector3 } from '@dcl/sdk/math'
 import { isMobile } from '@dcl/sdk/platform'
-import { applyDistance, applyScale, buildPlate, destroyPlate, Plate, renderPlate } from './plate'
+import { applyDistance, applyScale, buildPlate, destroyPlate, nametagsShown, Plate, renderPlate } from './plate'
 import { rankTitle } from '../../shared/ranks'
 import { avatarName, client } from './state'
 import { shooting } from './ui/camera'
@@ -52,7 +52,7 @@ function animate() {
       if (!at) t.position = Vector3.create(0, -100, 0)
       else if (t.position.x !== at.x || t.position.y !== y || t.position.z !== at.z) t.position = Vector3.create(at.x, y, at.z)
     }
-    applyScale(p, !shooting()) // nameplates stay out of photographs
+    applyScale(p, nametagsShown() && !shooting()) // nameplates stay out of photographs
   }
 }
 

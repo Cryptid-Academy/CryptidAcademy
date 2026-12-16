@@ -304,6 +304,7 @@ export interface PlayerSettings {
   ambience: number // the forest: wind, birds, ticks
   uiSize?: number // index into UI_SIZE_STEPS (shared/settings.ts): the player's own UI scale (13 Nov)
   introSeen?: boolean // watched (or skipped) the opening cutscene (17 Nov)
+  hideNametags?: boolean // the Settings panel: no names over players, NPCs or creatures (16 Dec)
   arrowsAsked?: boolean // answered the end-of-onboarding "keep the goal arrows?" question (13 Nov)
 }
 

@@ -19,6 +19,7 @@ export function cleanSettings(s: Partial<PlayerSettings>): PlayerSettings {
     sfx: vol(s.sfx, DEFAULT_SETTINGS.sfx),
     ambience: vol(s.ambience, DEFAULT_SETTINGS.ambience),
     ...(s.arrowsAsked === true ? { arrowsAsked: true } : {}),
+    ...(s.hideNametags === true ? { hideNametags: true } : {}),
     ...(s.introSeen === true ? { introSeen: true } : {}),
     ...(Number.isInteger(s.uiSize) && s.uiSize! >= 0 && s.uiSize! < UI_SIZE_STEPS.length && s.uiSize !== DEFAULT_UI_SIZE ? { uiSize: s.uiSize } : {})
   }

@@ -1,0 +1,946 @@
+{
+  "note": "KJ's University Grounds layout (11 Nov), in metres. x east, z north (the image's top). Rectangles are [x0, z0, x1, z1]. 12 Nov: the World grew to 9x9 parcels (144 m); the Academy kept its size and moved to the centre, the lawn grew 1.5x around it. 12 Nov (later): 12x12 (192 m, phones held their frame rate under the 12x12 load test); the Academy moved +24 m to stay central, the lawn and trails grew 4/3 about it. 13 Nov: environment = KJ's placeholder Academy model, exported from Blender in scene metres (it sits at the origin). walls true since the three props moved (checked: every desk, prop and the spawn is reachable from the lawn with the walls solid; the wings stay closed rooms). 13 Nov (later): quest board, leaderboard and feedback lectern moved by KJ in the Blender mock-up (CA_Layout_Mockup) out of the doorless wings: quest board on the hall's north wall, 4.8 x 3.6 m, centre 3.95 m up; leaderboard and lectern either side of the hall, turned to the spawn. Blender Z rotation = minus yawDeg (Blender turns counter-clockwise from above, Decentraland clockwise). yawDeg 180 on environment: Decentraland mirrors glTF X on import, so a Blender layout exported at the origin lands turned 180 degrees about it (outside the World here); the turn brings Blender (x, y) to scene (x, z). 16 Nov (KJ): the quest board moved outside onto the lawn, beside the main path just south of the entrance (east of the path), free-standing, turned to the doorway (yawDeg -45; as with the leaderboard, minus turns the face toward +x, so the face toward the Academy turns toward the door). 17 Nov (KJ): the Academy model is bigger (48 x 49 m, 15 m walls) and KJ moved the bait and library counters, quest board, leaderboard, feedback lectern and podiums in the Blender mock-up. The whole mock-up frame is the scene frame plus (99.14, 114.24) m (the old zone rects and pens sit at that offset), so environment.at shifts the model by (-99.14, -114.24) and every position below is the mock-up bbox centre minus that offset. The Academy is now a central open corridor (south end open to the lawn, podiums and spawn inside, quest board and lectern by its north end), a north room split at x 96 into the counter (west) and the library (east) with the leaderboard on its north wall, and four doorless wings. Quest board yaw = minus Blender rotZ; leaderboard is wall-mounted (y = centre height, w x h = its face). 17 Nov (KJ, later): quest board turned 180 degrees (yawDeg 45); the lawn grew 1.25x about its centre (96, 102) to 150 m (grounds [21,27,171,177]) so trails and paths clear the bigger Academy, the creature paths grew with it (exit points clamped inside the World), the wild rects follow the new lawn edge, and the Sanctuary pens moved 15 m east with the lawn edge. 27 Nov (KJ): eight pens round the sides and back of the Academy, evenly spaced (about 22.6 m) on a U 31 m either side of its centre and behind its north wall; filled from the south ends first. Creature paths west_copse, east_rise and north_glade moved out to pass round them. 27 Nov (later, KJ: quite a bit bigger): 14 x 14 m (was 9 x 9), the sides 25 m apart, the back row level. 27 Nov (KJ: the pens took up the lawn): the World grew to 14x14 parcels (224 m), one ring added all round, so it runs from -16 to 208 (base parcel unchanged, nothing near the Academy moved). The lawn grew 16 m each side to [5,11,187,193], creature paths, scholar routes and lawn spots spread with it (x1.213 about its centre), and the wilds moved out keeping their depth. 2 Dec (KJ): the leaderboard came forward (south) from z 124.76 to 124.45: its back was 23 cm inside the north room's interior wall face (z 124.59 in the building model, x 92.3 to 100.4). 14 Dec (KJ: pens must not overlap the cobblestones): the back row moved 3.5 m north (z 137.5, rails from 130.5; the paving in Grounds ends at 129.2). 4 Dec (KJ: the pens more prominent in the main shot, out of the way): the four filled first now line the main path south of the Academy, an avenue either side of it (inner edges 12 m off the path's centre, 5 m short of the ring path), so the approach shot frames them; the back row stays; the side pens are gone. south_meadow (paths.json) moved south of them. 4 Dec (KJ: the leaderboard data straight on the hanging cloths, no arrows): the three green banners on the north wall (building model, face z 124.59, each 4.48 m wide, centres x 91.53 / 96.75 / 101.97, straight bottom edge 6.45 m up, top 15.87) carry one board each, all at once; leaderboard.columns = those centres, y = the text block centre. 11 Dec (KJ: the text slightly left and down): columns re-centred on the monograms in KJ's new building (x 91.06 / 96.36 / 101.56, 0.44 m west), text block 0.5 m lower (y 7.8).",
+  "grounds": [
+    5.0,
+    11.0,
+    187.0,
+    193.0
+  ],
+  "zones": [
+    {
+      "name": "",
+      "rect": [
+        78.6,
+        107.4,
+        96,
+        124.8
+      ],
+      "color": "#6f6a45"
+    },
+    {
+      "name": "",
+      "rect": [
+        96,
+        107.4,
+        113.4,
+        124.8
+      ],
+      "color": "#6f6a45"
+    },
+    {
+      "name": "University building",
+      "rect": [
+        84.6,
+        76.3,
+        107.4,
+        107.4
+      ],
+      "color": "#a89a7c"
+    },
+    {
+      "name": "",
+      "rect": [
+        72,
+        76.2,
+        78,
+        125.4
+      ],
+      "color": "#5c5330"
+    },
+    {
+      "name": "",
+      "rect": [
+        78,
+        76.2,
+        84.6,
+        107.4
+      ],
+      "color": "#5c5330"
+    },
+    {
+      "name": "",
+      "rect": [
+        107.4,
+        76.2,
+        114,
+        107.4
+      ],
+      "color": "#5c5330"
+    },
+    {
+      "name": "",
+      "rect": [
+        114,
+        76.2,
+        120,
+        125.4
+      ],
+      "color": "#5c5330"
+    }
+  ],
+  "spawn": {
+    "x": 96,
+    "z": 94
+  },
+  "podiums": [
+    [
+      87.16,
+      94.72
+    ],
+    [
+      105.05,
+      94.64
+    ],
+    [
+      87.16,
+      82.77
+    ],
+    [
+      105.05,
+      82.69
+    ]
+  ],
+  "counter": {
+    "x": 85.2,
+    "z": 121.3
+  },
+  "library": {
+    "x": 96.36,
+    "z": 118.36
+  },
+  "phone": {
+    "x": 106.5,
+    "z": 123.6
+  },
+  "firstsBook": {
+    "x": 111.06,
+    "z": 124.1,
+    "yawDeg": 0
+  },
+  "deansShelf": {
+    "x": 101.6,
+    "z": 119.2,
+    "yawDeg": -35
+  },
+  "teaUrn": {
+    "x": 88.96,
+    "z": 123.06
+  },
+  "topScholar": {
+    "x": 87.16,
+    "z": 82.77,
+    "yawDeg": 90
+  },
+  "interiorLight": {
+    "x": 86,
+    "z": 115,
+    "y": 8,
+    "intensity": 300000,
+    "rangeM": 30,
+    "color": [
+      1,
+      0.88,
+      0.7
+    ]
+  },
+  "upgrades": {
+    "x": 115.8,
+    "z": 117
+  },
+  "extraLights": [
+    {
+      "x": 104.7,
+      "z": 116,
+      "y": 8,
+      "intensity": 200000,
+      "rangeM": 22,
+      "color": [
+        1,
+        0.88,
+        0.7
+      ]
+    },
+    {
+      "x": 74.6,
+      "z": 115,
+      "y": 1.3,
+      "intensity": 120000,
+      "rangeM": 14,
+      "color": [
+        1,
+        0.55,
+        0.2
+      ]
+    }
+  ],
+  "lamp": {
+    "x": 102,
+    "z": 68
+  },
+  "commissionsBoard": {
+    "x": 106.83,
+    "z": 101.5,
+    "yawDeg": 45,
+    "y": 2.4,
+    "w": 4.8,
+    "h": 3.8
+  },
+  "noticeboard": {
+    "x": 86.17,
+    "z": 101.5,
+    "yawDeg": -45,
+    "y": 2.4,
+    "w": 4.8,
+    "h": 3.8
+  },
+  "rooms": {
+    "counter": [
+      78.6,
+      107.4,
+      92,
+      124.8
+    ],
+    "library": [
+      92,
+      107.4,
+      113.4,
+      124.8
+    ]
+  },
+  "sanctuaries": [
+    {
+      "x": 77,
+      "z": 50,
+      "w": 14,
+      "d": 14
+    },
+    {
+      "x": 115,
+      "z": 50,
+      "w": 14,
+      "d": 14
+    },
+    {
+      "x": 59,
+      "z": 50,
+      "w": 14,
+      "d": 14
+    },
+    {
+      "x": 133,
+      "z": 50,
+      "w": 14,
+      "d": 14
+    },
+    {
+      "x": 62.5,
+      "z": 137.5,
+      "w": 14,
+      "d": 14
+    },
+    {
+      "x": 129.5,
+      "z": 137.5,
+      "w": 14,
+      "d": 14
+    },
+    {
+      "x": 84.7,
+      "z": 137.5,
+      "w": 14,
+      "d": 14
+    },
+    {
+      "x": 107.3,
+      "z": 137.5,
+      "w": 14,
+      "d": 14
+    }
+  ],
+  "leaderboard": {
+    "x": 96.36,
+    "z": 124.15,
+    "yawDeg": 0,
+    "y": 7.8,
+    "h": 2.93,
+    "columns": [
+      91.06,
+      96.36,
+      101.56
+    ]
+  },
+  "lectern": {"x": 88.0, "z": 88.7, "yawDeg": 56},
+  "forest": {
+    "spacingM": 20,
+    "seed": 11
+  },
+  "building": [
+    72,
+    76.2,
+    120,
+    125.4
+  ],
+  "environment": {
+    "src": "assets/scene/Models/light/CryptidAcademy_Building_v17.glb",
+    "walls": true,
+    "yawDeg": 180,
+    "at": {
+      "x": -99.14,
+      "z": -114.24
+    },
+    "extras": [
+      {
+        "src": "assets/scene/Models/light/CryptidAcademy_Interior_v19_512.glb", "cull": [72, 105, 121, 126],
+        "walls": false
+      },
+      {
+        "src": "assets/scene/Models/light/CryptidAcademy_Grounds_v5.glb",
+        "walls": false
+      },
+      {
+        "src": "assets/scene/Models/light/CryptidAcademy_XmasTree_2026_v2.glb",
+        "walls": true
+      }
+    ]
+  },
+  "nav": {
+    "walls": [
+      [
+        91.5,
+        99.8,
+        92.4,
+        100.7
+      ],
+      [
+        68.8,
+        77.7,
+        69.7,
+        78.7
+      ],
+      [
+        82.4,
+        86.1,
+        83.3,
+        87.1
+      ],
+      [
+        68.8,
+        127.9,
+        69.7,
+        128.8
+      ],
+      [
+        100.3,
+        99.8,
+        101.2,
+        100.8
+      ],
+      [
+        123.0,
+        77.8,
+        123.9,
+        78.7
+      ],
+      [
+        109.4,
+        86.2,
+        110.4,
+        87.1
+      ],
+      [
+        122.9,
+        127.9,
+        123.8,
+        128.9
+      ],
+      [
+        105.4,
+        104.7,
+        107.7,
+        107.2
+      ],
+      [
+        91.0,
+        77.9,
+        92.7,
+        79.6
+      ],
+      [
+        99.8,
+        77.9,
+        101.5,
+        79.6
+      ],
+      [
+        107.6,
+        69.5,
+        112.1,
+        74.0
+      ],
+      [
+        113,
+        78.9,
+        120.3,
+        79.6
+      ],
+      [
+        82.1,
+        84,
+        83.6,
+        85.5
+      ],
+      [
+        109,
+        84,
+        110.5,
+        85.5
+      ],
+      [
+        85.1,
+        99.4,
+        85.6,
+        99.95
+      ],
+      [
+        106.4,
+        99.4,
+        106.9,
+        99.95
+      ],
+      [
+        91.24,
+        105.69,
+        92.28,
+        106.74
+      ],
+      [
+        100.35,
+        105.69,
+        101.4,
+        106.74
+      ],
+      [
+        118.3,
+        109.2,
+        118.75,
+        124.7
+      ],
+      [
+        107.3,
+        122.7,
+        118.75,
+        124.7
+      ],
+      [
+        70.6,
+        79.8,
+        81,
+        107.9
+      ],
+      [
+        111.4,
+        79.8,
+        122.5,
+        107.9
+      ],
+      [
+        70.6,
+        107.9,
+        72.5,
+        126.2
+      ],
+      [
+        119.9,
+        107.9,
+        122.5,
+        126.2
+      ],
+      [
+        70.6,
+        124.6,
+        122.5,
+        126.2
+      ],
+      [
+        72.5,
+        107.4,
+        85.9,
+        107.9
+      ],
+      [
+        85.3,
+        105.2,
+        85.9,
+        107.4
+      ],
+      [
+        85.3,
+        104.8,
+        92.4,
+        105.7
+      ],
+      [
+        91.7,
+        99.6,
+        92.5,
+        105.7
+      ],
+      [
+        106.6,
+        107.4,
+        119.9,
+        107.9
+      ],
+      [
+        106.6,
+        105.2,
+        107.2,
+        107.4
+      ],
+      [
+        100.1,
+        104.8,
+        107.2,
+        105.7
+      ],
+      [
+        99.9,
+        99.6,
+        100.8,
+        105.7
+      ],
+      [
+        86.4,
+        103.5,
+        87.2,
+        104.3
+      ],
+      [
+        89.2,
+        103.5,
+        90,
+        104.3
+      ],
+      [
+        102.6,
+        103.5,
+        103.4,
+        104.3
+      ],
+      [
+        105.4,
+        103.5,
+        106.2,
+        104.3
+      ]
+    ],
+    "note": "30 Nov: walls are the solid parts of the building model at walking height (test/navroutes.spec.ts holds them to the model); the arrows walk round them. rooms only say what is indoors. 2 Dec (KJ re-exported the building): the library's new east and north walls, and the two pillars either side of the way into the north room.",
+    "rooms": {
+      "corridor": [
+        84.6,
+        76.3,
+        107.4,
+        104.8
+      ],
+      "north": [
+        72.5,
+        105.2,
+        119.9,
+        125
+      ]
+    },
+    "doors": [
+      {
+        "a": "outside",
+        "b": "corridor",
+        "at": [
+          96,
+          76.3
+        ]
+      },
+      {
+        "a": "corridor",
+        "b": "north",
+        "at": [
+          96,
+          105
+        ]
+      }
+    ]
+  },
+  "fog": {
+    "density": 0.015,
+    "color": [
+      0.42,
+      0.3,
+      0.36
+    ]
+  },
+  "placeholder": true,
+  "baitShelf": {
+    "x": 82.6,
+    "z": 123.5,
+    "yawDeg": 0
+  },
+  "presents": [
+    { "piece": "boots", "x": 101.5, "z": 80.1 },
+    { "piece": "gloves", "x": 103.25, "z": 81.4 },
+    { "piece": "trousers", "x": 105.05, "z": 82.69, "y": 0.4 },
+    { "piece": "hood", "x": 106.8, "z": 84.0 },
+    { "piece": "jacket", "x": 108.25, "z": 85.55 }
+  ],
+  "solids": [
+    [86.9, 87.6, 89.1, 89.8, 2.4],
+    [101, 79.6, 102, 80.6, 0.8],
+    [102.75, 80.9, 103.75, 81.9, 0.8],
+    [104.55, 82.19, 105.55, 83.19, 1.2],
+    [106.3, 83.5, 107.3, 84.5, 0.8],
+    [107.75, 85.05, 108.75, 86.05, 0.8],
+    [
+      72.3,
+      111.4,
+      73.8,
+      117.5,
+      3.5
+    ],
+    [
+      72.7,
+      120.4,
+      87.6,
+      122.2,
+      1.1
+    ],
+    [
+      117.6,
+      109.3,
+      119.0,
+      124.7,
+      16.0
+    ],
+    [
+      106.0,
+      105.6,
+      118.5,
+      109.3,
+      16.0
+    ],
+    [
+      94.3,
+      117.5,
+      98.3,
+      119.2,
+      1.0
+    ],
+    [
+      101.7,
+      106.5,
+      103.7,
+      107.4,
+      1.0
+    ],
+    [
+      88.1,
+      106.8,
+      90.1,
+      107.7,
+      1.0
+    ],
+    [
+      77.2,
+      110.4,
+      78.3,
+      111.4,
+      0.9
+    ],
+    [
+      77.8,
+      112.1,
+      78.6,
+      113.0,
+      0.8
+    ],
+    [
+      73.7,
+      109.4,
+      75.2,
+      110.9,
+      1.2
+    ],
+    [
+      73.0,
+      118.9,
+      73.9,
+      119.9,
+      1.6
+    ],
+    [
+      73.1,
+      107.9,
+      74.0,
+      108.8,
+      1.4
+    ],
+    [
+      91.6,
+      106.9,
+      92.7,
+      108.0,
+      1.8
+    ],
+    [
+      100.0,
+      106.9,
+      101.1,
+      108.0,
+      1.7
+    ],
+    [
+      108.3,
+      122.3,
+      109.7,
+      123.6,
+      0.8
+    ],
+    [72.3, 117.5, 73.8, 124.6, 3.5],
+    [72.3, 124.6, 119.4, 125.4, 6],
+    [105.4, 104.7, 107.7, 107.2, 3],
+    [91.24, 105.69, 92.28, 106.74, 3],
+    [100.35, 105.69, 101.4, 106.74, 3],
+    [107.3, 122.7, 118.75, 124.7, 3.4],
+    [70.6, 107.9, 72.5, 126.2, 6],
+    [119.9, 107.9, 122.5, 126.2, 6],
+    [72.5, 107.4, 85.9, 107.9, 6],
+    [85.3, 105.2, 85.9, 107.4, 3],
+    [85.3, 104.8, 92.4, 105.7, 3],
+    [91.7, 99.6, 92.5, 105.7, 3],
+    [106.6, 107.4, 119.9, 107.9, 6],
+    [106.6, 105.2, 107.2, 107.4, 3],
+    [100.1, 104.8, 107.2, 105.7, 3],
+    [99.9, 99.6, 100.8, 105.7, 3],
+    [86.4, 103.5, 87.2, 104.3, 3],
+    [89.2, 103.5, 90, 104.3, 3],
+    [102.6, 103.5, 103.4, 104.3, 3],
+    [105.4, 103.5, 106.2, 104.3, 3],
+    [
+      86.8,
+      106.0,
+      88.2,
+      107.4,
+      0.8
+    ],
+    [
+      116.9,
+      121.7,
+      117.7,
+      122.8,
+      16.0
+    ]
+  ],
+  "seats": [
+    {
+      "x": 76.06,
+      "z": 117.6,
+      "yawDeg": 180,
+      "kind": "chair"
+    },
+    {
+      "x": 78.16,
+      "z": 116.42,
+      "yawDeg": 232,
+      "kind": "chair"
+    },
+    {
+      "x": 77.19,
+      "z": 111.75,
+      "yawDeg": 325,
+      "kind": "chair"
+    },
+    {
+      "x": 75.8,
+      "z": 115.5,
+      "yawDeg": 270,
+      "kind": "floor"
+    },
+    {
+      "x": 76.5,
+      "z": 113.1,
+      "yawDeg": 270,
+      "kind": "floor"
+    },
+    {
+      "x": 94.3,
+      "z": 116.1,
+      "yawDeg": 0,
+      "kind": "floor"
+    },
+    {
+      "x": 98.6,
+      "z": 116.1,
+      "yawDeg": 0,
+      "kind": "floor"
+    },
+    {
+      "x": 99.5,
+      "z": 117.1,
+      "yawDeg": 0,
+      "kind": "floor"
+    },
+    {
+      "x": 76.85,
+      "z": 119.3,
+      "yawDeg": 180,
+      "kind": "stool"
+    },
+    {
+      "x": 79.25,
+      "z": 119.3,
+      "yawDeg": 180,
+      "kind": "stool"
+    },
+    {
+      "x": 81.65,
+      "z": 119.3,
+      "yawDeg": 180,
+      "kind": "stool"
+    },
+    {
+      "x": 80.7,
+      "z": 92.6,
+      "yawDeg": 180,
+      "kind": "bench"
+    },
+    {
+      "x": 82.1,
+      "z": 92.6,
+      "yawDeg": 180,
+      "kind": "bench"
+    },
+    {
+      "x": 75.14,
+      "z": 79.43,
+      "yawDeg": 180,
+      "kind": "bench"
+    },
+    {
+      "x": 76.54,
+      "z": 79.43,
+      "yawDeg": 180,
+      "kind": "bench"
+    },
+    {
+      "x": 110.5,
+      "z": 92.6,
+      "yawDeg": 180,
+      "kind": "bench"
+    },
+    {
+      "x": 111.9,
+      "z": 92.6,
+      "yawDeg": 180,
+      "kind": "bench"
+    },
+    {
+      "x": 116.03,
+      "z": 79.43,
+      "yawDeg": 180,
+      "kind": "bench"
+    },
+    {
+      "x": 117.43,
+      "z": 79.43,
+      "yawDeg": 180,
+      "kind": "bench"
+    },
+    {
+      "x": 76.03,
+      "z": 125.92,
+      "yawDeg": 0,
+      "kind": "bench"
+    },
+    {
+      "x": 77.43,
+      "z": 125.92,
+      "yawDeg": 0,
+      "kind": "bench"
+    },
+    {
+      "x": 115.06,
+      "z": 125.92,
+      "yawDeg": 0,
+      "kind": "bench"
+    },
+    {
+      "x": 116.46,
+      "z": 125.92,
+      "yawDeg": 0,
+      "kind": "bench"
+    },
+    {
+      "x": 105.58,
+      "z": 125.92,
+      "yawDeg": 0,
+      "kind": "bench"
+    },
+    {
+      "x": 106.98,
+      "z": 125.92,
+      "yawDeg": 0,
+      "kind": "bench"
+    },
+    {
+      "x": 85.55,
+      "z": 125.92,
+      "yawDeg": 0,
+      "kind": "bench"
+    },
+    {
+      "x": 86.95,
+      "z": 125.92,
+      "yawDeg": 0,
+      "kind": "bench"
+    }
+  ],
+  "floors": [
+    [
+      4.9,
+      10.8,
+      186.9,
+      76.2,
+      0.06
+    ],
+    [
+      4.9,
+      125.4,
+      186.9,
+      192.8,
+      0.06
+    ],
+    [
+      4.9,
+      76.2,
+      72.0,
+      125.4,
+      0.06
+    ],
+    [
+      120.0,
+      76.2,
+      186.9,
+      125.4,
+      0.06
+    ],
+    [
+      67.9,
+      76.6,
+      124.7,
+      104.0,
+      0.1
+    ]
+  ],
+  "ladder": {
+    "z": 122.27,
+    "footX": 116.05,
+    "topX": 117.55,
+    "topY": 11.5
+  }
+}

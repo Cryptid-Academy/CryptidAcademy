@@ -1,0 +1,9 @@
+node_modules/
+bin/
+.dclcache/
+*.tsbuildinfo
+.DS_Store
+
+# Private planning docs: client, budget and pilot details. Kept locally, never pushed (the repo will be open source).
+docs/
+CLAUDE.md

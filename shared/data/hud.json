@@ -1,0 +1,32 @@
+{
+  "note": "Which parts of the HUD card show from when (KJ, 12 Nov: show things gradually through onboarding). Each part appears once the named goal is done (goals.json); everything shows once the goal track is finished. A new player sees only their goal and the Guineas purse (17 Nov, KJ: the first reward must visibly land in it). 30 Nov, one new thing at a time: quests once the player has watched their friend and shown it to Mr Quill (g05p_present), even if a reward is already waiting, and hearts from the same step (shared/health.ts). shouts (13 Nov, KJ: a failed buy was not obvious): a refusal whose text contains match shows as a big centred card with its hint, over any open panel, with the error sound. Any other refusal while a panel is open shouts its own text (the panel footer is easy to miss).",
+  "reveal": {
+    "satchel": "g01_sample",
+    "settings": "g01_sample",
+    "guide": "g03a_sketch",
+    "quests": "g05p_present"
+  },
+  "placeholder": true,
+  "shouts": [
+    {
+      "match": "Too shaken to offer",
+      "title": "Too shaken",
+      "hint": "No hearts left. Have a hot drink at the counter."
+    },
+    {
+      "match": "Satchel full",
+      "title": "Satchel full",
+      "hint": ""
+    },
+    {
+      "match": "Not enough Guineas",
+      "title": "Not enough Guineas",
+      "hint": "Find creatures and hand in samples to earn more."
+    },
+    {
+      "match": "Sanctuary full",
+      "title": "Your Sanctuary is full",
+      "hint": "Buy a Sanctuary wing from Mr Brasswick."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "note": "Tracking v2 (13 Nov; v1 'didn't feel much different'): a new creature hides in one of `spots` hiding spots around a waypoint of its trail. A trail of `signs` footprints leads in across the open lawn (from the lawn's centre side, where players walk). Every spot rustles in turn (every twitchEverySeconds), so which one hides it cannot be told (KJ, 13 Nov); only a hunting companion sniffs it out. Players tap a spot to search it (server decides): right = it bursts out for everyone; wrong = it bolts to the next waypoint, up to maxBolts times, then just 'nothing there' (during guided onboarding a wrong spot is always just empty). Unfound after hideSeconds, it slips away. Fog banks: fainter signs, rarer twitches. enabled false = no hiding, creatures walk in the open as before.",
+  "enabled": true,
+  "spots": 3,
+  "spotRadiusM": 4.5,
+  "denApartM": 16,
+  "signs": 12,
+  "trailLengthM": 22,
+  "searchReachM": 6,
+  "spotWidths": [1.45, 1.3, 1.2],
+  "spotMinWidthM": 1.6,
+  "buildingClearM": 4,
+  "maxBolts": 2,
+  "hideSeconds": 150,
+  "twitchEverySeconds": 4,
+  "fogTwitchEverySeconds": 7,
+  "fogSignAlpha": 0.45,
+  "placeholder": true
+}

@@ -1,0 +1,316 @@
+{
+  "note": "The wilds (KJ idea 16 Nov, plan in the private TODO #11): the forest ring around the lawn, split into four seeded wilds that open by scholar rank (phase 2) and are where the rumoured creatures live (phase 3). Phase 1 = the look. Phase 2 (gates): a wild opens when the player's rank reaches opensAt; until then, for that player only, a wall of mist cards with an invisible physics wall stands on every side of it that faces walkable ground, and a sign at its gate says what opens it ({name}, {rank} are filled in). Everything is generated from `seed` by shared/wilds.ts, so the server and every client grow the same paths, dens and props with nothing to sync; change a seed to re-roll a wild. Rects are [x0, z0, x1, z1] in scene metres and stop 1.5 m short of the lawn (where the old forest stopped). gate = where the wild meets the lawn; its paths start there. Props: one jittered grid per kind at about spacingM; landmarks are always drawn (and have colliders when the kind says so), clutter is only drawn within cull.clutterM of the player. The first wild (Field scholar; the ladder, 16 Nov: Novice Bigfoot, Apprentice Mothman, then one wild per rank) is south, straight down the main path from the Academy's entrance, so it is in view from the first minute. 17 Nov: rects and gates follow the lawn's new edge (grounds [21,27,171,177]).",
+  "edgeMarginM": 1,
+  "cull": {
+    "cellM": 16,
+    "clutterM": 36
+  },
+  "path": {
+    "widthM": 2.2,
+    "waypoints": 6,
+    "edgeM": 4,
+    "minLengthM": 30,
+    "color": "#3d3424"
+  },
+  "den": {
+    "clearM": 6,
+    "color": "#2b2a1c"
+  },
+  "gates": {
+    "wallH": 6,
+    "wallT": 0.6,
+    "cardW": 24,
+    "cardH": 11,
+    "alpha": 0.85,
+    "signH": 3.2,
+    "locked": "{name}\nOpens at {rank}",
+    "opened": "The mist parts over the {name}.",
+    "refused": "The {name} opens at {rank}.",
+    "haze": {
+      "rangeM": 18,
+      "density": 0.07
+    }
+  },
+  "kinds": {
+    "pine": {
+      "model": { "src": "assets/scene/Models/light/Tree.glb", "heightM": 7.33, "reachM": 4.2 },
+      "shape": "cone",
+      "w": [14, 18],
+      "h": [17, 23],
+      "color": "#17301b",
+      "landmark": true,
+      "collider": true
+    },
+    "fern": {
+      "skin": { "model": "bush" }, "shape": "sphere",
+      "w": [
+        1,
+        1.7
+      ],
+      "h": [
+        0.5,
+        0.8
+      ],
+      "sink": 0.3,
+      "color": "#2b4a26"
+    },
+    "log": {
+      "skin": { "model": "bush", "eachM": 1.4 }, "shape": "box",
+      "w": [
+        0.6,
+        0.8
+      ],
+      "h": [
+        0.5,
+        0.7
+      ],
+      "d": [
+        3,
+        4.5
+      ],
+      "sink": 0.2,
+      "color": "#3b2e1f"
+    },
+    "pool": {
+      "shape": "cylinder",
+      "w": [
+        4,
+        8
+      ],
+      "h": [
+        0.04,
+        0.04
+      ],
+      "color": "#1b2a2c",
+      "landmark": true
+    },
+    "reed": {
+      "skin": { "model": "bush" }, "shape": "cylinder",
+      "w": [
+        0.7,
+        1.1
+      ],
+      "h": [
+        1.2,
+        1.9
+      ],
+      "color": "#55603a"
+    },
+    "willow": {
+      "skin": { "model": "bush" }, "shape": "sphere",
+      "w": [
+        4,
+        5.5
+      ],
+      "h": [
+        4,
+        5.5
+      ],
+      "lift": 1.2,
+      "color": "#2a3f2a",
+      "landmark": true,
+      "collider": true
+    },
+    "boulder": {
+      "skin": { "model": "rockA" }, "shape": "sphere",
+      "w": [
+        1.6,
+        3.2
+      ],
+      "h": [
+        1,
+        2
+      ],
+      "sink": 0.3,
+      "color": "#55554e",
+      "landmark": true,
+      "collider": true
+    },
+    "heather": {
+      "skin": { "model": "bush" }, "shape": "sphere",
+      "w": [
+        1.2,
+        2
+      ],
+      "h": [
+        0.4,
+        0.6
+      ],
+      "sink": 0.3,
+      "color": "#4b3448"
+    },
+    "stone": {
+      "skin": { "model": "rockB" }, "shape": "box",
+      "w": [
+        0.8,
+        1.2
+      ],
+      "h": [
+        2.5,
+        4
+      ],
+      "d": [
+        0.4,
+        0.6
+      ],
+      "color": "#6a675d",
+      "landmark": true,
+      "collider": true
+    },
+    "pillar": {
+      "skin": { "model": "rockB" }, "shape": "cylinder",
+      "w": [
+        0.9,
+        1.2
+      ],
+      "h": [
+        2,
+        6
+      ],
+      "color": "#7a7466",
+      "landmark": true,
+      "collider": true
+    },
+    "wall": {
+      "skin": { "model": "rockA", "eachM": 1.6 }, "shape": "box",
+      "w": [
+        4,
+        7
+      ],
+      "h": [
+        1,
+        2.5
+      ],
+      "d": [
+        0.6,
+        0.6
+      ],
+      "color": "#6d685b",
+      "landmark": true,
+      "collider": true
+    },
+    "rubble": {
+      "skin": { "model": "rockA" }, "shape": "box",
+      "w": [
+        0.6,
+        1.2
+      ],
+      "h": [
+        0.3,
+        0.6
+      ],
+      "color": "#5e5a50"
+    }
+  },
+  "wilds": [
+    {
+      "id": "deep_woods",
+      "name": "Deep woods",
+      "opensAt": "Field scholar",
+      "rect": [-16, -16, 208, 9.5],
+      "gate": [96, 11],
+      "seed": 101,
+      "ground": "#18211a",
+      "paths": 2,
+      "props": [
+        {
+          "kind": "pine",
+          "spacingM": 20
+        },
+        {
+          "kind": "fern",
+          "spacingM": 8
+        },
+        {
+          "kind": "log",
+          "spacingM": 22
+        }
+      ]
+    },
+    {
+      "id": "marsh",
+      "name": "Marsh",
+      "opensAt": "Fellow",
+      "rect": [-16, 9.5, 3.5, 194.5],
+      "gate": [5, 102],
+      "seed": 202,
+      "ground": "#1d2620",
+      "paths": 2,
+      "props": [
+        {
+          "kind": "pool",
+          "spacingM": 10
+        },
+        {
+          "kind": "willow",
+          "spacingM": 10
+        },
+        {
+          "kind": "pine",
+          "spacingM": 30
+        },
+        {
+          "kind": "reed",
+          "spacingM": 5
+        }
+      ]
+    },
+    {
+      "id": "moor",
+      "name": "Moor",
+      "opensAt": "Professor",
+      "rect": [-16, 194.5, 208, 208],
+      "gate": [96, 193],
+      "seed": 303,
+      "ground": "#2a2421",
+      "paths": 2,
+      "props": [
+        {
+          "kind": "stone",
+          "spacingM": 26
+        },
+        {
+          "kind": "boulder",
+          "spacingM": 14
+        },
+        {
+          "kind": "pine",
+          "spacingM": 32
+        },
+        {
+          "kind": "heather",
+          "spacingM": 7
+        }
+      ]
+    },
+    {
+      "id": "ruins",
+      "name": "Ruins",
+      "opensAt": "Dean of Cryptids",
+      "rect": [188.5, 9.5, 208, 194.5],
+      "gate": [187, 144.5],
+      "seed": 404,
+      "ground": "#202220",
+      "paths": 2,
+      "props": [
+        {
+          "kind": "wall",
+          "spacingM": 16
+        },
+        {
+          "kind": "pillar",
+          "spacingM": 12
+        },
+        {
+          "kind": "pine",
+          "spacingM": 28
+        },
+        {
+          "kind": "rubble",
+          "spacingM": 7
+        }
+      ]
+    }
+  ],
+  "placeholder": true
+}

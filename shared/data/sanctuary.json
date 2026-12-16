@@ -1,0 +1,158 @@
+{
+  "note": "The Sanctuary (KJ, 13 Nov: the end goal). A creature joins when its friend leads it into the pen (settle). It is a refuge, not an income (KJ, 30 Nov: the game is about getting smarter, not richer): residents earn nothing. They change instead: each day a resident without a new look has dailyChance of gaining one (days missed while away roll too, up to catchUpDays), and the first return after moving in is promised one. capacity: residents kept (6, then 9 and 12 with the pen upgrades). Any resident can be taken out for a walk as a companion. Every player present is given one of the pens (layout.sanctuaries); admiring someone's Sanctuary pays both admireGuineas, once per Sanctuary per day. welcomeGrant: Guineas paid once, when a player's first resident moves in.",
+  "capacity": 6,
+  "feed": { "perPoint": 0.08, "maxBonus": 0.5 },
+  "care": { "growPerPoint": 0.02, "firstMealFed": 4, "stages": [{ "name": "Cub", "from": 0 }, { "name": "Young", "from": 0.25 }, { "name": "Grown", "from": 0.55 }, { "name": "Elder", "from": 0.85 }] },
+  "placeholder": true,
+  "dailyChance": 0.3,
+  "settleHint": "Come back tomorrow: it may have a new look.",
+  "catchUpDays": 7,
+  "mutations": [
+    {
+      "id": "moonlit",
+      "skin": true, "rim": [0.75, 0.85, 1.0], "pulse": 3.2,
+      "name": "Moonlit",
+      "color": [
+        0.78,
+        0.82,
+        0.95
+      ],
+      "glow": 0.9,
+      "scale": 1,
+      "weight": 30,
+      "fx": {
+        "color": [
+          0.8,
+          0.88,
+          1
+        ],
+        "rate": 3,
+        "size": 0.14,
+        "life": 3.2,
+        "gravity": -0.05
+      }
+    },
+    {
+      "id": "mossy",
+      "skin": true, "rim": [0.45, 0.85, 0.2],
+      "name": "Mossy",
+      "color": [
+        0.36,
+        0.55,
+        0.28
+      ],
+      "glow": 0,
+      "scale": 1,
+      "weight": 30,
+      "fx": {
+        "color": [
+          0.45,
+          0.75,
+          0.3
+        ],
+        "rate": 2,
+        "size": 0.12,
+        "life": 3,
+        "gravity": 0.08
+      }
+    },
+    {
+      "id": "ember",
+      "skin": true, "rim": [1.0, 0.45, 0.05], "pulse": 1.6,
+      "name": "Ember",
+      "color": [
+        0.95,
+        0.45,
+        0.18
+      ],
+      "glow": 0.8,
+      "scale": 1,
+      "weight": 15,
+      "fx": {
+        "color": [
+          1,
+          0.5,
+          0.15
+        ],
+        "rate": 6,
+        "size": 0.09,
+        "life": 1.8,
+        "gravity": -0.45
+      }
+    },
+    {
+      "id": "frost",
+      "skin": true, "rim": [0.55, 0.95, 1.0], "pulse": 4,
+      "name": "Frost",
+      "color": [
+        0.7,
+        0.88,
+        1.0
+      ],
+      "glow": 0.4,
+      "scale": 1,
+      "weight": 15,
+      "fx": {
+        "color": [
+          0.8,
+          0.93,
+          1
+        ],
+        "rate": 4,
+        "size": 0.1,
+        "life": 3,
+        "gravity": 0.12
+      }
+    },
+    {
+      "id": "shadow",
+      "skin": true, "rim": [0.65, 0.25, 1.0], "pulse": 2.6,
+      "name": "Shadow",
+      "color": [
+        0.12,
+        0.1,
+        0.16
+      ],
+      "glow": 0,
+      "scale": 1,
+      "weight": 20,
+      "fx": {
+        "color": [
+          0.35,
+          0.2,
+          0.5
+        ],
+        "rate": 2,
+        "size": 0.2,
+        "life": 3.4,
+        "gravity": -0.08
+      }
+    },
+    {
+      "id": "giant",
+      "name": "Giant",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "glow": 0,
+      "scale": 1.35,
+      "weight": 8
+    },
+    {
+      "id": "wee",
+      "name": "Wee",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "glow": 0,
+      "scale": 0.65,
+      "weight": 12
+    }
+  ],
+  "admireGuineas": 5,
+  "welcomeGrant": 20
+}

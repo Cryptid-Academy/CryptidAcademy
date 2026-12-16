@@ -1,0 +1,6 @@
+{
+  "note": "Photo-first pivot, phase 2 (27 Nov). `on`: whole systems, false = switched off for everyone (nothing is deleted, saved progress is kept). `rumours` is the Field Guide's Rumours tab; rumour samples already held can still be filed. The night spook has its own switch, spook.json enabled. `earlier`: opens as soon as a scholar reaches the moment (and stays open for anyone past onboarding). `later`: a scholar who arrived since step tracking began waits for the moment; older records keep it as before. Moments: photo, friend, secondDay.",
+  "on": { "health": true, "vote": true, "rumours": false, "belongings": false },
+  "earlier": { "invite": "photo", "grandHunt": "friend" },
+  "later": { "commissions": "secondDay", "belongings": "secondDay", "calls": "secondDay" }
+}

@@ -1,0 +1,4 @@
+[
+  { "creature": "bigfoot", "startsUnlocked": true },
+  { "creature": "mothman", "needs": { "creature": "bigfoot", "sightings": 3 }, "placeholder": true }
+]

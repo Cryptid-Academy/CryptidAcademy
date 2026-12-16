@@ -1,0 +1,318 @@
+[
+  {
+    "id": "bait_bigfoot",
+    "kind": "bait",
+    "name": "Wild berries",
+    "creature": "bigfoot",
+    "placeholder": true,
+    "rarity": "normal",
+    "tags": [
+      "sweet",
+      "fruit"
+    ],
+    "color": "#b03a48",
+    "sellPrice": 4
+  },
+  {
+    "id": "bait_bigfoot_gilded",
+    "kind": "bait",
+    "name": "Golden Wild berries",
+    "creature": "bigfoot",
+    "placeholder": true,
+    "rarity": "gilded",
+    "tags": [
+      "sweet",
+      "fruit"
+    ],
+    "sellPrice": 20
+  },
+  {
+    "id": "bait_bigfoot_iridescent",
+    "kind": "bait",
+    "name": "Iridescent Wild berries",
+    "creature": "bigfoot",
+    "placeholder": true,
+    "rarity": "iridescent",
+    "tags": [
+      "sweet",
+      "fruit"
+    ],
+    "sellPrice": 60
+  },
+  {
+    "id": "bait_mothman",
+    "kind": "bait",
+    "name": "Night mushroom",
+    "creature": "mothman",
+    "placeholder": true,
+    "rarity": "normal",
+    "tags": [
+      "fungal",
+      "night"
+    ],
+    "color": "#9ad0c0",
+    "sellPrice": 4
+  },
+  {
+    "id": "bait_mothman_gilded",
+    "kind": "bait",
+    "name": "Golden Night mushroom",
+    "creature": "mothman",
+    "placeholder": true,
+    "rarity": "gilded",
+    "tags": [
+      "fungal",
+      "night"
+    ],
+    "sellPrice": 20
+  },
+  {
+    "id": "bait_mothman_iridescent",
+    "kind": "bait",
+    "name": "Iridescent Night mushroom",
+    "creature": "mothman",
+    "placeholder": true,
+    "rarity": "iridescent",
+    "tags": [
+      "fungal",
+      "night"
+    ],
+    "sellPrice": 60
+  },
+  {
+    "id": "forage_clover",
+    "kind": "bait",
+    "name": "Wild clover",
+    "forage": true,
+    "tags": [
+      "green",
+      "sweet"
+    ],
+    "rarity": "normal",
+    "placeholder": true,
+    "color": "#6fae5a",
+    "sellPrice": 3
+  },
+  {
+    "id": "forage_toadstool",
+    "kind": "bait",
+    "name": "Grey mushroom",
+    "forage": true,
+    "tags": [
+      "fungal",
+      "damp"
+    ],
+    "rarity": "normal",
+    "placeholder": true,
+    "color": "#8a8f99",
+    "sellPrice": 3
+  },
+  {
+    "id": "forage_thistle",
+    "kind": "bait",
+    "name": "Bitter weed",
+    "forage": true,
+    "tags": [
+      "bitter",
+      "green"
+    ],
+    "rarity": "normal",
+    "placeholder": true,
+    "color": "#7a5aa8",
+    "sellPrice": 3
+  },
+  {
+    "id": "forage_marsh_flower",
+    "kind": "bait",
+    "name": "Marsh flower",
+    "forage": true,
+    "tags": [
+      "damp",
+      "flower"
+    ],
+    "rarity": "normal",
+    "placeholder": true,
+    "color": "#e0c860",
+    "sellPrice": 3
+  },
+  {
+    "id": "sample_bigfoot_footprint",
+    "kind": "sample",
+    "name": "Footprint cast",
+    "creature": "bigfoot",
+    "sellPrice": 5,
+    "placeholder": true,
+    "rarity": "normal"
+  },
+  {
+    "id": "sample_bigfoot_footprint_gilded",
+    "kind": "sample",
+    "name": "Golden footprint cast",
+    "creature": "bigfoot",
+    "sellPrice": 15,
+    "placeholder": true,
+    "rarity": "gilded"
+  },
+  {
+    "id": "sample_bigfoot_footprint_iridescent",
+    "kind": "sample",
+    "name": "Iridescent footprint cast",
+    "creature": "bigfoot",
+    "sellPrice": 40,
+    "placeholder": true,
+    "rarity": "iridescent"
+  },
+  {
+    "id": "sample_bigfoot_hair",
+    "kind": "sample",
+    "name": "Coarse hair",
+    "creature": "bigfoot",
+    "sellPrice": 20,
+    "placeholder": true,
+    "rarity": "normal"
+  },
+  {
+    "id": "sample_bigfoot_hair_gilded",
+    "kind": "sample",
+    "name": "Golden coarse hair",
+    "creature": "bigfoot",
+    "sellPrice": 60,
+    "placeholder": true,
+    "rarity": "gilded"
+  },
+  {
+    "id": "sample_bigfoot_hair_iridescent",
+    "kind": "sample",
+    "name": "Iridescent coarse hair",
+    "creature": "bigfoot",
+    "sellPrice": 160,
+    "placeholder": true,
+    "rarity": "iridescent"
+  },
+  {
+    "id": "sample_mothman_dust",
+    "kind": "sample",
+    "name": "Scale dust",
+    "creature": "mothman",
+    "sellPrice": 20,
+    "placeholder": true,
+    "rarity": "normal"
+  },
+  {
+    "id": "sample_mothman_dust_gilded",
+    "kind": "sample",
+    "name": "Golden scale dust",
+    "creature": "mothman",
+    "sellPrice": 60,
+    "placeholder": true,
+    "rarity": "gilded"
+  },
+  {
+    "id": "sample_mothman_dust_iridescent",
+    "kind": "sample",
+    "name": "Iridescent scale dust",
+    "creature": "mothman",
+    "sellPrice": 160,
+    "placeholder": true,
+    "rarity": "iridescent"
+  },
+  {
+    "id": "sample_mothman_feather",
+    "kind": "sample",
+    "name": "Dusty feather",
+    "creature": "mothman",
+    "sellPrice": 5,
+    "placeholder": true,
+    "rarity": "normal"
+  },
+  {
+    "id": "sample_mothman_feather_gilded",
+    "kind": "sample",
+    "name": "Golden dusty feather",
+    "creature": "mothman",
+    "sellPrice": 15,
+    "placeholder": true,
+    "rarity": "gilded"
+  },
+  {
+    "id": "sample_mothman_feather_iridescent",
+    "kind": "sample",
+    "name": "Iridescent dusty feather",
+    "creature": "mothman",
+    "sellPrice": 40,
+    "placeholder": true,
+    "rarity": "iridescent"
+  },
+  {
+    "id": "sample_orang_pendek_footprint",
+    "kind": "sample",
+    "name": "Small footprint",
+    "creature": "orang_pendek",
+    "sellPrice": 15,
+    "placeholder": true,
+    "rarity": "normal"
+  },
+  {
+    "id": "sample_dover_demon_handprint",
+    "kind": "sample",
+    "name": "Tiny grey handprint",
+    "creature": "dover_demon",
+    "sellPrice": 15,
+    "placeholder": true,
+    "rarity": "normal"
+  },
+  {
+    "id": "sample_fresno_nightcrawler_print",
+    "kind": "sample",
+    "name": "Stilt-leg print",
+    "creature": "fresno_nightcrawler",
+    "sellPrice": 15,
+    "placeholder": true,
+    "rarity": "normal"
+  },
+  {
+    "id": "sample_sheepsquatch_fleece",
+    "kind": "sample",
+    "name": "Horned fleece tuft",
+    "creature": "sheepsquatch",
+    "sellPrice": 15,
+    "placeholder": true,
+    "rarity": "normal"
+  },
+  {
+    "id": "sample_green_man_bark",
+    "kind": "sample",
+    "name": "Leaf-veined bark",
+    "creature": "green_man",
+    "sellPrice": 15,
+    "placeholder": true,
+    "rarity": "normal"
+  },
+  {
+    "id": "sample_woodwose_hair",
+    "kind": "sample",
+    "name": "Root-tangled beard hair",
+    "creature": "woodwose",
+    "sellPrice": 15,
+    "placeholder": true,
+    "rarity": "normal"
+  },
+  {
+    "id": "sample_tommyknocker_candle",
+    "kind": "sample",
+    "name": "Miner's candle stub",
+    "creature": "tommyknocker",
+    "sellPrice": 15,
+    "placeholder": true,
+    "rarity": "normal"
+  },
+  {
+    "id": "sample_flatwoods_grass",
+    "kind": "sample",
+    "name": "Burnt, smelly grass",
+    "creature": "flatwoods_monster",
+    "sellPrice": 15,
+    "placeholder": true,
+    "rarity": "normal"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "note": "The forest-edge night spook (V1 phase 6a). At night, a scholar past onboarding who steps within edgeM of the forest (any wild's rect) may be startled (chance, once per approach, cooldownMinutes apart): one item from the satchel drops 2 m away as a pickup only they can see, for pickupSeconds. Nothing is ever lost. Off in fog, during the guided onboarding and when enabled is false.",
+  "enabled": false,
+  "edgeM": 6,
+  "chance": 0.35,
+  "cooldownMinutes": 4,
+  "pickupSeconds": 90,
+  "dropM": 2,
+  "lines": [
+    "Something moves in the trees. You jump and drop something!",
+    "A branch cracks close by. Your satchel shakes and something falls out!",
+    "Cold air on your neck! Something falls from your satchel."
+  ],
+  "placeholder": true
+}

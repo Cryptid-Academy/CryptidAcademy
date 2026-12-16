@@ -1,0 +1,13 @@
+{
+  "note": "The creep (V1 phase 4a): a creature that is still only a shape (research page not full) is startled when a player closer than alertRadiusM moves faster than creepMaxSpeed (m/s, measured over speedWindowS). It backs off to startledRadiusM and cannot be sketched for startledSeconds. 30 Nov: from tiptoeRadiusM the jog (and on phones the sprint) is switched off near a creature that needs its photograph (walk raised to tiptoeWalkMps, under creepMaxSpeed and above every creature's own walk), and a rush only counts once the tiptoe has had startleGraceMs to take hold (src/client/world/photoZone.ts). Per player and cosmetic, like shyness: it never changes what the server or other scholars see. creepMaxSpeed is a GUESS: read the real walk/jog/run speeds off the admin panel ('Your pace') on desktop and a phone joystick, then set it between walking and jogging.",
+  "alertRadiusM": 12,
+  "creepMaxSpeed": 3,
+  "speedWindowS": 0.5,
+  "startledRadiusM": 11,
+  "startledSeconds": 20,
+  "guidedStartledSeconds": 8,
+  "tiptoeRadiusM": 15,
+  "tiptoeWalkMps": 2.4,
+  "startleGraceMs": 700,
+  "placeholder": true
+}

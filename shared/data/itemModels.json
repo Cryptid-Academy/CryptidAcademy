@@ -1,0 +1,15 @@
+{
+  "note": "KJ's 3D bait and samples (assets/scene/Models/Bait; the game uses the 256 px copies in light/ (KJ, 14 Dec: lag) made by tools/slim_glb.py --img 256, and each one's _gilded and _iridescent copy made with --tier, 2 Dec, all with --emit 0.3: rerun all three whenever a model is re-exported). An item with a model is drawn as it on the ground, on the dish stone and as the stand-in that flies to the satchel; an item without one keeps its coloured block. A gilded or iridescent item wears its plain item's tier copy. tiers false: the item is never gilded or iridescent, so it has no such copies (the Grey mushroom is the Night mushroom greyed, no glow: slim_glb.py --img 256 --grey Plant.). nativeM: the model's own height in its file (measured from the GLB's bounds, 2 Dec; the first guesses were off); baseM: its lowest point when that is not its origin; heightM: how tall it stands in the world (as KJ approved them on 2 Dec, then on 14 Dec samples 1.35x and bait 1.15x: a little bigger).",
+  "models": {
+    "bait_bigfoot": { "src": "assets/scene/Models/Bait/light/WildBerries.glb", "nativeM": 0.72, "heightM": 0.57 },
+    "bait_mothman": { "src": "assets/scene/Models/Bait/light/NightMushroom.glb", "nativeM": 0.997, "heightM": 0.82 },
+    "forage_toadstool": { "src": "assets/scene/Models/Bait/light/GreyMushroom.glb", "nativeM": 0.997, "heightM": 0.7, "tiers": false },
+    "forage_clover": { "src": "assets/scene/Models/Bait/light/WildClover.glb", "nativeM": 0.99, "heightM": 0.78 },
+    "forage_thistle": { "src": "assets/scene/Models/Bait/light/BitterThistle.glb", "nativeM": 0.966, "heightM": 0.97 },
+    "forage_marsh_flower": { "src": "assets/scene/Models/Bait/light/MarshFlower.glb", "nativeM": 0.999, "heightM": 0.9 },
+    "sample_bigfoot_footprint": { "src": "assets/scene/Models/Bait/light/Footprint.glb", "nativeM": 0.329, "heightM": 0.22, "baseM": -0.076 },
+    "sample_bigfoot_hair": { "src": "assets/scene/Models/Bait/light/CoarseHair.glb", "nativeM": 0.245, "heightM": 0.18 },
+    "sample_mothman_dust": { "src": "assets/scene/Models/Bait/light/DustSample.glb", "nativeM": 1.01, "heightM": 0.55, "baseM": -0.005 },
+    "sample_mothman_feather": { "src": "assets/scene/Models/Bait/light/DustyFeather.glb", "nativeM": 0.234, "heightM": 0.16 }
+  }
+}

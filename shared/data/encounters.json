@@ -1,0 +1,135 @@
+[
+  {
+    "id": "ballroom",
+    "name": "Ballroom",
+    "verb": "Dance",
+    "invite": "wants to dance! Join in.",
+    "stamp": "Danced with",
+    "joinSeconds": 3,
+    "performSeconds": 13,
+    "countdownSeconds": 3,
+    "poseSeconds": 4,
+    "rangeM": 15,
+    "emote": "dance",
+    "poseEmote": "fistpump",
+    "reward": {
+      "guineas": 15,
+      "perJoiner": 5,
+      "maxJoiners": 6
+    },
+    "placeholder": true,
+    "emotes": [
+      "dance",
+      "disco",
+      "robot"
+    ],
+    "poseEmotes": [
+      "fistpump",
+      "handsair"
+    ],
+    "music": ["assets/scene/Sounds/Music/danceMandolinLoud.mp3", "assets/scene/Sounds/Music/danceHeroLoud.mp3"]
+  },
+  {
+    "id": "conga",
+    "name": "Conga line",
+    "verb": "Conga",
+    "invite": "starts a conga line! Join in.",
+    "stamp": "Conga with",
+    "joinSeconds": 3,
+    "performSeconds": 13,
+    "countdownSeconds": 3,
+    "poseSeconds": 4,
+    "rangeM": 15,
+    "reward": {
+      "guineas": 15,
+      "perJoiner": 5,
+      "maxJoiners": 6
+    },
+    "emote": "tik",
+    "poseEmote": "handsair",
+    "emotes": [
+      "tik",
+      "tektonik",
+      "dance"
+    ],
+    "poseEmotes": [
+      "handsair",
+      "dab"
+    ],
+    "music": ["assets/scene/Sounds/Music/danceMandolinLoud.mp3", "assets/scene/Sounds/Music/danceHeroLoud.mp3"],
+    "creatures": [
+      "fresno_nightcrawler",
+      "flatwoods_monster"
+    ],
+    "placeholder": true
+  },
+  {
+    "id": "vigil",
+    "name": "Lantern vigil",
+    "verb": "Vigil",
+    "invite": "holds a lantern vigil! Join in.",
+    "stamp": "Kept vigil with",
+    "joinSeconds": 3,
+    "performSeconds": 15,
+    "countdownSeconds": 3,
+    "poseSeconds": 4,
+    "rangeM": 15,
+    "reward": {
+      "guineas": 15,
+      "perJoiner": 5,
+      "maxJoiners": 6
+    },
+    "emote": "raiseHand",
+    "poseEmote": "kiss",
+    "emotes": [
+      "raiseHand",
+      "clap",
+      "handsair"
+    ],
+    "poseEmotes": [
+      "kiss",
+      "raiseHand"
+    ],
+    "music": ["assets/scene/Sounds/Music/vigil.mp3"],
+    "creatures": [
+      "mothman",
+      "tommyknocker"
+    ],
+    "placeholder": true,
+    "fx": "lanterns"
+  },
+  {
+    "id": "howl",
+    "name": "Howl-along",
+    "verb": "Howl",
+    "invite": "wants a howl-along! Join in.",
+    "stamp": "Howled with",
+    "joinSeconds": 3,
+    "performSeconds": 13,
+    "countdownSeconds": 3,
+    "poseSeconds": 4,
+    "rangeM": 15,
+    "reward": {
+      "guineas": 15,
+      "perJoiner": 5,
+      "maxJoiners": 6
+    },
+    "emote": "handsair",
+    "poseEmote": "headexplode",
+    "emotes": [
+      "handsair",
+      "fistpump",
+      "hammer"
+    ],
+    "poseEmotes": [
+      "headexplode",
+      "dab"
+    ],
+    "music": ["assets/scene/Sounds/Music/danceMandolinLoud.mp3", "assets/scene/Sounds/Music/danceHeroLoud.mp3"],
+    "creatures": [
+      "dover_demon",
+      "green_man"
+    ],
+    "placeholder": true
+  }
+]

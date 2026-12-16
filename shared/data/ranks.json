@@ -1,0 +1,38 @@
+{
+  "note": "Scholar ranks (KJ, 12 Nov): a title over the head and on the card, from points worked out from the record (nothing new is saved). points: per logged sighting, per kind of sample filed, per species befriended, per keepsake stamp, per goal done. 28 Nov (KJ: Field scholar came during onboarding, at about 40 points): a full first run is about 30, so Field scholar moved to 100.",
+  "points": {
+    "sighting": 1,
+    "sampleKind": 3,
+    "befriendedSpecies": 6,
+    "keepsake": 2,
+    "goal": 2,
+    "care": 2
+  },
+  "ranks": [
+    {
+      "title": "Novice",
+      "from": 0
+    },
+    {
+      "title": "Apprentice",
+      "from": 15
+    },
+    {
+      "title": "Field scholar",
+      "from": 100
+    },
+    {
+      "title": "Fellow",
+      "from": 180
+    },
+    {
+      "title": "Professor",
+      "from": 320
+    },
+    {
+      "title": "Dean of Cryptids",
+      "from": 550
+    }
+  ],
+  "placeholder": true
+}

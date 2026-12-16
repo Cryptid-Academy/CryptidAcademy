@@ -1,0 +1,32 @@
+{
+  "note": "The Grand Hunt (KJ, 18 Nov: the game must be more fun with friends). When enough scholars past onboarding are in the World together, a great gilded beast arrives hiding on the grounds. It is tier-readable to everyone (no sample needed) and only pays when `need` different scholars have logged it (never more than are present), then every one of them is paid `reward` Guineas, and anyone who logs it later, while it is still out, is paid too. One animal, one tamer still holds: whoever befriends it keeps it, the others still get the hunt. First after firstAfterMinutes of company, then every everyMinutes. enabled false turns it off.",
+  "enabled": true,
+  "minPlayers": 2,
+  "need": 3,
+  "firstAfterMinutes": 4,
+  "everyMinutes": [
+    10,
+    15
+  ],
+  "hideSeconds": 240,
+  "foundSeconds": 240,
+  "weightX": 1.5,
+  "sizeX": 2.2,
+  "reachExtraM": 10,
+  "reward": 60,
+  "startNotice": "The Grand Hunt begins!",
+  "doneNotice": "Grand Hunt done",
+  "placeholder": true,
+  "warnSeconds": 60,
+  "gatherCount": 3,
+  "gatherRangeM": 20,
+  "gatherCooldownMinutes": 5,
+  "warnNotice": "The Grand Hunt begins in a minute. Gather your friends!",
+  "helpers": {
+    "enabled": true,
+    "soloFirstAfterMinutes": 3,
+    "rewardX": 0.5,
+    "joinNotice": "{names} are helping you with the Grand Hunt. They stay with you until other scholars join.",
+    "doneNotice": "Hunted with {names}"
+  }
+}

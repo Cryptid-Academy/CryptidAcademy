@@ -1,0 +1,498 @@
+[
+  {
+    "id": "bigfoot",
+    "opensAt": "Novice",
+    "traits": "Huge, hairy and heavy-footed. Walks upright.",
+    "name": "Bigfoot",
+    "latinName": "",
+    "classification": "reported_cryptid",
+    "baitId": "bait_bigfoot",
+    "sampleIds": [
+      "sample_bigfoot_footprint",
+      "sample_bigfoot_hair"
+    ],
+    "weightKg": {
+      "min": 30,
+      "max": 250,
+      "placeholder": true
+    },
+    "sizeByWeight": {
+      "minScale": 1.0,
+      "maxScale": 2.0,
+      "placeholder": true
+    },
+    "baseSpawnWeight": 70,
+    "habitat": {
+      "fog": 2.5
+    },
+    "walkSpeed": 0.8,
+    "pauseSeconds": 3,
+    "placeholder": true,
+    "model": {
+      "greybox": {
+        "shape": "capsule",
+        "color": "#6b4a2f",
+        "scale": [
+          1.4,
+          2.2,
+          1.4
+        ]
+      },
+      "glb": {
+        "src": "assets/scene/Models/Creatures/Bigfoot_LP_10k_rigged_v8.glb",
+        "toon": "assets/scene/Models/Creatures/toon/Bigfoot_toon.jpg",
+        "outline": "assets/scene/Models/Creatures/toon/Bigfoot_outline.glb",
+        "nativeHeightM": 0.645,
+        "walkMps": 1.7,
+        "anim": {
+          "idle": "Idle",
+          "walk": "Walk",
+          "startle": "Startled",
+          "flee": "Disgust",
+          "swat": "Swat",
+          "eat": "HappyChew",
+          "gift": "Dance",
+          "sniff": "LookAround",
+          "warm": "HappyChew",
+          "cold": "Shrug",
+          "shrug": "Shrug",
+          "cheer": "Bow",
+          "forage": "Forage",
+          "sit": "SitDown",
+          "content": "SitContent",
+          "wave": "Wave"
+        }
+      }
+    },
+    "taste": {
+      "favourite": "bait_bigfoot",
+      "likes": [
+        "sweet",
+        "fruit",
+        "green"
+      ],
+      "dislikes": [
+        "fungal"
+      ]
+    },
+    "clues": [
+      {
+        "needs": 1,
+        "text": "The Dean's note: 'Prints deep in the soft ground. Big, slow, patient.'"
+      },
+      {
+        "needs": 3,
+        "text": "The Dean's note: 'It never eats anything that grows in the dark.'"
+      }
+    ]
+  },
+  {
+    "id": "mothman",
+    "opensAt": "Apprentice",
+    "traits": "Winged and red-eyed. Sheds dusty scales.",
+    "name": "Mothman",
+    "latinName": "",
+    "classification": "reported_cryptid",
+    "baitId": "bait_mothman",
+    "sampleIds": [
+      "sample_mothman_feather",
+      "sample_mothman_dust"
+    ],
+    "weightKg": {
+      "min": 20,
+      "max": 160,
+      "placeholder": true
+    },
+    "sizeByWeight": {
+      "minScale": 0.5,
+      "maxScale": 2.0,
+      "placeholder": true
+    },
+    "baseSpawnWeight": 30,
+    "habitat": {
+      "night": 4,
+      "day": 0.7
+    },
+    "walkSpeed": 1.4,
+    "pauseSeconds": 5,
+    "placeholder": true,
+    "model": {
+      "greybox": {
+        "shape": "capsule",
+        "color": "#8a2f3a",
+        "scale": [
+          1.0,
+          2.4,
+          1.0
+        ]
+      },
+      "glb": {
+        "src": "assets/scene/Models/Creatures/Mothman_LP_9k_rigged_v3.glb",
+        "toon": "assets/scene/Models/Creatures/toon/Mothman_toon.jpg",
+        "outline": "assets/scene/Models/Creatures/toon/Mothman_outline.glb",
+        "nativeHeightM": 0.954,
+        "walkMps": 1.4,
+        "anim": {
+          "idle": "Idle",
+          "walk": "Walk",
+          "log": "WingsOpen",
+          "startle": "Startled",
+          "flee": "Disgust",
+          "swat": "Swat",
+          "eat": "HappyChew",
+          "gift": "Dance",
+          "sniff": "LookAround",
+          "warm": "HappyChew",
+          "cold": "Shrug",
+          "shrug": "Shrug",
+          "cheer": "Bow",
+          "forage": "Forage",
+          "sit": "SitDown",
+          "content": "SitContent",
+          "wave": "Wave"
+        }
+      }
+    },
+    "taste": {
+      "favourite": "bait_mothman",
+      "likes": [
+        "fungal",
+        "damp",
+        "night"
+      ],
+      "dislikes": [
+        "sweet"
+      ]
+    },
+    "clues": [
+      {
+        "needs": 1,
+        "text": "The Dean's note: 'Dust on the sills at dawn. It comes when the air is thick.'"
+      },
+      {
+        "needs": 3,
+        "text": "The Dean's note: 'Sugar makes it ill. Look for food that grows in wet places.'"
+      }
+    ]
+  },
+  {
+    "id": "orang_pendek",
+    "name": "Orang Pendek",
+    "latinName": "",
+    "classification": "reported_cryptid",
+    "rumoured": true,
+    "rumour": {
+      "region": "Sumatra",
+      "hint": "Short and stocky, walks upright."
+    },
+    "baitId": "",
+    "sampleIds": [
+      "sample_orang_pendek_footprint"
+    ],
+    "weightKg": {
+      "min": 20,
+      "max": 200,
+      "placeholder": true
+    },
+    "sizeByWeight": {
+      "minScale": 0.5,
+      "maxScale": 2.0,
+      "placeholder": true
+    },
+    "baseSpawnWeight": 0,
+    "walkSpeed": 1.0,
+    "pauseSeconds": 3,
+    "placeholder": true,
+    "model": {
+      "greybox": {
+        "shape": "box",
+        "color": "#3a3a3a",
+        "scale": [
+          1.0,
+          2.0,
+          1.0
+        ]
+      }
+    }
+  },
+  {
+    "id": "dover_demon",
+    "name": "Dover Demon",
+    "latinName": "",
+    "classification": "reported_cryptid",
+    "rumoured": true,
+    "rumour": {
+      "region": "Dover, Massachusetts",
+      "hint": "Tiny, with a huge head and thin limbs."
+    },
+    "baitId": "",
+    "sampleIds": [
+      "sample_dover_demon_handprint"
+    ],
+    "weightKg": {
+      "min": 20,
+      "max": 200,
+      "placeholder": true
+    },
+    "sizeByWeight": {
+      "minScale": 0.5,
+      "maxScale": 2.0,
+      "placeholder": true
+    },
+    "baseSpawnWeight": 0,
+    "walkSpeed": 1.0,
+    "pauseSeconds": 3,
+    "placeholder": true,
+    "model": {
+      "greybox": {
+        "shape": "sphere",
+        "color": "#3a3a3a",
+        "scale": [
+          1.0,
+          2.0,
+          1.0
+        ]
+      }
+    }
+  },
+  {
+    "id": "fresno_nightcrawler",
+    "name": "Fresno Nightcrawler",
+    "latinName": "",
+    "classification": "reported_cryptid",
+    "rumoured": true,
+    "rumour": {
+      "region": "Fresno, California",
+      "hint": "Very long legs and no arms."
+    },
+    "baitId": "",
+    "sampleIds": [
+      "sample_fresno_nightcrawler_print"
+    ],
+    "weightKg": {
+      "min": 20,
+      "max": 200,
+      "placeholder": true
+    },
+    "sizeByWeight": {
+      "minScale": 0.5,
+      "maxScale": 2.0,
+      "placeholder": true
+    },
+    "baseSpawnWeight": 0,
+    "walkSpeed": 1.0,
+    "pauseSeconds": 3,
+    "placeholder": true,
+    "model": {
+      "greybox": {
+        "shape": "cylinder",
+        "color": "#3a3a3a",
+        "scale": [
+          1.0,
+          2.0,
+          1.0
+        ]
+      }
+    }
+  },
+  {
+    "id": "sheepsquatch",
+    "name": "Sheepsquatch",
+    "latinName": "",
+    "classification": "reported_cryptid",
+    "rumoured": true,
+    "rumour": {
+      "region": "West Virginia",
+      "hint": "Long white fur and two horns."
+    },
+    "baitId": "",
+    "sampleIds": [
+      "sample_sheepsquatch_fleece"
+    ],
+    "weightKg": {
+      "min": 20,
+      "max": 200,
+      "placeholder": true
+    },
+    "sizeByWeight": {
+      "minScale": 0.5,
+      "maxScale": 2.0,
+      "placeholder": true
+    },
+    "baseSpawnWeight": 0,
+    "walkSpeed": 1.0,
+    "pauseSeconds": 3,
+    "placeholder": true,
+    "model": {
+      "greybox": {
+        "shape": "capsule",
+        "color": "#3a3a3a",
+        "scale": [
+          1.0,
+          2.0,
+          1.0
+        ]
+      }
+    }
+  },
+  {
+    "id": "green_man",
+    "name": "Green Man",
+    "latinName": "",
+    "classification": "medieval_motif",
+    "rumoured": true,
+    "rumour": {
+      "region": "English church carvings",
+      "hint": "Tall and thin, with a face made of leaves."
+    },
+    "baitId": "",
+    "sampleIds": [
+      "sample_green_man_bark"
+    ],
+    "weightKg": {
+      "min": 20,
+      "max": 200,
+      "placeholder": true
+    },
+    "sizeByWeight": {
+      "minScale": 0.5,
+      "maxScale": 2.0,
+      "placeholder": true
+    },
+    "baseSpawnWeight": 0,
+    "walkSpeed": 1.0,
+    "pauseSeconds": 3,
+    "placeholder": true,
+    "model": {
+      "greybox": {
+        "shape": "capsule",
+        "color": "#3a3a3a",
+        "scale": [
+          1.0,
+          2.0,
+          1.0
+        ]
+      }
+    }
+  },
+  {
+    "id": "woodwose",
+    "name": "Woodwose",
+    "latinName": "",
+    "classification": "medieval_motif",
+    "rumoured": true,
+    "rumour": {
+      "region": "Medieval European woods",
+      "hint": "A hairy wild man with a beard of roots."
+    },
+    "baitId": "",
+    "sampleIds": [
+      "sample_woodwose_hair"
+    ],
+    "weightKg": {
+      "min": 20,
+      "max": 200,
+      "placeholder": true
+    },
+    "sizeByWeight": {
+      "minScale": 0.5,
+      "maxScale": 2.0,
+      "placeholder": true
+    },
+    "baseSpawnWeight": 0,
+    "walkSpeed": 1.0,
+    "pauseSeconds": 3,
+    "placeholder": true,
+    "model": {
+      "greybox": {
+        "shape": "capsule",
+        "color": "#3a3a3a",
+        "scale": [
+          1.0,
+          2.0,
+          1.0
+        ]
+      }
+    }
+  },
+  {
+    "id": "tommyknocker",
+    "name": "Tommyknocker",
+    "latinName": "",
+    "classification": "folklore",
+    "rumoured": true,
+    "rumour": {
+      "region": "Cornish and Welsh mines",
+      "hint": "A small miner who knocks in the dark."
+    },
+    "baitId": "",
+    "sampleIds": [
+      "sample_tommyknocker_candle"
+    ],
+    "weightKg": {
+      "min": 20,
+      "max": 200,
+      "placeholder": true
+    },
+    "sizeByWeight": {
+      "minScale": 0.5,
+      "maxScale": 2.0,
+      "placeholder": true
+    },
+    "baseSpawnWeight": 0,
+    "walkSpeed": 1.0,
+    "pauseSeconds": 3,
+    "placeholder": true,
+    "model": {
+      "greybox": {
+        "shape": "box",
+        "color": "#3a3a3a",
+        "scale": [
+          1.0,
+          2.0,
+          1.0
+        ]
+      }
+    }
+  },
+  {
+    "id": "flatwoods_monster",
+    "name": "Flatwoods Monster",
+    "latinName": "",
+    "classification": "reported_cryptid",
+    "rumoured": true,
+    "rumour": {
+      "region": "Flatwoods, West Virginia",
+      "hint": "Wears a pointed hood. Its body looks like a skirt."
+    },
+    "baitId": "",
+    "sampleIds": [
+      "sample_flatwoods_grass"
+    ],
+    "weightKg": {
+      "min": 20,
+      "max": 200,
+      "placeholder": true
+    },
+    "sizeByWeight": {
+      "minScale": 0.5,
+      "maxScale": 2.0,
+      "placeholder": true
+    },
+    "baseSpawnWeight": 0,
+    "walkSpeed": 1.0,
+    "pauseSeconds": 3,
+    "placeholder": true,
+    "model": {
+      "greybox": {
+        "shape": "cylinder",
+        "color": "#3a3a3a",
+        "scale": [
+          1.0,
+          2.0,
+          1.0
+        ]
+      }
+    }
+  }
+]

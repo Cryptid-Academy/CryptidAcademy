@@ -1,0 +1,31 @@
+{
+  "note": "What a player can do with the creature they befriended while it follows them (spawn.json followSeconds). Each action once per befriend. All numbers placeholder. hunt (13 Nov, KJ: something to do with it after the dance and forage): near a hiding creature's den it trots to the spot the creature is in and sniffs it; each find while it follows keeps it bonusSeconds longer. moment (13 Nov, KJ: 'more fun if a random one triggered with each creature'): afterSeconds into each walk the companion does ONE thing of its own, picked by weight: forage (trots off and turns up a sample) or its party trick (the encounter; a creature without one forages). No buttons; Farewell stays.",
+  "forage": {
+    "rarityWeights": {
+      "normal": 55,
+      "gilded": 35,
+      "iridescent": 10
+    },
+    "distanceM": 4,
+    "trotSeconds": 2.5
+  },
+  "present": {
+    "guineas": 15
+  },
+  "farewell": {
+    "guineas": 10
+  },
+  "placeholder": true,
+  "hunt": {
+    "sniffM": 14,
+    "bonusSeconds": 30
+  },
+  "moment": {
+    "afterSeconds": 20,
+    "watchAfterSeconds": 6,
+    "weights": {
+      "forage": 85,
+      "trick": 15
+    }
+  }
+}

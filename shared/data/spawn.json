@@ -1,0 +1,54 @@
+{
+  "dailyBoost": 2.0,
+  "spawnIntervalSeconds": {
+    "min": 25,
+    "max": 60
+  },
+  "waitingPlayerSpawnSeconds": 5,
+  "despawnSeconds": 120,
+  "followSeconds": 90,
+  "firstFriendFollowSeconds": 600,
+  "followLeaveSeconds": 15,
+  "concurrency": {
+    "base": 4,
+    "playersPerExtra": 1,
+    "max": 8
+  },
+  "rarityWeights": {
+    "normal": 85,
+    "gilded": 12,
+    "iridescent": 3
+  },
+  "trapHours": 24,
+  "minPlayerDistanceM": 12,
+  "shyRadiusM": 5,
+  "sightRangeM": 40,
+  "offerRangeM": 4,
+  "pickupRangeM": 3,
+  "groupRangeM": 20,
+  "pickups": {
+    "live": 10,
+    "perExtraPlayer": 1,
+    "max": 14,
+    "lifetimeSeconds": 300
+  },
+  "wrongBait": {
+    "flee": 30,
+    "swat": 45,
+    "shrug": 25,
+    "gift": 10,
+    "swatGuineas": 4,
+    "giftGuineas": 3
+  },
+  "placeholder": true,
+  "groundsM": 224,
+  "originM": -16,
+  "positionSlackM": 3.5,
+  "pickupSlackM": 12,
+  "party": {
+    "rangeM": 20,
+    "findGuineas": 3,
+    "befriendGuineas": 5
+  },
+  "sanctuaryExtraSeconds": 60
+}

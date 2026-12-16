@@ -1,0 +1,16 @@
+{
+  "note": "The Dean's belongings (V1 phase 6b): things the Dean left lying about the grounds and the wilds. A scholar sees one only within revealM, and gathers it once (within reachM) for `reward` Guineas; the wild's gate applies. The Dean's shelf in the library (client/world/deansShelf.ts) lists what has been found, with its line; finding all pays `allBonus` once. All names, lines and spots are placeholders for KJ to write and place.",
+  "revealM": 12,
+  "reachM": 3,
+  "allBonus": 50,
+  "allLine": "The whole shelf! The Dean would cry with joy, then ask for his pipe.",
+  "items": [
+    { "id": "monocle", "name": "The Dean's monocle", "line": "Cracked at one corner. He never could see the thing he was looking for.", "spot": [18.5, 182], "reward": 5, "color": "#c9b26a" },
+    { "id": "pipe", "name": "A wooden pipe", "line": "It still smells of cherry. He said it helped him think.", "spot": [52, -5], "reward": 5, "color": "#6b4a2f" },
+    { "id": "watch", "name": "A pocket-watch", "line": "Stopped at a quarter past midnight. The hour things come out of the trees.", "spot": [138, -7], "reward": 8, "color": "#d8c47a" },
+    { "id": "boot", "name": "A muddy boot", "line": "One boot, far too large. He swore he'd only gone for a short walk.", "spot": [-6, 84], "reward": 10, "color": "#4a3a2a" },
+    { "id": "notebook", "name": "A wet notebook", "line": "The last page reads: 'It is not afraid of us. It is afraid of being seen.'", "spot": [62, 202], "reward": 15, "color": "#7a7f9a" },
+    { "id": "key", "name": "A brass key", "line": "It fits no lock in the Academy. Perhaps one that has not been found yet.", "spot": [201, 101], "reward": 20, "color": "#b8963a" }
+  ],
+  "placeholder": true
+}

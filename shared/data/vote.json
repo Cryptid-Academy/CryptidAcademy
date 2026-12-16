@@ -1,0 +1,13 @@
+{
+  "note": "The community vote on more creatures (KJ, 1 Dec): once a scholar has befriended every creature with a model, the old phone rings with a question from the makers: are you enjoying it, should there be more. The golden and iridescent kinds still to be found are shown above the question, so nobody thinks they have seen everything. Love or maybe leads to a choice of one candidate. One answer per wallet per round. No reward, and no tallies are shown to players. Candidates are rumoured creatures (creatures.json); bump `round` to ask everyone again. Results, with names: the admin panel's Vote button and votes.csv in scene Storage.",
+  "round": 3,
+  "candidates": ["orang_pendek", "woodwose", "green_man"],
+  "who": "A question",
+  "hidden": "Still hidden on these grounds",
+  "question": "So far there are only two kinds of creature. Are you enjoying the Academy? Should we make more?",
+  "answers": { "yes": "I love it", "perhaps": "Maybe", "no": "No" },
+  "details": { "yes": "Make more", "perhaps": "I would try", "no": "Two will do" },
+  "which": "Which should come first?",
+  "thanks": "Thank you. Your answer goes to the makers.",
+  "placeholder": true
+}

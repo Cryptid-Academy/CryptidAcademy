@@ -1,0 +1,38 @@
+{
+ "note": "Written by tools/sit_emote.py: do not edit. outM, upM: where the player is put, in front of the seat middle and above the floor.",
+ "kinds": {
+  "chair": {
+   "emotes": [
+    "sittingChair1",
+    "sittingChair2"
+   ],
+   "outM": 0.5,
+   "upM": 0.58,
+   "topM": 1.0
+  },
+  "bench": {
+   "emotes": [
+    "sittingChair1",
+    "sittingChair2"
+   ],
+   "outM": 0.46,
+   "upM": 0.45,
+   "topM": 0.9
+  },
+  "stool": {
+   "emotes": [
+    "sittingChair1",
+    "sittingChair2"
+   ],
+   "outM": 0.35,
+   "upM": 0.43,
+   "topM": 0.9
+  },
+  "floor": {
+   "src": "assets/scene/Emotes/SitFloor_emote.glb",
+   "outM": 0.0,
+   "upM": 0.0,
+   "topM": 0.33
+  }
+ }
+}

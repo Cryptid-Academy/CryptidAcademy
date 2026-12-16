@@ -1,0 +1,46 @@
+{
+  "note": "Weather (KJ, 12 Nov: thicker fog, rarer creatures). A fog bank rolls in for everyone every so often: fog thickens over rampSeconds, rare tiers (gilded, iridescent) are rareMultiplier times as likely in new spawns while it lasts, and a creature comes soon. 13 Nov (KJ: nothing to stay for at 5 minutes, never saw weather or mutations): a player's first fog bank comes firstAfterMinutes into their visit (if none has run since they arrived, and not within minGapMinutes of the last) (rarer tiers, as before). Wild mutations were tried and taken out the same day (KJ: confusing next to the three tiers, no bait for them): mutations happen only to Sanctuary residents.",
+  "fogBank": {
+    "everyMinutes": [
+      20,
+      30
+    ],
+    "lastsMinutes": 3,
+    "density": 0.055,
+    "rampSeconds": 20,
+    "rareMultiplier": 3,
+    "spawnSoonSeconds": 8,
+    "startNotice": "A fog rolls in. Rare creatures are out.",
+    "endNotice": "The fog lifts.",
+    "firstAfterMinutes": 4,
+    "minGapMinutes": 8
+  },
+  "cycle": {
+    "enabled": true,
+    "minutes": 10,
+    "duskFrom": 0.4,
+    "nightFrom": 0.55,
+    "nightTo": 0.85,
+    "dawnTo": 1,
+    "warmFrom": 0.2,
+    "rareFrom": 0.5,
+    "maxDark": 0.6
+  },
+  "night": {
+    "enabled": false,
+    "lastsMinutes": 3,
+    "rampSeconds": 6,
+    "rareMultiplier": 2,
+    "cooldownMinutes": 8,
+    "spawnSoonSeconds": 8,
+    "skyTime": 79200,
+    "fogDensity": 0.03,
+    "fogColor": [0.1, 0.11, 0.24],
+    "startNotice": "Night falls over the grounds.",
+    "endNotice": "Dawn breaks.",
+    "lockedNotice": "Finish your first lessons before you call the night.",
+    "busyNotice": "Not during night or fog.",
+    "coolNotice": "Night can fall again in"
+  },
+  "placeholder": true
+}

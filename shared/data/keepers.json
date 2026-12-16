@@ -1,0 +1,121 @@
+{
+  "note": "The keepers (KJ, 13 Nov: NPCs at the counter and the library). Each stands behind its desk (desk + offset, metres; yawDeg 180 faces the room's door to the south). On walking into its room it waves and says one line: its line for the current goal's verb when that goal is at its desk, else one of its greetings at random. Tapping it opens its desk. Wearables are Decentraland base-avatar URNs (the ones Clean the Club's crowd is known to load); colours are RGB 0-1. Placeholder names and lines for KJ to rename.",
+  "keepers": [
+    {
+      "id": "quartermaster",
+      "name": "Mrs Thistle",
+      "title": "Bait Specialist",
+      "desk": "counter",
+      "offset": {
+        "x": 0,
+        "z": 1.3
+      },
+      "yawDeg": 180,
+      "body": "female",
+      "wearables": [
+        "shoulder_hair",
+        "f_sweater",
+        "brown_pants",
+        "bun_shoes"
+      ],
+      "skin": [
+        0.88,
+        0.69,
+        0.55
+      ],
+      "hair": [
+        0.55,
+        0.13,
+        0.07
+      ],
+      "greet": [
+        "Mind the mud, scholar.",
+        "Fresh from the grounds, dear.",
+        "A kind creature never says no to a snack.",
+        "The forest is noisy tonight."
+      ],
+      "goal": {
+        "bait": "Every creature has a favourite food, dear. Try one and watch what it does."
+      },
+      "placeholder": true
+    },
+    {
+      "id": "librarian",
+      "name": "Mr Quill",
+      "title": "Librarian",
+      "desk": "library",
+      "offset": {
+        "x": 0,
+        "z": 1.3
+      },
+      "yawDeg": 180,
+      "body": "male",
+      "wearables": [
+        "casual_hair_01",
+        "green_hoodie",
+        "oxford_pants",
+        "sport_black_shoes"
+      ],
+      "skin": [
+        0.6,
+        0.46,
+        0.36
+      ],
+      "hair": [
+        0.62,
+        0.62,
+        0.66
+      ],
+      "greet": [
+        "Quietly now.",
+        "Another find? Let us have a look.",
+        "The library never sleeps.",
+        "Fur, feather or scale today?"
+      ],
+      "goal": {
+        "identify": "Hand me your samples.",
+        "present": "A real creature! May I see it?"
+      },
+      "placeholder": true
+    },
+    {
+      "id": "outfitter",
+      "name": "Mr Brasswick",
+      "title": "Outfitter",
+      "desk": "upgrades",
+      "offset": {
+        "x": 1.4,
+        "z": 0
+      },
+      "yawDeg": 270,
+      "body": "male",
+      "wearables": [
+        "casual_hair_01",
+        "green_hoodie",
+        "oxford_pants",
+        "sport_black_shoes"
+      ],
+      "skin": [
+        0.72,
+        0.55,
+        0.42
+      ],
+      "hair": [
+        0.2,
+        0.15,
+        0.1
+      ],
+      "greet": [
+        "The best brass and leather for miles.",
+        "A good kit makes a good scholar.",
+        "Telescopes, lanterns, satchels. Take your pick.",
+        "Lots of Guineas in your pocket?"
+      ],
+      "goal": {
+        "build": "Three hundred Guineas, and a Sanctuary beside the Academy is yours.",
+        "upgrade": "You have enough Guineas for something useful."
+      },
+      "placeholder": true
+    }
+  ]
+}

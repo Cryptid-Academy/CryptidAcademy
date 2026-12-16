@@ -1,0 +1,24 @@
+{
+  "carryLimit": 6,
+  "feedbackGuineas": 25,
+  "rewards": {
+    "sighting": 5,
+    "identify": 10,
+    "tame": 25
+  },
+  "firstFindMultiplier": 2,
+  "paidCapPerWeek": 20,
+  "commissionSlots": 3,
+  "placeholder": true,
+  "rumours": {
+    "afterGoals": 5,
+    "dossierSize": 3,
+    "dossierReward": 30,
+    "placeholder": true
+  },
+  "offer": {
+    "perfect": 10,
+    "good": 3,
+    "placeholder": true
+  }
+}

@@ -1,0 +1,85 @@
+# Added to the SDK defaults (which already skip dot-files, *.md, *.ts and dclcontext).
+# Private planning docs and mock-ups must never be uploaded to the World content server.
+docs
+CLAUDE.md
+test
+
+# KJ's full-size bait models (2048 px textures, 15 MB): the game uses the 512 px copies in Bait/light.
+assets/scene/Models/Bait/*.glb
+# KJ's full-size telephone, Book of Firsts and tea trolley (2048 px textures): the game uses the 512 px copies in Models/light (2 Dec).
+assets/scene/Models/Telephone.glb
+assets/scene/Models/BookOfFirsts.glb
+assets/scene/Models/TeaTrolley.glb
+# KJ's full building (2048 px library textures, about 130 MB on the GPU: phones stalled on load, 2 Dec); the game uses Models/light (textures capped at 1024 px).
+assets/scene/Models/CryptidAcademy_Building_v7.glb
+# Older building/interior/grounds versions kept on disk but not loaded (11 Dec): the game uses Building_v15, Interior_v13 and Grounds_v4, split from KJ's whole-scene export by tools/split_glb.py.
+assets/scene/Models/light/CryptidAcademy_Building_v7.glb
+assets/scene/Models/light/CryptidAcademy_Building_v10.glb
+assets/scene/Models/light/CryptidAcademy_Building_v11.glb
+assets/scene/Models/light/CryptidAcademy_Building_v12.glb
+assets/scene/Models/light/CryptidAcademy_Interior_v5.glb
+assets/scene/Models/light/CryptidAcademy_Interior_v6.glb
+assets/scene/Models/light/CryptidAcademy_Interior_v7.glb
+assets/scene/Models/light/CryptidAcademy_Grounds_v1.glb
+assets/scene/Models/light/CryptidAcademy_ExteriorPools_v1.glb
+assets/scene/Models/light/CryptidAcademy_XmasTree_2026.glb
+# 14 Dec: replaced by Interior_v9 (cute and cosy dressing).
+assets/scene/Models/light/CryptidAcademy_Interior_v8.glb
+assets/scene/Models/light/CryptidAcademy_Building_v13.glb
+assets/scene/Models/light/CryptidAcademy_Interior_v9.glb
+# 14 Dec, later: replaced by Interior_v11 (fireplace wood, candles, one tea trolley, shop shelves).
+assets/scene/Models/light/CryptidAcademy_Interior_v10.glb
+assets/scene/Models/light/CryptidAcademy_Grounds_v2.glb
+# 14 Dec, evening: replaced by Interior_v12 (shelf props, glass bells, fairy lights, tassels).
+assets/scene/Models/light/CryptidAcademy_Interior_v11.glb
+# 14 Dec, late: replaced by Interior_v13, Building_v15 and Grounds_v4 (tools/tune_glb.py).
+assets/scene/Models/light/CryptidAcademy_Interior_v12.glb
+assets/scene/Models/light/CryptidAcademy_Building_v14.glb
+assets/scene/Models/light/CryptidAcademy_Grounds_v3.glb
+
+# 14 Dec (KJ: what are we deploying that shouldn't be?): never loaded by the running scene.
+sounds-originals
+tools
+shared
+assets/scene/Models/CryptidAcademy_Environment_00.glb
+assets/scene/Sounds/Fx/waltzA.ogg
+assets/scene/Sounds/Fx/waltzB.mp3
+assets/scene/Sounds/Fx/wrd.mp3
+assets/scene/Sounds/Fx/stomp.mp3
+assets/scene/Sounds/Fx/tapA.mp3
+assets/scene/Sounds/typewriterBell.mp3
+# 14 Dec: the game loads Interior_v13_512 (tools/slim_glb.py --img 512); the full-size v13 stays on disk only.
+assets/scene/Models/light/CryptidAcademy_Interior_v13.glb
+# The hiding spots load the 512 px copies in light/.
+assets/scene/Models/Bush.glb
+assets/scene/Models/Tree.glb
+assets/scene/Models/RockA.glb
+assets/scene/Models/RockB.glb
+# 14 Dec, night: replaced by Interior_v14_512.
+assets/scene/Models/light/CryptidAcademy_Interior_v13_512.glb
+# 14 Dec: nothing loads these (the old lawn texture, a ticking sound KJ had removed).
+assets/scene/Images/lawnGrass.jpg
+assets/scene/Sounds/Ambience/tick03.mp3
+# 15 Dec: cobblestone and iron pictures halved (tools/slim_glb.py --half): replaced by Building_v16 and Grounds_v5.
+assets/scene/Models/light/CryptidAcademy_Building_v15.glb
+assets/scene/Models/light/CryptidAcademy_Grounds_v4.glb
+# 15 Dec: interior bump maps removed (tools/slim_glb.py --no-normals): replaced by Interior_v15_512.
+assets/scene/Models/light/CryptidAcademy_Interior_v14_512.glb
+# 15 Dec: the music is three new tracks (tools/score_music.py). Their full-size sources and the two old themes stay on disk only.
+assets/scene/Sounds/Music/*_2026-*.mp3
+assets/scene/Sounds/Music/academyTheme.mp3
+assets/scene/Sounds/Music/solarWinds.mp3
+assets/scene/Models/light/CryptidAcademy_Interior_v15_512.glb
+# 15 Dec: fairy-light string moved onto the chimney face: replaced by Interior_v17_512.
+assets/scene/Models/light/CryptidAcademy_Interior_v16_512.glb
+# 15 Dec audit: never loaded (only the ...Loud dance versions and no error sound are used).
+assets/scene/Sounds/Music/danceHero.mp3
+assets/scene/Sounds/Music/danceMandolin.mp3
+assets/scene/Sounds/Fx/error.mp3
+# 15 Dec playtest: the wind whistle is gone (KJ, four testers).
+assets/scene/Sounds/Ambience/windWhistle.mp3
+# 15 Dec: crest plaque above the fireplace added: replaced by Interior_v18_512.
+assets/scene/Models/light/CryptidAcademy_Interior_v17_512.glb
+# 15 Dec: mahogany material changed by KJ (no bump, metal from the map): replaced by Interior_v19_512 and Building_v17.
+assets/scene/Models/light/CryptidAcademy_Interior_v18_512.glb
+assets/scene/Models/light/CryptidAcademy_Building_v16.glb

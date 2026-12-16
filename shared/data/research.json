@@ -1,0 +1,25 @@
+{
+  "note": "The research page (V1 phase 3a): each creature's journal page has slots. Samples = that creature's normal-tier sampleIds that the player has filed (rec.identifiedSamples, so nothing new is stored); sketches = rec.research[creature].sketches up to `sketches`; bait = its favourite bait confirmed (phase 4 fills it). A creature reads (can be sighted, searched, offered bait) once the page is at least `readsAt` full, rounded up: 0 = the gate is OFF. 3d turned it on at 0.4: with 2+2+1 slots that needs 2, i.e. one filed sample plus one sketch (the guided onboarding files one sample; half = 0.5 would need 3). Creatures already met, and rumoured ones, always read. sketchRangeM: how close a sketch must be taken. Gilded/iridescent extra slots and visit rules are reserved in `tiers` for phase 5 and not read yet. Placeholder numbers for KJ. PHASE 5b: `tiers` is now read. A gilded/iridescent specimen of a creature needs that creature's tier page half full (`readsAt` of extraSlots: its filed samples of that tier + tier sketches) before it can be made out, and `visits` distinct days of work on the tier page (filing, sketching or logging it) before it can be befriended; iridescent also needs `minDays` between first and last visit. dayHours is the length of a 'day' (24; set small to playtest). A tier already befriended always reads.",
+  "slots": {
+    "sketches": 2,
+    "bait": 1
+  },
+  "readsAt": 0.4,
+  "sketchRangeM": 8,
+  "photoBonusGuineas": 2,
+  "tiers": {
+    "gilded": {
+      "extraSlots": 3,
+      "visits": 3,
+      "trust": 6
+    },
+    "iridescent": {
+      "extraSlots": 4,
+      "visits": 5,
+      "minDays": 3,
+      "trust": 12
+    },
+    "dayHours": 24
+  },
+  "placeholder": true
+}

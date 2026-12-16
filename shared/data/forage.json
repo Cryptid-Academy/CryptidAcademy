@@ -1,0 +1,27 @@
+{
+  "note": "Foraged ingredients (V1 phase 4c). Patches lie on the creatures' paths like samples; each is one ingredient (items.json, tags) that a player picks up once. `when`: 'any' = always; otherwise it grows only while one of these holds: 'night' (the day/night cycle, weather.json cycle, read from shared server time) or 'fog' (a fog bank). A patch whose condition ends fades away. `atLeast`: while a kind can grow, at least that many lie out, on top of the count (so each night and fog brings its crop at once). That crop lies on the routes nearest the Academy, cropAroundM from the middle of the grounds, and everything that grows only in dark or fog glows. Favourites only show to players who have filed a sample of that creature (its page says where to look). giftAfterSeconds: a guided player still without their favourite this long after the bait step began is handed one by the Quartermaster, so the track can never block. Placeholder numbers and placement for KJ.",
+  "live": 6,
+  "perExtraPlayer": 1,
+  "max": 10,
+  "lifetimeSeconds": 420,
+  "reachM": 3,
+  "apartM": 5,
+  "cropAroundM": [45, 58],
+  "guidedLifetimeSeconds": 900,
+  "guidedAroundM": [10, 18],
+  "giftAfterSeconds": 75,
+  "giftLine": "Here, dear, I found one in the back. Offer it gently.",
+  "kinds": [
+    { "item": "bait_bigfoot", "weight": 5, "when": ["any"] },
+    { "item": "bait_mothman", "weight": 4, "when": ["night", "fog"], "atLeast": 3 },
+    { "item": "bait_bigfoot_gilded", "weight": 0.8, "when": ["any"] },
+    { "item": "bait_mothman_gilded", "weight": 0.6, "when": ["night", "fog"] },
+    { "item": "bait_bigfoot_iridescent", "weight": 0.25, "when": ["fog"] },
+    { "item": "bait_mothman_iridescent", "weight": 0.25, "when": ["night"] },
+    { "item": "forage_clover", "weight": 3, "when": ["any"] },
+    { "item": "forage_toadstool", "weight": 3, "when": ["any"] },
+    { "item": "forage_thistle", "weight": 2, "when": ["any"] },
+    { "item": "forage_marsh_flower", "weight": 3, "when": ["any"] }
+  ],
+  "placeholder": true
+}

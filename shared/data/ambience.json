@@ -1,0 +1,108 @@
+{
+  "note": "Soundscape v2 (KJ, 12 Nov: v1 felt unintentional and noisy; wanted cosy, eerie, entertaining, welcoming): music first, quiet air under it. Score = KJ's three tracks (ElevenLabs, 15 Dec; tools/score_music.py), each played once in turn with 30 to 45 s of air between, so no tune follows itself. They play at one steady volume (playtest 12 Nov: changing it as players moved felt like stop-start); the forest bed still fades in and out. Air = clips cut from szegvari's \"Forest Birds Wind Dark Haunted Outdoor Eerie Atmo Atmosphere Cinematic\" (https://freesound.org/people/szegvari/sounds/617747/, CC0; credited in README.md), kept low. Volumes 0..1.",
+  "score": {
+    "fadePerSecond": 0.35,
+    "restSeconds": [30, 45],
+    "tracks": [
+      { "src": "assets/scene/Sounds/Music/lanterns.mp3", "seconds": 105 },
+      { "src": "assets/scene/Sounds/Music/quietShelves.mp3", "seconds": 120 },
+      { "src": "assets/scene/Sounds/Music/twilight.mp3", "seconds": 120 }
+    ],
+    "stems": [
+      {
+        "name": "theme",
+        "volume": 0.5,
+        "indoorVolume": 0.5,
+        "nearVolume": 0.5
+      }
+    ]
+  },
+  "clipSeconds": {
+    "assets/scene/Sounds/Music/lanterns.mp3": 105.0,
+    "assets/scene/Sounds/Music/quietShelves.mp3": 120.0,
+    "assets/scene/Sounds/Music/twilight.mp3": 120.0,
+    "assets/scene/Sounds/Music/dustMotes.mp3": 32.0,
+    "assets/scene/Sounds/Ambience/bedA.mp3": 15.1,
+    "assets/scene/Sounds/Ambience/bedB.mp3": 15.1
+  },
+  "beds": [
+    "assets/scene/Sounds/Ambience/bedA.mp3",
+    "assets/scene/Sounds/Ambience/bedB.mp3"
+  ],
+  "dust": {
+    "src": "assets/scene/Sounds/Music/dustMotes.mp3",
+    "loopSeconds": 30,
+    "volume": 0.18,
+    "nearM": 5,
+    "farM": 26
+  },
+  "bedSeconds": 15,
+  "bedOverlapSeconds": 5,
+  "bedFadeSeconds": 5,
+  "bedVolume": 0.12,
+  "bedIndoorFactor": 0.8,
+  "layers": [
+    {
+      "name": "birds",
+      "clips": [
+        "assets/scene/Sounds/Ambience/bird01.mp3",
+        "assets/scene/Sounds/Ambience/bird02.mp3",
+        "assets/scene/Sounds/Ambience/bird03.mp3",
+        "assets/scene/Sounds/Ambience/bird04.mp3",
+        "assets/scene/Sounds/Ambience/bird05.mp3",
+        "assets/scene/Sounds/Ambience/bird06.mp3"
+      ],
+      "everySeconds": [
+        8,
+        20
+      ],
+      "distanceM": [
+        12,
+        30
+      ],
+      "volume": [
+        0.2,
+        0.5
+      ],
+      "pitch": [
+        0.95,
+        1.1
+      ],
+      "indoorFactor": 0.3,
+      "hushed": true
+    },
+    {
+      "name": "ticks",
+      "clips": [
+        "assets/scene/Sounds/Ambience/tick01.mp3",
+        "assets/scene/Sounds/Ambience/tick02.mp3",
+        "assets/scene/Sounds/Ambience/tick04.mp3"
+      ],
+      "everySeconds": [
+        10,
+        25
+      ],
+      "distanceM": [
+        6,
+        16
+      ],
+      "volume": [
+        0.15,
+        0.35
+      ],
+      "pitch": [
+        0.9,
+        1.1
+      ],
+      "indoorFactor": 0.2,
+      "hushed": false
+    }
+  ],
+  "creatureNear": {
+    "withinM": 22,
+    "hushSeconds": 8,
+    "cooldownSeconds": 60
+  },
+  "musicDuck": 0.3,
+  "placeholder": true
+}

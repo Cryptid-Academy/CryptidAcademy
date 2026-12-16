@@ -1,0 +1,207 @@
+[
+  {
+    "id": "c_samples_3",
+    "text": "Collect 3 samples.",
+    "verb": "sample",
+    "creature": "any",
+    "count": 3,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": null,
+    "reward": {
+      "guineas": 15
+    },
+    "placeholder": true
+  },
+  {
+    "id": "c_file_2",
+    "text": "Hand in 2 samples at the library.",
+    "verb": "identify",
+    "creature": "any",
+    "count": 2,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": null,
+    "reward": {
+      "guineas": 15
+    },
+    "placeholder": true
+  },
+  {
+    "id": "c_sight_3",
+    "text": "Find 3 creatures.",
+    "verb": "sight",
+    "creature": "any",
+    "count": 3,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": null,
+    "reward": {
+      "guineas": 15
+    },
+    "placeholder": true
+  },
+  {
+    "id": "c_sight_bigfoot_2",
+    "text": "Find 2 Bigfoot.",
+    "verb": "sight",
+    "creature": "bigfoot",
+    "count": 2,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": null,
+    "reward": {
+      "guineas": 10
+    },
+    "placeholder": true
+  },
+  {
+    "id": "c_befriend_1",
+    "text": "Befriend a creature.",
+    "verb": "tame",
+    "creature": "any",
+    "count": 1,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": null,
+    "reward": {
+      "guineas": 25
+    },
+    "placeholder": true
+  },
+  {
+    "id": "c_heavy_bigfoot",
+    "text": "Find a Bigfoot over 180 kg.",
+    "verb": "sight",
+    "creature": "bigfoot",
+    "count": 1,
+    "minWeightKg": 180,
+    "rarity": null,
+    "requires": null,
+    "reward": {
+      "guineas": 20
+    },
+    "placeholder": true
+  },
+  {
+    "id": "c_gilded_sample",
+    "text": "Collect a golden sample.",
+    "verb": "sample",
+    "creature": "any",
+    "count": 1,
+    "minWeightKg": null,
+    "rarity": "gilded",
+    "requires": null,
+    "reward": {
+      "guineas": 25
+    },
+    "placeholder": true
+  },
+  {
+    "id": "c_bigfoot_samples_2",
+    "text": "Collect 2 Bigfoot samples.",
+    "verb": "sample",
+    "creature": "bigfoot",
+    "count": 2,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": null,
+    "reward": {
+      "guineas": 10
+    },
+    "placeholder": true
+  },
+  {
+    "id": "c_mothman_sight_2",
+    "text": "Find 2 Mothman.",
+    "verb": "sight",
+    "creature": "mothman",
+    "count": 2,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": {
+      "creature": "mothman"
+    },
+    "reward": {
+      "guineas": 20
+    },
+    "placeholder": true
+  },
+  {
+    "id": "c_mothman_samples_2",
+    "text": "Collect 2 Mothman samples.",
+    "verb": "sample",
+    "creature": "mothman",
+    "count": 2,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": {
+      "creature": "mothman"
+    },
+    "reward": {
+      "guineas": 15
+    },
+    "placeholder": true
+  },
+  {
+    "id": "c_befriend_mothman",
+    "text": "Befriend a Mothman.",
+    "verb": "tame",
+    "creature": "mothman",
+    "count": 1,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": {
+      "creature": "mothman"
+    },
+    "reward": {
+      "guineas": 35
+    },
+    "placeholder": true
+  },
+  {
+    "id": "c_together_sight",
+    "text": "Together: find 4 creatures with another scholar nearby.",
+    "verb": "sight",
+    "creature": "any",
+    "count": 4,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": null,
+    "reward": {
+      "guineas": 30
+    },
+    "together": true,
+    "placeholder": true
+  },
+  {
+    "id": "c_together_samples",
+    "text": "Together: collect 5 samples with another scholar nearby.",
+    "verb": "sample",
+    "creature": "any",
+    "count": 5,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": null,
+    "reward": {
+      "guineas": 30
+    },
+    "together": true,
+    "placeholder": true
+  },
+  {
+    "id": "c_together_file",
+    "text": "Together: hand in 3 samples with another scholar nearby.",
+    "verb": "identify",
+    "creature": "any",
+    "count": 3,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": null,
+    "reward": {
+      "guineas": 30
+    },
+    "together": true,
+    "placeholder": true
+  }
+]

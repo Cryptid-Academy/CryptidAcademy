@@ -1,0 +1,19 @@
+{
+  "note": "The poses the camera can catch, per creature with a model. Each is a card in assets/scene/Images/photos (<creature>.png for the first pose, <creature>_<id>.png for the rest), made from the creature's own animation (clip, and how far through it) by tools/pose_photos.py. The first pose is the one shown for photographs taken before poses existed.",
+  "poses": {
+    "bigfoot": [
+      {"id": "idle", "name": "At rest", "clip": "Idle", "at": 0},
+      {"id": "walk", "name": "On the move", "clip": "Walk", "at": 0.75},
+      {"id": "wave", "name": "A wave", "clip": "Wave", "at": 0.4},
+      {"id": "startled", "name": "Startled", "clip": "Startled", "at": 0.4},
+      {"id": "sit", "name": "Sitting", "clip": "SitContent", "at": 0.4}
+    ],
+    "mothman": [
+      {"id": "idle", "name": "At rest", "clip": "Idle", "at": 0},
+      {"id": "wings", "name": "Wings open", "clip": "WingsOpen", "at": 0.2},
+      {"id": "wave", "name": "A wave", "clip": "Wave", "at": 0.4},
+      {"id": "startled", "name": "Startled", "clip": "Startled", "at": 0.4},
+      {"id": "sit", "name": "Sitting", "clip": "SitContent", "at": 0.4}
+    ]
+  }
+}

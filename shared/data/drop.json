@@ -1,0 +1,13 @@
+{
+  "note": "The Mothman set (KJ, 10 Dec): five free wearables (collection 0xfe4e35d0…, 99 of each), each earned on its own: a Mothman milestone plus hours of active play (KJ, 10 Dec: the first three were too easy; now 15 sightings, a 3-star photo, a Mothman resident with its page full; nothing tied to a day, so long sessions still work) (moving or tapping; idle time does not count). No piece needs another, so a piece that runs out blocks nothing. The hood and jacket are hardest. Handed out by Decentraland's Rewards service: one dispenser per piece (one per address; KJ releases copies in weekly batches on the dispenser), its key in the server env var named by keyVar. A piece whose key is not set says it is not ready yet. Hours are first guesses for KJ.",
+  "creature": "mothman",
+  "supply": 99,
+  "rewardsUrl": "https://rewards.decentraland.org/api/rewards",
+  "pieces": [
+    { "id": "boots", "short": "15 sightings", "name": "Mothman Boots", "urn": "urn:decentraland:matic:collections-v2:0xfe4e35d056b0631ad25a53f9500b4ba92c04d331:0", "need": "sightings", "count": 15, "needText": "Sight Mothmen 15 times", "hours": 3, "keyVar": "REWARD_KEY_BOOTS" },
+    { "id": "gloves", "short": "3-star photo", "name": "Mothman Gloves", "urn": "urn:decentraland:matic:collections-v2:0xfe4e35d056b0631ad25a53f9500b4ba92c04d331:1", "need": "photo", "count": 3, "needText": "A 3-star photograph of a Mothman", "hours": 8, "keyVar": "REWARD_KEY_GLOVES" },
+    { "id": "trousers", "short": "Mothman at home", "name": "Mothman Trousers", "urn": "urn:decentraland:matic:collections-v2:0xfe4e35d056b0631ad25a53f9500b4ba92c04d331:4", "need": "resident", "needText": "A Mothman in your Sanctuary, its page full", "hours": 15, "keyVar": "REWARD_KEY_TROUSERS" },
+    { "id": "hood", "short": "Golden Mothman", "name": "Mothman Hood", "urn": "urn:decentraland:matic:collections-v2:0xfe4e35d056b0631ad25a53f9500b4ba92c04d331:2", "need": "gilded", "needText": "Befriend a Golden Mothman", "hours": 24, "keyVar": "REWARD_KEY_HOOD" },
+    { "id": "jacket", "short": "Iridescent Mothman", "name": "Mothman Jacket", "urn": "urn:decentraland:matic:collections-v2:0xfe4e35d056b0631ad25a53f9500b4ba92c04d331:3", "need": "iridescent", "needText": "Befriend an Iridescent Mothman", "hours": 40, "keyVar": "REWARD_KEY_JACKET" }
+  ]
+}

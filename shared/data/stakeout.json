@@ -1,0 +1,18 @@
+{
+  "note": "25 Nov, KJ: the Neko Atsume stakeout. Set bait on a dish stone, step back, and a creature comes to eat it. Times are seconds from the moment the dish is set.",
+  "on": false,
+  "offNote": "26 Nov, KJ: pulled for now. false hides the stones; a bait left on a dish goes back to the satchel.",
+  "reachM": 6,
+  "approachM": 9,
+  "waitS": 15,
+  "arriveS": 6,
+  "sniffS": 3,
+  "eatS": 4,
+  "contentS": 8,
+  "leaveS": 6,
+  "spots": [
+    {"x": 88, "z": 68},
+    {"x": 104, "z": 68},
+    {"x": 96, "z": 58}
+  ]
+}

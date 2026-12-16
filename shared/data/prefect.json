@@ -1,0 +1,42 @@
+{
+  "note": "The Prefect (V1 phase 2): a disapproving staff member who always says what to do next, so a player who skipped the story or lost the thread is never stuck. Stands by the Academy's spawn (standAt = metres from the spawn point). idleHintSeconds: with the goal unchanged and nothing open this long, a notice points the player to the Prefect. wayMs: how long the 3D arrows lead after 'Show me the way', whatever the Settings say. Placeholder name, look and lines for KJ.",
+  "name": "Prefect Grimsby",
+  "body": "male",
+  "wearables": [
+    "casual_hair_01",
+    "green_hoodie",
+    "oxford_pants",
+    "sport_black_shoes"
+  ],
+  "skin": [
+    0.85,
+    0.66,
+    0.52
+  ],
+  "hair": [
+    0.1,
+    0.09,
+    0.09
+  ],
+  "standAt": {
+    "x": -2.5,
+    "z": -12
+  },
+  "yawDeg": 200,
+  "idleHintSeconds": 90,
+  "wayMs": 60000,
+  "greet": [
+    "Hmph. Lost already?",
+    "Scholars must pay attention.",
+    "Do keep up."
+  ],
+  "next": "Your next task, scholar: ",
+  "done": "You have no tasks. Explore, or visit the keepers.",
+  "placeholder": true,
+  "scold": [
+    "You skipped the briefing. Naturally.",
+    "I saw you skip that. Scholars who skip get lost.",
+    "Every word was important. Listen to me instead."
+  ],
+  "approachM": 4.5
+}

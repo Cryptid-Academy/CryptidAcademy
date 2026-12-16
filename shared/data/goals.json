@@ -1,0 +1,434 @@
+[
+  {
+  "id": "g01_sample",
+  "text": "Search the grounds for a sample",
+  "verb": "sample",
+  "creature": "any",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": null,
+  "requires": null,
+  "target": "pickup",
+  "reward": {
+   "guineas": 5
+  },
+  "guided": true,
+  "placeholder": true
+ },
+ {
+  "id": "g02_file",
+  "text": "Take your sample to the library",
+  "verb": "identify",
+  "creature": "any",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": null,
+  "requires": null,
+  "target": "library",
+  "reward": {
+   "guineas": 10
+  },
+  "guided": true,
+  "placeholder": true
+ },
+ {
+  "id": "g03a_sketch",
+  "text": "Follow the tracks",
+  "textFound": "Photograph what you find",
+  "verb": "sketch",
+  "creature": "any",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": null,
+  "requires": null,
+  "target": "creature",
+  "reward": {
+   "guineas": 10
+  },
+  "guided": true,
+  "placeholder": true
+ },
+ {
+  "id": "g04_bait",
+  "text": "Gather some bait",
+  "verb": "bait",
+  "creature": "any",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": null,
+  "requires": null,
+  "target": "forage",
+  "reward": {
+   "guineas": 5
+  },
+  "guided": true,
+  "placeholder": true
+ },
+ {
+  "id": "g05_tame",
+  "text": "Offer it your bait",
+  "verb": "tame",
+  "creature": "any",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": null,
+  "requires": null,
+  "target": "creature",
+  "reward": {
+   "guineas": 15
+  },
+  "guided": true,
+  "placeholder": true
+ },
+ {
+  "id": "g05b_companion",
+  "text": "Stay by your friend and watch",
+  "verb": "companion",
+  "creature": "any",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": null,
+  "requires": null,
+  "target": "creature",
+  "reward": {
+   "guineas": 10
+  },
+  "quiet": true,
+  "placeholder": true
+ },
+ {
+  "id": "g05p_present",
+  "verb": "present",
+  "creature": "any",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": null,
+  "requires": null,
+  "target": "library",
+  "reward": {
+   "guineas": 10
+  },
+  "guided": false,
+  "text": "Show your friend to Mr Quill",
+  "quiet": true,
+  "placeholder": true
+ },
+ {
+  "id": "g06_three",
+  "text": "Find 3 Bigfoot",
+  "verb": "sight",
+  "creature": "bigfoot",
+  "count": 3,
+  "minWeightKg": null,
+  "rarity": null,
+  "requires": null,
+  "target": "creature",
+  "reward": {
+   "guineas": 150
+  },
+  "placeholder": true
+ },
+ {
+  "id": "g06c_build",
+  "text": "Build your Sanctuary",
+  "verb": "build",
+  "creature": "any",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": null,
+  "requires": null,
+  "target": "upgrades",
+  "reward": {
+   "guineas": 20
+  },
+  "placeholder": true,
+  "scene": {
+   "giver": "upgrades",
+   "lines": [
+    "Brasswick, at your service. You have a gift, scholar. What you want is a Sanctuary of your own.",
+    "Your friends may live there, take on new looks and come out walking. Visit me when you have enough Guineas."
+   ]
+  }
+ },
+ {
+  "id": "g05c_settle",
+  "hold": true,
+  "text": "Lead a friend home to your Sanctuary",
+  "verb": "settle",
+  "creature": "any",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": null,
+  "requires": null,
+  "target": "sanctuary",
+  "reward": {
+   "guineas": 25
+  },
+  "placeholder": true,
+  "scene": {
+   "giver": "upgrades",
+   "lines": [
+    "Now bring a friend home. Befriend a creature and lead it to your Sanctuary.",
+    "A welcome gift awaits you there."
+   ]
+  }
+ },
+ {
+  "id": "g06b_upgrade",
+  "text": "Choose an upgrade at the counter",
+  "verb": "upgrade",
+  "creature": "any",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": null,
+  "requires": null,
+  "target": "upgrades",
+  "reward": {
+   "guineas": 10
+  },
+  "placeholder": true
+ },
+ {
+  "id": "g07_claim",
+  "text": "Claim a quest reward",
+  "verb": "claim",
+  "creature": "any",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": null,
+  "requires": null,
+  "target": "noticeboard",
+  "reward": {
+   "guineas": 10
+  },
+  "placeholder": true
+ },
+ {
+  "id": "g08a_mothman_sample",
+  "text": "Find a Mothman sample and hand it in",
+  "verb": "identify",
+  "creature": "mothman",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": null,
+  "requires": {
+   "creature": "mothman"
+  },
+  "target": "library",
+  "reward": {
+   "guineas": 15
+  },
+  "arrows": false,
+  "placeholder": true,
+  "scene": {
+   "giver": "library",
+   "lines": [
+    "People say a creature with wings comes out in the evening. Find its sample, hand it in, then photograph it."
+   ]
+  }
+ },
+ {
+  "id": "g08s_mothman_sketch",
+  "text": "Photograph a Mothman",
+  "verb": "sketch",
+  "creature": "mothman",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": null,
+  "requires": {
+   "creature": "mothman"
+  },
+  "target": "creature",
+  "reward": {
+   "guineas": 10
+  },
+  "arrows": false,
+  "placeholder": true
+ },
+ {
+  "id": "g08_mothman",
+  "text": "Find a Mothman",
+  "verb": "sight",
+  "creature": "mothman",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": null,
+  "requires": {
+   "creature": "mothman"
+  },
+  "target": "creature",
+  "reward": {
+   "guineas": 10
+  },
+  "arrows": false,
+  "placeholder": true
+ },
+ {
+  "id": "g09_file5",
+  "text": "Hand in 5 samples",
+  "verb": "identify",
+  "creature": "any",
+  "count": 5,
+  "minWeightKg": null,
+  "rarity": null,
+  "requires": null,
+  "target": "library",
+  "reward": {
+   "guineas": 25
+  },
+  "arrows": false,
+  "placeholder": true
+ },
+ {
+  "id": "g11_heavy",
+  "text": "Find a Bigfoot over 170 kg",
+  "verb": "sight",
+  "creature": "bigfoot",
+  "count": 1,
+  "minWeightKg": 170,
+  "rarity": null,
+  "requires": null,
+  "target": "creature",
+  "reward": {
+   "guineas": 30
+  },
+  "arrows": false,
+  "placeholder": true
+ },
+ {
+  "id": "g12_tame_mothman",
+  "text": "Befriend a Mothman",
+  "needs": {
+   "item": "bait_mothman",
+   "text": "Find Mothman bait at night or in fog"
+  },
+  "verb": "tame",
+  "creature": "mothman",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": null,
+  "requires": {
+   "creature": "mothman"
+  },
+  "target": "creature",
+  "reward": {
+   "guineas": 40
+  },
+  "arrows": false,
+  "placeholder": true
+ },
+ {
+  "id": "g10a_gilded_sample",
+  "text": "Find a golden sample and hand it in",
+  "verb": "identify",
+  "creature": "any",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": "gilded",
+  "requires": null,
+  "target": "library",
+  "reward": {
+   "guineas": 15
+  },
+  "arrows": true,
+  "placeholder": true,
+  "scene": {
+   "giver": "library",
+   "lines": [
+    "Bring me a golden sample, if you please. Look for its golden shine."
+   ]
+  }
+ },
+ {
+  "id": "g10_gilded",
+  "text": "Find a golden creature",
+  "verb": "sight",
+  "creature": "any",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": "gilded",
+  "requires": null,
+  "target": "creature",
+  "reward": {
+   "guineas": 25
+  },
+  "placeholder": true,
+  "scene": {
+   "giver": "library",
+   "lines": [
+    "Now you can see golden creatures. Go and find one."
+   ]
+  },
+  "arrows": false
+ },
+ {
+  "id": "g10b_gilded_tame",
+  "text": "Befriend a golden creature",
+  "verb": "tame",
+  "creature": "any",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": "gilded",
+  "requires": null,
+  "target": "creature",
+  "reward": {
+   "guineas": 30
+  },
+  "arrows": false,
+  "placeholder": true
+ },
+ {
+  "id": "g10c_present_gilded",
+  "text": "Show your golden friend to Mr Quill",
+  "verb": "present",
+  "creature": "any",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": "gilded",
+  "requires": null,
+  "target": "library",
+  "reward": {
+   "guineas": 30
+  },
+  "arrows": false,
+  "placeholder": true,
+  "scene": {
+   "giver": "library",
+   "lines": [
+    "A golden friend! Bring it to me while it still walks with you."
+   ]
+  }
+ },
+ {
+  "id": "g13_iridescent",
+  "text": "Find an iridescent creature",
+  "verb": "sight",
+  "creature": "any",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": "iridescent",
+  "requires": null,
+  "target": "creature",
+  "reward": {
+   "guineas": 60
+  },
+  "arrows": false,
+  "placeholder": true
+ },
+ {
+  "id": "g14_25",
+  "text": "Find 25 creatures",
+  "verb": "sight",
+  "creature": "any",
+  "count": 25,
+  "minWeightKg": null,
+  "rarity": null,
+  "requires": null,
+  "target": "creature",
+  "reward": {
+   "guineas": 50
+  },
+  "arrows": false,
+  "placeholder": true
+ }
+]

@@ -1,0 +1,26 @@
+{
+  "note": "Bait reactions (V1 phase 4b). An ingredient offered to a creature is judged by its tags against the creature's taste (creatures.json taste): its own favourite = accepted; shares a 'likes' tag = it SNIFFS (warmer); shares a 'dislikes' tag = it RECOILS (the wrong-bait table in spawn.json, item used up); otherwise it IGNORES (colder). Sniffs and ignores keep the item and start a per-player cooldown on that creature. tagClues: what a reaction teaches about a tag, shown on the research page. All text placeholder, for KJ.",
+  "cooldownSeconds": 3,
+  "warmStaySeconds": 25,
+  "coldSwatChance": 0.4,
+  "lines": {
+    "cooling": "The {name} is still thinking about the last bait. Wait a moment."
+  },
+  "tagClues": {
+    "likes": {
+      "sweet": "It likes sweet things.",
+      "fruit": "It likes fruit.",
+      "green": "Something green appeals to it.",
+      "fungal": "It likes mushrooms.",
+      "damp": "It likes wet places.",
+      "night": "It likes things that grow at night.",
+      "flower": "Flowers interest it."
+    },
+    "dislikes": {
+      "sweet": "Sweet things make it ill.",
+      "fungal": "It will not eat mushrooms.",
+      "bitter": "It hates bitter things.",
+      "damp": "It stays away from wet things."
+    }
+  }
+}

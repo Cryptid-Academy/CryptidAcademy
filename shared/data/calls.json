@@ -1,0 +1,10 @@
+{
+  "note": "The old phone in the library (V1 phase 2): it rings the first time a scholar visits each day (once onboarding is over). Calls play in order, one per day, and the last one repeats nothing: after it the phone stays quiet. Past calls are kept in the phone's log (tap the phone). The Dean's voice; one idea per chapter. All lines placeholder, for KJ to write.",
+  "calls": [
+    { "id": "c1", "lines": ["...is this thing working? Quill? No. No one there.", "If you hear this, I am in the forest. The creatures are real. I am so close.", "The tracks lead north. I will call again."] },
+    { "id": "c2", "lines": ["The Bigfoot likes berries, I think. Or mushrooms. I keep forgetting which I wrote down.", "Check my notes in the library. Go slowly, or it will run."] },
+    { "id": "c3", "lines": ["Something else lives here. It has wings. It watches from the trees.", "I will not say more over the phone."] },
+    { "id": "c4", "lines": ["Quill, if you are listening: I am not lost. I am following them.", "Look after the Academy."] }
+  ],
+  "placeholder": true
+}

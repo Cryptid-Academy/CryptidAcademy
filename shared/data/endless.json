@@ -1,0 +1,20 @@
+{
+  "note": "Goals that never run out (KJ, 1 Dec), offered once goals.json is finished. Each comes from the next gap in the player's field guide, taking turns: a pose not yet photographed, a Sanctuary look not yet photographed, a rarer kind not yet befriended. With nothing missing, one study a week, in rotation. {name} = creature, {tier} = golden/iridescent, {look} = the Sanctuary look.",
+  "reward": { "pose": 10, "look": 10, "rare": 40, "study": 20 },
+  "poses": [
+    { "pose": "wave", "text": "Photograph a {name} waving" },
+    { "pose": "wings", "text": "Photograph a {name} with its wings open" },
+    { "pose": "startled", "text": "Photograph a startled {name}" },
+    { "pose": "sit", "text": "Photograph a {name} sitting" },
+    { "pose": "idle", "text": "Photograph a {name} at rest" }
+  ],
+  "rareText": "Befriend a {tier} {name}",
+  "lookText": "Photograph your {look} {name}",
+  "homeText": "Photograph your {name} at home",
+  "studies": [
+    { "text": "This week: note 5 creatures", "verb": "sight", "count": 5 },
+    { "text": "This week: photograph 3 creatures", "verb": "sketch", "count": 3 },
+    { "text": "This week: befriend 2 creatures", "verb": "tame", "count": 2 }
+  ],
+  "placeholder": true
+}

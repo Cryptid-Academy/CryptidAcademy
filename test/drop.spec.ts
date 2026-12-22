@@ -13,17 +13,18 @@ describe('the Mothman set', () => {
     expect(new Set(drop.pieces.map((p) => p.urn)).size).toBe(5)
     expect(new Set(drop.pieces.map((p) => p.keyVar)).size).toBe(5)
     expect(piece('jacket').hours).toBeGreaterThan(piece('hood').hours)
+    expect(piece('jacket').hours).toBeLessThan(15) // players, 22 Dec: 15 h feels long
   })
   it('needs the milestone and the hours, and nothing else', () => {
     const rec = newRecord('0xd', 0)
     rec.creatures.mothman.sightings = 14
-    rec.activeS = 3 * H
+    rec.activeS = 2 * H
     expect(pieceState(rec, piece('boots'))).toBe('locked')
     rec.creatures.mothman.sightings = 15
     expect(milestoneMet(rec, piece('boots'))).toBe(true)
     expect(pieceState(rec, piece('boots'))).toBe('ready')
-    rec.activeS = 2.9 * H
-    expect(hoursPlayed(rec)).toBeCloseTo(2.9)
+    rec.activeS = 1.9 * H
+    expect(hoursPlayed(rec)).toBeCloseTo(1.9)
     expect(pieceState(rec, piece('boots'))).toBe('locked') // not enough hours
   })
   it('a hard piece never waits on an easier one', () => {

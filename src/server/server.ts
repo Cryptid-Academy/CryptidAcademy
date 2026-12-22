@@ -23,7 +23,7 @@ import { FunnelStep, isClientStep, markSteps, stepsOf } from '../../shared/funne
 import { dayOf, FunnelRow, funnelFromCsv, funnelKey, funnelToCsv, upsert } from './funnelLog'
 import { Completion, creditsKey, fromCsv, placeOf, placesLeft, toCsv } from './quests/credits'
 import { startOver, admireSanctuary, applyIntent, createWorld, holdSpawn, newRecord, normaliseRecord, partyShare, PlayerPos, rewardEncounter, settleGoals } from './state/rules'
-import { refillCommissions } from '../../shared/commissions'
+import { plantsWanted, refillCommissions } from '../../shared/commissions'
 import ranksJson from '../../shared/data/ranks.json'
 import itemsJson from '../../shared/data/items.json'
 import { rarityOf, rarityWord } from '../../shared/rarity'
@@ -402,21 +402,24 @@ function tickForage(now: number) {
     world.forage.set(f.id, { ...f, collectedBy: new Set() })
     changed = true
   }
-  // A scholar at the rare-bait step gets a patch of their own whenever none lies out for them (it grows by day or night as that food does).
+  // A scholar at the rare-bait step, or with a commission for a named plant, gets a patch of their own whenever none lies out for them (it
+  // grows by day or night as that food does).
   for (const address of lastSeen.keys()) {
     const rec = records.get(address)
     const g = rec && currentGoal(rec)
     const baits = rec && g?.verb === 'tame' && g.rarity ? tierBait(rec, g.rarity, g.creature) : null
-    if (!baits) continue
-    const ids = baits.map((b) => b.item)
-    if ([...world.forage.values()].some((p) => ids.includes(p.sampleId) && !p.collectedBy.has(address) && (!p.ownedBy || p.ownedBy === address))) continue
-    const item = growingNow(ids, cond)
-    if (!item) continue
-    const [lo, hi] = forageConfig.cropAroundM
-    const f = rollForage(`f${++forageCounter}`, now, playerPositions(), Math.random, cond, findSpots(), item, { ...lawnCentre, lo, hi })
-    f.expiresAt = now + forageConfig.guidedLifetimeSeconds * 1000
-    world.forage.set(f.id, { ...f, ownedBy: address, collectedBy: new Set() })
-    changed = true
+    const wanted = plantsWanted(rec).map((i) => [i])
+    if (baits) wanted.push(baits.map((b) => b.item))
+    for (const ids of wanted) {
+      if ([...world.forage.values()].some((p) => ids.includes(p.sampleId) && !p.collectedBy.has(address) && (!p.ownedBy || p.ownedBy === address))) continue
+      const item = growingNow(ids, cond)
+      if (!item) continue
+      const [lo, hi] = forageConfig.cropAroundM
+      const f = rollForage(`f${++forageCounter}`, now, playerPositions(), Math.random, cond, findSpots(), item, { ...lawnCentre, lo, hi })
+      f.expiresAt = now + forageConfig.guidedLifetimeSeconds * 1000
+      world.forage.set(f.id, { ...f, ownedBy: address, collectedBy: new Set() })
+      changed = true
+    }
   }
   // The bait step of the guided onboarding: patches near the player, owned by them: their creature's favourite plus a liked and a disliked
   // ingredient, so the first offers are trial and error (KJ, 25 Nov); the Quartermaster's gift if it takes too long or two offers have failed.

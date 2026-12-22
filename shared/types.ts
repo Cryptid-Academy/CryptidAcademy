@@ -54,7 +54,7 @@ export interface UnlockRule {
 }
 
 export type VoteWant = 'yes' | 'perhaps' | 'no'
-export type QuestVerb = 'sight' | 'sample' | 'identify' | 'tame' | 'sell' | 'bait' | 'claim' | 'companion' | 'upgrade' | 'settle' | 'build' | 'present' | 'lamp' | 'sketch' // companion: Forage, an encounter or Farewell with a befriended creature; upgrade: one bought at the counter; settle: a creature led home to the Sanctuary
+export type QuestVerb = 'sight' | 'sample' | 'identify' | 'tame' | 'sell' | 'bait' | 'claim' | 'companion' | 'upgrade' | 'settle' | 'build' | 'present' | 'lamp' | 'sketch' | 'forage' | 'feed' // forage: any plant picked in the grounds; feed: a meal for a resident; companion: Forage, an encounter or Farewell with a befriended creature; upgrade: one bought at the counter; settle: a creature led home to the Sanctuary
 export type QuestSlot = 'anchor' | 'rotating' | 'group'
 export type QuestPeriod = 'weekly' | 'daily'
 
@@ -113,6 +113,8 @@ export interface CommissionDef {
   requires: { creature: CreatureId } | null // only drawn once this creature is unlocked
   reward: { guineas: number }
   together?: boolean // counts only while another scholar is nearby (KJ, 18 Nov: shared commissions)
+  home?: boolean // only drawn for a scholar with a creature living in their Sanctuary
+  item?: string // only this item counts (a plant to gather); the server keeps one growing for the scholar who needs it
   placeholder?: boolean
 }
 
@@ -703,6 +705,7 @@ export interface GameEvent {
   count: number
   weightKg: number | null // set for sight and tame
   rarity?: Rarity // the specimen's or sample's tier, for sight, tame, sample and identify
+  item?: string // the plant picked, for forage
   source?: 'play' | 'trap' // where it came from; omitted means play. Paid quests count play only
 }
 

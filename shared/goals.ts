@@ -150,6 +150,7 @@ export function goalCounts(g: GoalDef | CommissionDef, e: GameEvent): boolean {
   if (g.creature !== 'any' && g.creature !== e.creature) return false
   if (g.minWeightKg !== null && (e.weightKg === null || e.weightKg < g.minWeightKg)) return false
   if (g.rarity !== null && e.rarity !== g.rarity) return false
+  if ('item' in g && g.item !== e.item) return false
   return true
 }
 

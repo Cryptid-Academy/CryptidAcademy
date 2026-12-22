@@ -52,6 +52,7 @@ import { companion, encounterPhase, followEndsAt, heelSpot } from '../../../shar
 import { photoButtonFor, PhotoSubject, tiptoeForMs, updatePhotoZone } from '../world/photoZone'
 import { currentGoal, guided, pickFocus } from '../../../shared/goals'
 import { goalPhoto } from '../../../shared/endless'
+import { photoWanted } from '../../../shared/commissions'
 import { posesOf } from '../../../shared/photos'
 import { nudgeCompanion } from '../ui/companion'
 import { offering, offeringTo, offerPending, onOfferSent, startOffer } from '../ui/offer'
@@ -1365,7 +1366,7 @@ function update() {
     // One word: the label above says the rest (phones cut long hover text off).
     // Once sketched, the word says so and the tap no longer offers a sketch (KJ, 25 Nov: it kept pointing at a sketch that could not be redone).
     const thinTier = catalogued && !spawn.grand && readsTier(items, client.record?.identifiedSamples, spawn.rarity) && !readsTierPage(client.record, spawn.creature, spawn.rarity)
-    const forGoal = catalogued && !hazy && !spawn.grand && spawn.takenBy === null && goalPhoto(currentGoal(client.record), spawn.creature)
+    const forGoal = catalogued && !hazy && !spawn.grand && spawn.takenBy === null && (goalPhoto(currentGoal(client.record), spawn.creature) || photoWanted(client.record, spawn.creature))
     const wanted = catalogued && ((!hazy && shapeOf(spawn)) || thinTier || forGoal) && (!sketched.has(spawn.id) || !!askedPose(spawn)) && Date.now() >= s.startledUntil
     if (wanted && me && s.shown) subjects.push({ anchor: s.anchor, distM: flat(s.shown, me), reachM: researchConfig.sketchRangeM + bodyRadius(def, spawn.weightKg) - RING_INSIDE_M, shoot: () => { const at = playerXZ(); if (screenFree()) sketchIt(s, spawn, m, at) }, creep: !hazy && shapeOf(spawn) })
     if (catalogued && !hazy && (shapeOf(spawn) || thinTier)) setHover(s, sketched.has(spawn.id) ? 'Photographed' : 'Photograph')

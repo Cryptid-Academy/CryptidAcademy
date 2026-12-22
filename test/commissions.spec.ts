@@ -3,7 +3,9 @@ import { describe, expect, it } from '@jest/globals'
 import economyJson from '../shared/data/economy.json'
 import pathsJson from '../shared/data/paths.json'
 import commissionsJson from '../shared/data/commissions.json'
-import { commissionById } from '../shared/commissions'
+import { commissionById, photoWanted, plantsWanted, refillCommissions } from '../shared/commissions'
+import { forageConfig } from '../shared/forage'
+import { goalDefs } from '../shared/goals'
 import { CommissionDef, EconomyConfig, PathDef, PlayerRecord } from '../shared/types'
 import { applyIntent, createWorld, newRecord, normaliseRecord, PlayerPos, World } from '../src/server/state/rules'
 
@@ -64,6 +66,88 @@ describe('commissions', () => {
     expect(rec.commissions!.open[0].count).toBe(0)
     applyIntent(rec, { type: 'collectSample', pickupId: 'g', sampleId: 'sample_bigfoot_footprint_gilded' }, world, NOW, HERE)
     expect(rec.commissions!.open[0].completedAt).toBe(NOW)
+  })
+
+  it('counts only the plant a commission names', () => {
+    const world: World = createWorld()
+    const rec = newRecord('0xaaa', NOW)
+    rec.commissions!.open = ['c_thistle_2', 'c_clover_3'].map((id) => ({ id, count: 0, completedAt: null }))
+    const pick = (id: string, item: string) => {
+      world.forage.set(id, { id, sampleId: item, position: { x: HERE!.x, y: 0, z: HERE!.z }, expiresAt: NOW + 60_000, collectedBy: new Set() })
+      return applyIntent(rec, { type: 'collectForage', pickupId: id, itemId: item }, world, NOW, HERE)
+    }
+    const counts = () => rec.commissions!.open.map((o) => o.count)
+    expect(pick('a', 'forage_thistle').ok).toBe(true)
+    expect(counts()).toEqual([1, 0])
+    expect(pick('b', 'forage_clover').ok).toBe(true)
+    expect(counts()).toEqual([1, 1])
+    expect(pick('b', 'forage_clover').ok).toBe(true) // the same id laid out afresh is a new patch
+    expect(pick('c', 'forage_clover').ok).toBe(true)
+    expect(rec.commissions!.open.map((o) => o.completedAt)).toEqual([null, NOW])
+  })
+
+  it('names the plants still wanted, once commissions are open and onboarding is over', () => {
+    const rec = newRecord('0xaaa', NOW)
+    rec.commissions!.open = [{ id: 'c_clover_3', count: 0, completedAt: null }, { id: 'c_marsh_3', count: 3, completedAt: NOW }]
+    expect(plantsWanted(rec)).toEqual([])
+    rec.visitDays.push('2026-11-13')
+    expect(plantsWanted(rec)).toEqual([]) // still guided
+    rec.goals = { done: goalDefs.map((g) => g.id), progress: null }
+    expect(plantsWanted(rec)).toEqual(['forage_clover'])
+  })
+
+  it('asks for every plant that has no other use, and only those (KJ, 22 Dec)', () => {
+    const unused = forageConfig.kinds.map((k) => k.item).filter((i) => i.startsWith('forage_')).sort()
+    expect([...new Set(pool.filter((c) => c.verb === 'forage').map((c) => c.item))].sort()).toEqual(unused)
+    for (let k = 0; k < 150; k++) {
+      const rec = newRecord('0xaaa', NOW)
+      rec.commissions = { open: [], drawn: k * 3 }
+      refillCommissions(rec)
+      const plants = ids(rec).map((id) => commissionById(id)!.item).filter((i) => i)
+      expect(new Set(plants).size).toBe(plants.length)
+    }
+  })
+
+  it('asks for meals only of a scholar with a resident', () => {
+    const drawn = (rec: PlayerRecord) => {
+      const seen = new Set<string>()
+      for (let k = 0; k < 150; k++) {
+        rec.commissions = { open: [], drawn: k * 3 }
+        refillCommissions(rec)
+        ids(rec).forEach((id) => seen.add(id))
+      }
+      return seen.has('c_feed_3')
+    }
+    const rec = newRecord('0xaaa', NOW)
+    expect(drawn(rec)).toBe(false)
+    rec.residents = [{ id: 'r1', spawnId: 'r1', creature: 'bigfoot', rarity: 'normal', weightKg: 40, keptAt: NOW }]
+    expect(drawn(rec)).toBe(true)
+  })
+
+  it('counts a meal, and lets a photograph be taken with the page full while a commission wants it', () => {
+    const world: World = createWorld()
+    const rec = newRecord('0xaaa', NOW)
+    rec.visitDays.push('2026-11-13')
+    rec.goals = { done: goalDefs.map((g) => g.id), progress: null }
+    rec.residents = [{ id: 'r1', spawnId: 'r1', creature: 'bigfoot', rarity: 'normal', weightKg: 40, keptAt: NOW }]
+    rec.inventory.bait.bait_bigfoot = 1
+    rec.commissions!.open = [{ id: 'c_feed_3', count: 0, completedAt: null }]
+    expect(applyIntent(rec, { type: 'feed', residentId: 'r1', itemId: 'bait_bigfoot' }, world, NOW, null).ok).toBe(true)
+    expect(rec.commissions!.open[0].count).toBe(1)
+
+    rec.goals.done.push('e:pose:bigfoot:wave')
+    rec.research = { bigfoot: { sketches: 9 } }
+    rec.creatures.bigfoot = { ...rec.creatures.bigfoot, unlocked: true, state: 'unseen', sightings: 0 } // no long-term goal asks for a photograph
+    const spawn = (id: string) => world.spawns.set(id, { id, creature: 'bigfoot', rarity: 'normal', weightKg: 200, spawnedAt: NOW, expiresAt: NOW + 60_000, takenBy: null, tamedAt: null, pathId: 'x', offsetS: 0 } as never)
+    const shoot = (id: string) => applyIntent(rec, { type: 'sketch', spawnId: id, pose: 'idle' }, world, NOW, null).ok
+    spawn('s1')
+    expect(photoWanted(rec, 'bigfoot')).toBe(false)
+    expect(shoot('s1')).toBe(false)
+    rec.commissions!.open = [{ id: 'c_photo_3', count: 0, completedAt: null }]
+    expect(shoot('s1')).toBe(true)
+    expect(shoot('s1')).toBe(false) // one photograph a creature
+    expect(rec.commissions!.open[0].count).toBe(1)
+    expect(rec.research.bigfoot.sketches).toBe(9)
   })
 
   it('refuses to claim an unfinished commission', () => {

@@ -23,7 +23,7 @@ import { goalPhoto } from '../../../shared/endless'
 import { grandHunt } from '../../../shared/grandHunt'
 import { DRINK_PRICE, heartsLive, heartsOf, loseHeart, MAX_HEARTS, WINDED_LINE, winded } from '../../../shared/health'
 import { DISH_SPOTS, dishReady, dishSample, stakeoutCfg } from '../../../shared/stakeout'
-import { commissionById, refillCommissions } from '../../../shared/commissions'
+import { commissionById, photoWanted, refillCommissions } from '../../../shared/commissions'
 import { carryLimitOf, forSale, lanternLit, lanternOf, owns, boughtLine, upgrades, upgradeById, upgradeFactor, upgradeOf } from '../../../shared/upgrades'
 import { catalogue, dossierSize, filedFor, isRumoured, rumoursOpen } from '../../../shared/rumours'
 import { cleanSettings } from '../../../shared/settings'
@@ -435,7 +435,7 @@ function collectSample(rec: PlayerRecord, pickupId: string, sampleId: string, wo
 
 // Picking up a foraged ingredient (V1 phase 4c). Like a sample: once per player, within reach, if the satchel has room. A favourite
 // (an ingredient that is a creature's own bait) is only for players who have filed a sample of that creature, and counts as the
-// 'bait' event for goals; decoys count for nothing but the satchel.
+// 'bait' event for goals; every plant, decoys too, counts as 'forage' for commissions.
 // The Dean's belongings (V1 phase 6b): fixed spots in shared/data/belongings.json, each gathered once per player.
 function findBelonging(rec: PlayerRecord, id: string, pos: PlayerPos): IntentResult {
   const b = belongingById(id)
@@ -504,7 +504,7 @@ function feedResident(rec: PlayerRecord, residentId: string, itemId: string, wor
   res.fed = (res.fed ?? 0) + points
   res.weightKg = grownWeight(res.creature, res.weightKg, points * (quality === 'perfect' ? 1.5 : 1)) // the client's word for its timing, as with offers
   feedDay(rec, res, now)
-  return accept(rec, [], [])
+  return accept(rec, [event('feed', res.creature)], [])
 }
 
 
@@ -522,7 +522,8 @@ function collectForage(rec: PlayerRecord, pickupId: string, itemId: string, worl
   if (carried(rec) + 1 > carryLimitOf(rec)) return reject(SATCHEL_FULL)
   node.collectedBy.add(rec.address)
   rec.inventory.bait[itemId] = (rec.inventory.bait[itemId] ?? 0) + 1
-  return accept(rec, item.creature ? [event('bait', item.creature, 1)] : [], [])
+  const picked: GameEvent = { ...event('forage', 'any'), rarity: rarityOf(item), item: itemId }
+  return accept(rec, item.creature ? [event('bait', item.creature, 1), picked] : [picked], [])
 }
 
 // Filing at the library: a correct match takes the sample out of the satchel and pays its research grant (its
@@ -545,8 +546,8 @@ function sketch(rec: PlayerRecord, spawnId: string, world: World, now: number, p
   const d = reachTo(s, pos, now, world, seen)
   if (d !== null && d - girth(s) > researchConfig.sketchRangeM + SLACK_M + guidedSlack(rec)) return tooFar('Get closer to take its photograph.')
   const done = sketchedBy.get(s) ?? new Set<string>()
-  const asked = goalPhoto(currentGoal(rec), s.creature) // the goal in hand asks for this photograph, full page or not (a missed pose can be retried)
-  const again = asked && !!currentGoal(rec)?.pose
+  const asked = goalPhoto(currentGoal(rec), s.creature) || photoWanted(rec, s.creature) // the goal in hand or a commission asks for this photograph, full page or not (a missed pose can be retried)
+  const again = goalPhoto(currentGoal(rec), s.creature) && !!currentGoal(rec)?.pose
   if (done.has(rec.address) && !again) return reject('Already photographed.')
   const page = rec.research?.[s.creature] ?? { sketches: 0 }
   const rare = s.rarity !== 'normal' && !s.grand

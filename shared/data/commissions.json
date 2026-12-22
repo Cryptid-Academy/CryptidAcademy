@@ -203,5 +203,186 @@
     },
     "together": true,
     "placeholder": true
+  },
+  {
+    "id": "c_clover_3",
+    "text": "Gather 3 Wild clover.",
+    "verb": "forage",
+    "creature": "any",
+    "count": 3,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": null,
+    "reward": {
+      "guineas": 20
+    },
+    "item": "forage_clover",
+    "placeholder": true
+  },
+  {
+    "id": "c_toadstool_3",
+    "text": "Gather 3 Grey mushrooms.",
+    "verb": "forage",
+    "creature": "any",
+    "count": 3,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": null,
+    "reward": {
+      "guineas": 20
+    },
+    "item": "forage_toadstool",
+    "placeholder": true
+  },
+  {
+    "id": "c_thistle_2",
+    "text": "Gather 2 Bitter weed.",
+    "verb": "forage",
+    "creature": "any",
+    "count": 2,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": null,
+    "reward": {
+      "guineas": 15
+    },
+    "item": "forage_thistle",
+    "placeholder": true
+  },
+  {
+    "id": "c_marsh_3",
+    "text": "Gather 3 Marsh flowers.",
+    "verb": "forage",
+    "creature": "any",
+    "count": 3,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": null,
+    "reward": {
+      "guineas": 20
+    },
+    "item": "forage_marsh_flower",
+    "placeholder": true
+  },
+  {
+    "id": "c_clover_5",
+    "text": "Gather 5 Wild clover.",
+    "verb": "forage",
+    "creature": "any",
+    "count": 5,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": null,
+    "reward": {
+      "guineas": 30
+    },
+    "item": "forage_clover",
+    "placeholder": true
+  },
+  {
+    "id": "c_toadstool_5",
+    "text": "Gather 5 Grey mushrooms.",
+    "verb": "forage",
+    "creature": "any",
+    "count": 5,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": null,
+    "reward": {
+      "guineas": 30
+    },
+    "item": "forage_toadstool",
+    "placeholder": true
+  },
+  {
+    "id": "c_thistle_4",
+    "text": "Gather 4 Bitter weed.",
+    "verb": "forage",
+    "creature": "any",
+    "count": 4,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": null,
+    "reward": {
+      "guineas": 25
+    },
+    "item": "forage_thistle",
+    "placeholder": true
+  },
+  {
+    "id": "c_marsh_5",
+    "text": "Gather 5 Marsh flowers.",
+    "verb": "forage",
+    "creature": "any",
+    "count": 5,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": null,
+    "reward": {
+      "guineas": 30
+    },
+    "item": "forage_marsh_flower",
+    "placeholder": true
+  },
+  {
+    "id": "c_together_toadstool",
+    "text": "Together: gather 4 Grey mushrooms with another scholar nearby.",
+    "verb": "forage",
+    "creature": "any",
+    "count": 4,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": null,
+    "reward": {
+      "guineas": 30
+    },
+    "item": "forage_toadstool",
+    "together": true,
+    "placeholder": true
+  },
+  {
+    "id": "c_together_marsh",
+    "text": "Together: gather 4 Marsh flowers with another scholar nearby.",
+    "verb": "forage",
+    "creature": "any",
+    "count": 4,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": null,
+    "reward": {
+      "guineas": 30
+    },
+    "item": "forage_marsh_flower",
+    "together": true,
+    "placeholder": true
+  },
+  {
+    "id": "c_feed_3",
+    "text": "Feed your Sanctuary friends 3 meals.",
+    "verb": "feed",
+    "creature": "any",
+    "count": 3,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": null,
+    "reward": {
+      "guineas": 20
+    },
+    "home": true,
+    "placeholder": true
+  },
+  {
+    "id": "c_photo_3",
+    "text": "Photograph 3 creatures.",
+    "verb": "sketch",
+    "creature": "any",
+    "count": 3,
+    "minWeightKg": null,
+    "rarity": null,
+    "requires": null,
+    "reward": {
+      "guineas": 20
+    },
+    "placeholder": true
   }
 ]

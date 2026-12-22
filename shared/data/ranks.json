@@ -1,5 +1,5 @@
 {
-  "note": "Scholar ranks (KJ, 12 Nov): a title over the head and on the card, from points worked out from the record (nothing new is saved). points: per logged sighting, per kind of sample filed, per species befriended, per keepsake stamp, per goal done. 28 Nov (KJ: Field scholar came during onboarding, at about 40 points): a full first run is about 30, so Field scholar moved to 100.",
+  "note": "Scholar ranks (KJ, 12 Nov): a title over the head and on the card, from points worked out from the record (nothing new is saved). points: per logged sighting, per kind of sample filed, per species befriended, per keepsake stamp, per goal done. 28 Nov (KJ: Field scholar came during onboarding, at about 40 points): a full first run is about 30, so Field scholar moved to 100. 22 Dec (players reached Dean of Cryptids and asked for more): four titles after it, titles only, they open nothing yet.",
   "points": {
     "sighting": 1,
     "sampleKind": 3,
@@ -32,6 +32,22 @@
     {
       "title": "Dean of Cryptids",
       "from": 550
+    },
+    {
+      "title": "Provost",
+      "from": 850
+    },
+    {
+      "title": "Chancellor",
+      "from": 1300
+    },
+    {
+      "title": "Grand Cryptozoologist",
+      "from": 2000
+    },
+    {
+      "title": "Legend of the Academy",
+      "from": 3000
     }
   ],
   "placeholder": true

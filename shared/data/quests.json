@@ -15,6 +15,51 @@
     "placeholder": true
   },
   {
+    "id": "paid_samples_5",
+    "period": "weekly",
+    "slot": "anchor",
+    "verb": "sample",
+    "creature": "any",
+    "count": 5,
+    "minWeightKg": null,
+    "requires": null,
+    "group": false,
+    "paid": true,
+    "reward": { "guineas": 50 },
+    "text": "Collect 5 samples.",
+    "placeholder": true
+  },
+  {
+    "id": "paid_sight_3",
+    "period": "weekly",
+    "slot": "anchor",
+    "verb": "sight",
+    "creature": "any",
+    "count": 3,
+    "minWeightKg": null,
+    "requires": null,
+    "group": false,
+    "paid": true,
+    "reward": { "guineas": 50 },
+    "text": "Find 3 creatures.",
+    "placeholder": true
+  },
+  {
+    "id": "paid_file_3",
+    "period": "weekly",
+    "slot": "anchor",
+    "verb": "identify",
+    "creature": "any",
+    "count": 3,
+    "minWeightKg": null,
+    "requires": null,
+    "group": false,
+    "paid": true,
+    "reward": { "guineas": 50 },
+    "text": "Hand in 3 samples at the library.",
+    "placeholder": true
+  },
+  {
     "id": "collect_samples_2",
     "period": "weekly",
     "slot": "rotating",
@@ -45,21 +90,6 @@
     "placeholder": true
   },
   {
-    "id": "find_heavy_bigfoot",
-    "period": "weekly",
-    "slot": "rotating",
-    "verb": "sight",
-    "creature": "bigfoot",
-    "count": 1,
-    "minWeightKg": 200,
-    "requires": null,
-    "group": false,
-    "paid": false,
-    "reward": { "guineas": 30 },
-    "text": "Find a Bigfoot over 200 kg.",
-    "placeholder": true
-  },
-  {
     "id": "identify_mothman_1",
     "period": "weekly",
     "slot": "rotating",
@@ -75,6 +105,21 @@
     "placeholder": true
   },
   {
+    "id": "find_heavy_bigfoot",
+    "period": "weekly",
+    "slot": "rotating",
+    "verb": "sight",
+    "creature": "bigfoot",
+    "count": 1,
+    "minWeightKg": 200,
+    "requires": null,
+    "group": false,
+    "paid": false,
+    "reward": { "guineas": 30 },
+    "text": "Find a Bigfoot over 200 kg.",
+    "placeholder": true
+  },
+  {
     "id": "expedition_sighting",
     "period": "weekly",
     "slot": "group",
@@ -87,6 +132,36 @@
     "paid": false,
     "reward": { "guineas": 40 },
     "text": "Find a creature with another scholar.",
+    "placeholder": true
+  },
+  {
+    "id": "group_samples_3",
+    "period": "weekly",
+    "slot": "group",
+    "verb": "sample",
+    "creature": "any",
+    "count": 3,
+    "minWeightKg": null,
+    "requires": null,
+    "group": true,
+    "paid": false,
+    "reward": { "guineas": 40 },
+    "text": "Collect 3 samples with another scholar.",
+    "placeholder": true
+  },
+  {
+    "id": "group_file_2",
+    "period": "weekly",
+    "slot": "group",
+    "verb": "identify",
+    "creature": "any",
+    "count": 2,
+    "minWeightKg": null,
+    "requires": null,
+    "group": true,
+    "paid": false,
+    "reward": { "guineas": 40 },
+    "text": "Hand in 2 samples with another scholar.",
     "placeholder": true
   }
 ]

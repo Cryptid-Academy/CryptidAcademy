@@ -1,7 +1,9 @@
 // Module 4: the weekly quest board, shared by server and client so both always show the same two quests.
-// Weeks are ISO weeks in UTC (reset Monday 00:00 UTC). The board is the anchor quest plus one other, drawn from
-// quests.json with a seed from the week: a rotating quest on even weeks, a group quest on odd ones. A quest whose
-// `requires` creature the player has not unlocked is skipped for them (locks hide creatures, never break quests).
+// Weeks are ISO weeks in UTC (reset Monday 00:00 UTC). The board is a paid (anchor) quest plus one other, by turns
+// a rotating quest and a group quest. Each slot goes through its rows of quests.json in order, one a turn, for ever, so
+// no deploy is needed for a new week. Add rows at the end of a slot, and never change what the running week shows: the
+// paid log would list a player once for the old quest and once for the new. A quest whose `requires` creature the player
+// has not unlocked is skipped for them (locks hide creatures, never break quests).
 import questsJson from './data/quests.json'
 import { GameEvent, PlayerRecord, QuestDef, QuestSlot } from './types'
 
@@ -16,7 +18,14 @@ export function isoWeekKey(ms: number): string {
   return `${t.getUTCFullYear()}-W${String(week).padStart(2, '0')}`
 }
 
-const weekNumber = (weekKey: string) => Number(weekKey.slice(weekKey.indexOf('W') + 1))
+// Whole weeks since the rotation began (2026-W52 = 0). Counted, not read off the week's number: 2026 has a week 53.
+const ROTATION_START = Date.UTC(2026, 11, 21)
+export function weeksIn(weekKey: string): number {
+  const [year, week] = weekKey.split('-W').map(Number)
+  const jan4 = new Date(Date.UTC(year, 0, 4)) // always in week 1
+  const monday = jan4.getTime() - ((jan4.getUTCDay() || 7) - 1) * DAY_MS + (week - 1) * 7 * DAY_MS
+  return Math.round((monday - ROTATION_START) / (7 * DAY_MS))
+}
 
 // Deterministic shuffle seeded by a string (FNV-1a hash into a small PRNG).
 export function seededOrder<T>(list: T[], seed: string): T[] {
@@ -37,15 +46,20 @@ export function seededOrder<T>(list: T[], seed: string): T[] {
 export const offeredTo = (rec: PlayerRecord | null) => (q: QuestDef) =>
   q.requires === null || rec?.creatures[q.requires.creature]?.unlocked === true
 
-// This week's board for a player: the anchor first, then the week's other quest.
+// This week's board for a player: the paid quest first, then the week's other quest.
 export function boardFor(weekKey: string, rec: PlayerRecord | null): QuestDef[] {
   const offered = offeredTo(rec)
   const weekly = quests.filter((q) => q.period === 'weekly')
-  const ofSlot = (slot: QuestSlot) => seededOrder(weekly.filter((q) => q.slot === slot), `${weekKey}:${slot}`)
-  const primary: QuestSlot = weekNumber(weekKey) % 2 === 0 ? 'rotating' : 'group'
+  const n = weeksIn(weekKey)
+  const turn = (slot: QuestSlot, k: number) => {
+    const list = weekly.filter((q) => q.slot === slot)
+    const at = ((k % list.length) + list.length) % list.length
+    return [...list.slice(at), ...list.slice(0, at)].find(offered)
+  }
+  const primary: QuestSlot = n % 2 === 0 ? 'rotating' : 'group'
   const fallback: QuestSlot = primary === 'rotating' ? 'group' : 'rotating'
-  const anchor = weekly.find((q) => q.slot === 'anchor' && offered(q))
-  const other = ofSlot(primary).find(offered) ?? ofSlot(fallback).find(offered)
+  const anchor = turn('anchor', n)
+  const other = turn(primary, Math.floor(n / 2)) ?? turn(fallback, Math.floor(n / 2))
   return [anchor, other].filter((q): q is QuestDef => q !== undefined)
 }
 

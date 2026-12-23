@@ -4,7 +4,7 @@ import questsJson from '../shared/data/quests.json'
 import pathsJson from '../shared/data/paths.json'
 import economyJson from '../shared/data/economy.json'
 import creaturesJson from '../shared/data/creatures.json'
-import { boardFor, counts, isoWeekKey } from '../shared/quests'
+import { boardFor, counts, isoWeekKey, weeksIn } from '../shared/quests'
 import { CreatureDef, EconomyConfig, PathDef, QuestDef } from '../shared/types'
 import { applyIntent, createWorld, newRecord, PlayerPos, progressQuests, World } from '../src/server/state/rules'
 import { Completion, fromCsv, placeOf, placesLeft, toCsv } from '../src/server/quests/credits'
@@ -19,7 +19,7 @@ const creatures = (creaturesJson as unknown as CreatureDef[]).filter((c) => !c.r
 const anchor = quests.find((q) => q.slot === 'anchor')!
 const target = creatures.find((c) => c.id === anchor.creature)!
 const HERE: PlayerPos = { x: path.points[0][0], z: path.points[0][1] }
-const NOW = Date.UTC(2026, 10, 12, 12) // Thursday, ISO week 46 (even: a rotating week)
+const NOW = Date.UTC(2026, 11, 24, 12) // Thursday, ISO week 52, the rotation's first (a rotating week)
 const ODD_WEEK = NOW + 7 * 86_400_000
 
 let n = 0
@@ -33,7 +33,8 @@ function spawn(world: World, creature: string, now: number, weightKg = 100) {
 
 describe('iso weeks', () => {
   it('names weeks the ISO way and resets on Monday 00:00 UTC', () => {
-    expect(isoWeekKey(NOW)).toBe('2026-W46')
+    expect(isoWeekKey(NOW)).toBe('2026-W52')
+    expect(isoWeekKey(Date.UTC(2026, 10, 12, 12))).toBe('2026-W46')
     expect(isoWeekKey(Date.UTC(2026, 10, 15, 23, 59))).toBe('2026-W46') // Sunday night
     expect(isoWeekKey(Date.UTC(2026, 10, 16, 0, 0))).toBe('2026-W47') // Monday
     expect(isoWeekKey(Date.UTC(2027, 0, 1))).toBe('2026-W53') // a Friday 1 January belongs to the old year
@@ -48,6 +49,24 @@ describe('weekly board', () => {
     expect(even[0].id).toBe(anchor.id)
     expect(even[1].slot).toBe('rotating')
     expect(boardFor(isoWeekKey(ODD_WEEK), rec)[1].slot).toBe('group')
+  })
+
+  it('changes by itself every Monday, through every quest, over the 53-week year end', () => {
+    const rec = newRecord('0xaaa', NOW)
+    rec.creatures.mothman.unlocked = true
+    const boards = Array.from({ length: 60 }, (_, w) => boardFor(isoWeekKey(NOW + w * 7 * 86_400_000), rec))
+    expect(boards[0].map((q) => q.id)).toEqual(['befriend_bigfoot_1', 'collect_samples_2']) // the week already running stays as it was
+    boards.forEach((b, w) => {
+      expect(weeksIn(isoWeekKey(NOW + w * 7 * 86_400_000))).toBe(w)
+      expect(b.map((q) => q.paid)).toEqual([true, false]) // always exactly one paid quest
+      expect(b[1].slot).toBe(w % 2 === 0 ? 'rotating' : 'group')
+      if (w > 0) for (const q of b) expect(boards[w - 1].some((x) => x.id === q.id)).toBe(false)
+    })
+    expect(new Set(boards.flat().map((q) => q.id)).size).toBe(quests.length)
+  })
+
+  it('has only paid quests every scholar can finish: nothing locked, no company needed, no tame to win', () => {
+    for (const q of quests.filter((x) => x.paid)) expect([q.slot, q.requires, q.group, q.verb === 'tame']).toEqual(['anchor', null, false, false])
   })
 
   it('never offers a quest whose creature the player has not unlocked', () => {

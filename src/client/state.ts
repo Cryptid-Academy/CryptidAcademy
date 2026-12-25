@@ -6,7 +6,8 @@ import { redraw } from './ui/redraw'
 import { tidyNotices } from '../../shared/notices'
 import { DEFAULT_UI_SIZE } from '../../shared/settings'
 import { AvatarBase, engine, Entity, PlayerIdentityData, Transform } from '@dcl/sdk/ecs'
-import { CreatureId, Intent, Leader, LiveEncounter, PenView, Pickup, PlayerRecord, Spawn, WorldRecord } from '../../shared/types'
+import itemsJson from '../../shared/data/items.json'
+import { CreatureId, GoalDef, Intent, ItemDef, Leader, LiveEncounter, PenView, Pickup, PlayerRecord, Spawn, WorldRecord } from '../../shared/types'
 import { PREDICTED_INTENTS, room } from '../shared/messages'
 import { FogBank } from '../../shared/weather'
 import { applyIntent, createWorld } from '../server/state/rules'
@@ -45,6 +46,10 @@ export const myPen = () => client.pens.find((p) => p.address === (client.record?
 
 // Any sample in the satchel to file at the library.
 export const holdingSamples = () => Object.values(client.record?.inventory.samples ?? {}).some((n) => n > 0)
+const itemDefs = itemsJson as unknown as ItemDef[]
+// A sample this goal can use: one of the creature it names, or any at all.
+export const holdingFor = (g: GoalDef) =>
+  g.creature === 'any' ? holdingSamples() : itemDefs.some((i) => i.kind === 'sample' && i.creature === g.creature && (client.record?.inventory.samples[i.id] ?? 0) > 0)
 
 // Another player's avatar by address, matched case-insensitively (getPlayer() compares exactly, and server-side
 // addresses can differ in case from the avatar's).
@@ -120,30 +125,32 @@ const CHATTER = [/^Welcome, scholar/, /^Creature \d+ m away/, /^Fresh tracks/, /
 // A toast is never replaced before it has been on screen for MIN_DWELL_MS (KJ, 25 Nov, phone: a quest-complete line "flashed and
 // disappeared" under the notices that followed it in the same moment). Later ones wait their turn, in order.
 const MIN_DWELL_MS = 2400
-const queued: { text: string; at: number }[] = [] // a waiting line older than QUEUE_STALE_MS is dropped, not shown late (KJ, 25 Nov: too many, too often)
+const queued: { text: string; at: number; item?: string }[] = [] // a waiting line older than QUEUE_STALE_MS is dropped, not shown late (KJ, 25 Nov: too many, too often)
 const QUEUE_STALE_MS = 8000
-const NEVER_STALE = /has a new look/ // the reason to walk to the Sanctuary: it waits out a long load
+const KEEPS = /^Mrs Thistle gave you/ // waits for a clear screen: in a shop's panel it read as part of the purchase (KJ, 25 Dec)
+const NEVER_STALE = /has a new look|^Mrs Thistle gave you/ // the reason to walk to the Sanctuary: it waits out a long load
 let shownAt = 0
-function showNotice(text: string) {
+function showNotice(text: string, item = '') {
   redraw()
   playSound('notice')
   hud.notice = text
+  hud.noticeItem = item
   hud.noticeUntil = Date.now() + noticeMs(text)
   shownAt = Date.now()
 }
 const AFTERWARDS = [/^You are now /, /^New in your guide/] // news that keeps: held while hushed, said afterwards
 const afterwards: string[] = []
-export function notify(text: string) {
+export function notify(text: string, item = '') {
   if (CHATTER.some((r) => r.test(text))) return
   if (AFTERWARDS.some((r) => r.test(text)) && hush()) return void (afterwards.includes(text) || afterwards.push(text))
   if (hud.notice === text && Date.now() < hud.noticeUntil) return
-  if (pageFooter()) return showNotice(text) // the open panel's footer
+  if (pageFooter() && !KEEPS.test(text)) return showNotice(text, item) // the open panel's footer
   // While something else holds the screen (calm.ts) the line waits for it.
   if (!screenFree() || (hud.notice && Date.now() < hud.noticeUntil && Date.now() < shownAt + MIN_DWELL_MS)) {
-    if (!queued.some((q) => q.text === text) && queued.length < 2) queued.push({ text, at: NEVER_STALE.test(text) ? Infinity : Date.now() })
+    if (!queued.some((q) => q.text === text) && (queued.length < 2 || KEEPS.test(text))) queued.push({ text, item, at: NEVER_STALE.test(text) ? Infinity : Date.now() })
     return
   }
-  showNotice(text)
+  showNotice(text, item)
 }
 // Shows the next waiting toast once the current one has had its dwell.
 export function flushNotices() {
@@ -153,7 +160,8 @@ export function flushNotices() {
   while (queued.length > 0 && Date.now() - queued[0].at > QUEUE_STALE_MS) queued.shift()
   if (queued.length === 0) return
   if (hud.notice && Date.now() < hud.noticeUntil && Date.now() < shownAt + MIN_DWELL_MS) return
-  showNotice(queued.shift()!.text)
+  const next = queued.shift()!
+  showNotice(next.text, next.item)
 }
 // A notice for something the player tried and could not do: the banner and the error sound.
 export function refuse(text: string) {
@@ -167,6 +175,7 @@ export function refuse(text: string) {
 // so the whole banner blinked out and in (playtest 13 Nov). Now the text changes in place.
 export function notifyQuietly(text: string, ms: number) {
   hud.notice = text
+  hud.noticeItem = ''
   hud.noticeUntil = Math.max(hud.noticeUntil, Date.now() + ms)
   redraw()
 }

@@ -4,6 +4,7 @@
 // and tier before anything happens.
 import ReactEcs, { UiEntity } from '@dcl/sdk/react-ecs'
 import { engine, InputAction, inputSystem, PointerEventType } from '@dcl/sdk/ecs'
+import { talkHasKey } from './dialogue'
 import { freezePlayer, releasePlayer } from '../inputLock'
 import { room } from '../../shared/messages'
 import { holdCreature, releaseCreature } from './hold'
@@ -140,7 +141,7 @@ function step() {
     o.met = true
     playSound('clickD') // the rings meet: a soft tick, so it can be felt as well as seen
   }
-  if (inputSystem.isTriggered(InputAction.IA_POINTER, PointerEventType.PET_DOWN) || inputSystem.isTriggered(InputAction.IA_PRIMARY, PointerEventType.PET_DOWN)) judge()
+  if (inputSystem.isTriggered(InputAction.IA_POINTER, PointerEventType.PET_DOWN) || (!talkHasKey() && inputSystem.isTriggered(InputAction.IA_PRIMARY, PointerEventType.PET_DOWN))) judge()
   else if ((Date.now() - o.startedAt) / 1000 > RING_S + 0.2) miss(o, 'Too late!')
 }
 
@@ -175,7 +176,12 @@ export function OfferOverlay() {
           <UiEntity uiTransform={{ width: 40, height: 40, margin: { right: hinted ? 0 : 10 }, borderRadius: 6, borderWidth: 3, borderColor: INK, alignItems: 'center', justifyContent: 'center', pointerFilter: 'none' }} uiBackground={{ color: CREAM }}>
             <Text value="E" size={26} color={ON_GOLD} height={34} align="middle-center" />
           </UiEntity>
-          {!hinted && <Text value={'Tap as the rings meet'} size={S.hint} color={PAPER} height={S.hintH} align="middle-center" />}
+          {!hinted && (
+            // A width of its own: the box is only as wide as what is in it, and a label alone gives it none, so the words ran out of it (KJ, 25 Dec).
+            <UiEntity uiTransform={{ width: Math.round(S.hint * 12.5), height: S.hintH, flexShrink: 0, pointerFilter: 'none' }}>
+              <Text value={'Tap as the rings meet'} size={S.hint} color={PAPER} height={S.hintH} align="middle-center" nowrap />
+            </UiEntity>
+          )}
         </UiEntity>
       )}
       {verdict === '' && !hinted && isMobile() && (

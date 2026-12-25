@@ -1,6 +1,7 @@
 // Getting close enough to photograph (KJ, 30 Nov: "tricky and not super intuitive"). A player moves at a jog, far faster than the creep a
 // shadow tolerates, so near one that still needs its photograph the explorer's jog is switched off and they tiptoe by themselves. On
 // desktop a sprint can still be chosen, and still startles it; on phones sprint is off too. A dashed ring on the grass shows where the camera reaches and turns gold from inside it.
+import { talkHasKey } from '../ui/dialogue'
 import { offering } from '../ui/offer'
 import { engine, Entity, InputAction, InputModifier, inputSystem, Material, MeshRenderer, PointerEventType, Transform } from '@dcl/sdk/ecs'
 import { Color4, Quaternion, Vector3 } from '@dcl/sdk/math'
@@ -80,5 +81,5 @@ export function updatePhotoZone(subjects: PhotoSubject[]) {
   state = ready ? 'ready' : creep ? 'tiptoe' : 'none'
   drawRing(shown, ready)
   aimed = ready ? shown : undefined
-  if (aimed && !offering() && !isMobile() && inputSystem.isTriggered(InputAction.IA_PRIMARY, PointerEventType.PET_DOWN)) takePhoto()
+  if (aimed && !talkHasKey() && !offering() && !isMobile() && inputSystem.isTriggered(InputAction.IA_PRIMARY, PointerEventType.PET_DOWN)) takePhoto()
 }

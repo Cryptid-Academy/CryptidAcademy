@@ -1,24 +1,27 @@
 // The Prefect (V1 phase 2, shared/data/prefect.json): a staff member by the spawn who always says what to do next.
 // Tap: he names the current goal (the HUD's own line), and can turn the 3D arrows on for a minute ("Show me the way")
-// whatever the Settings say. If the player has sat on the same goal with nothing open for a while, one notice points them
-// to him. AvatarShape NPC as the keepers (world/keepers.ts); a fresh avatar id per session.
+// whatever the Settings say. If the player makes no progress for a while, he says one tip and
+// the way lights up (watchStuck). AvatarShape NPC as the keepers (world/keepers.ts); a fresh avatar id per session.
 import { cullFar } from '../cull'
 import { AvatarShape, ColliderLayer, engine, InputAction, MeshCollider, pointerEventsSystem, Transform } from '@dcl/sdk/ecs'
 import { Color3, Quaternion, Vector3 } from '@dcl/sdk/math'
 import { movePlayerTo } from '~system/RestrictedActions'
 import prefectJson from '../../../shared/data/prefect.json'
 import { groundY } from '../../../shared/ground'
-import { currentGoal } from '../../../shared/goals'
+import { currentGoal, goalCount, inOnboarding, residentToShow } from '../../../shared/goals'
 import { site } from '../../../shared/layout'
-import { client, notify, oncePerTap, playerXZ } from '../state'
+import { carrying, client, holdingFor, notify, oncePerTap, playerXZ } from '../state'
 import { goalText } from '../hud'
 import { Node, skipCount, startTalk, talking } from '../ui/dialogue'
-import { anyPanelOpen, carriedCount } from '../ui/kit'
-import { carryLimitOf } from '../../../shared/upgrades'
+import { carriedCount } from '../ui/kit'
+import { settingsOf } from '../../../shared/settings'
+import { GoalDef } from '../../../shared/types'
+import { carryLimitOf, upgrades } from '../../../shared/upgrades'
+import { myCompanion } from '../creatures/creatures'
 import { loadingDone } from '../ui/loading'
 import { highlightAt } from '../highlight'
-import { mayInterrupt } from '../calm'
-import { roughDirection } from '../onboarding'
+import { busy, calm, mayInterrupt } from '../calm'
+import { compassActive, fullStop, holdingFood, needsDrink, roughDirection, showWayFor, somewhereToGo } from '../onboarding'
 import { npcTag } from './npcTag'
 
 const prefect = prefectJson as unknown as {
@@ -29,14 +32,15 @@ const prefect = prefectJson as unknown as {
   hair: [number, number, number]
   standAt: { x: number; z: number }
   yawDeg: number
-  idleHintSeconds: number
-  wayMs: number
+  stuck: { firstS: number; laterS: number; againS: number; onboardingMax: number; wayMs: number }
+  tips: Record<string, string>
   greet: string[]
   next: string
   done: string
   scold: string[]
   approachM: number
 }
+const sanctuaryPrice = upgrades.find((u) => u.kind === 'sanctuary')?.price ?? 0
 const BASE = 'urn:decentraland:off-chain:base-avatars:'
 const at = { x: site.spawn.x + prefect.standAt.x, z: site.spawn.z + prefect.standAt.z }
 const pick = <T>(a: T[]) => a[Math.floor(Math.random() * a.length)]
@@ -74,27 +78,58 @@ function watchApproach() {
   talk(true)
 }
 
+// Which tip fits the step in hand, given what the player carries.
+function tipKey(g: GoalDef): string {
+  const hasBait = Object.values(client.record?.inventory.bait ?? {}).some((n) => n > 0)
+  const friend = myCompanion()
+  if (g.verb === 'build') return (client.record?.guineas ?? 0) >= sanctuaryPrice ? 'build' : 'saving'
+  if (!somewhereToGo()) return 'away'
+  if (g.verb === 'identify') return holdingFor(g) ? 'identify' : 'sample'
+  if (g.look) return 'home'
+  if (g.pose) return 'pose'
+  if (g.verb === 'feed') return holdingFood() ? 'feed' : 'forage'
+  if (g.needs && !carrying(g.needs.item)) return 'forage'
+  const befriending = g.verb === 'tame' || (['settle', 'present', 'companion'].includes(g.verb) && !friend)
+  if (befriending && !(g.verb === 'present' && residentToShow(client.record))) return hasBait ? 'tame' : 'noBait'
+  return g.verb
+}
+
+// Stuck (KJ, 23 Dec: "consider better guidance"): no progress on the goal for a while with the screen free. He says one tip and the way
+// lights up to the exact spot. It speaks during the guided steps too, where most players were lost; the old hint never did.
 let idleFor = 0
+let lastMark = ''
 let lastGoal = ''
-let hinted = ''
-function watchIdle(dt: number) {
+let nudges = 0
+function watchStuck(dt: number) {
   const rec = client.record
-  if (!rec || !loadingDone() || !playerXZ()) return
-  const id = currentGoal(rec)?.id ?? ''
-  if (id !== lastGoal || anyPanelOpen() || talking()) {
-    lastGoal = id
+  const g = currentGoal(rec)
+  if (!rec || !g || !loadingDone() || !playerXZ()) return
+  if (g.id !== lastGoal) {
+    lastGoal = g.id
+    nudges = 0
+  }
+  const mark = `${g.id}:${goalCount(rec, g)}:${rec.guineas}:${carriedCount()}` // anything found, filed, earned or spent is progress
+  if (mark !== lastMark || busy()) {
+    lastMark = mark
     idleFor = 0
     return
   }
   idleFor += dt
-  if (idleFor >= prefect.idleHintSeconds && hinted !== id && mayInterrupt()) {
-    hinted = id // once per goal
-    notify('Lost? Summon the Prefect from your menu.')
-    glowUntil = Date.now() + 25000 // a light on him instead of a sentence nobody reads (KJ, 24 Nov)
-  }
+  const early = inOnboarding(g)
+  const { firstS, laterS, againS, onboardingMax, wayMs } = prefect.stuck
+  if (nudges >= (early ? onboardingMax : 1) || idleFor < (nudges > 0 ? againS : early ? firstS : laterS)) return
+  if (g.quiet && myCompanion()) return // the first friendship plays out undisturbed
+  if (compassActive() || needsDrink() || fullStop() || !calm() || (!early && !mayInterrupt())) return // the card already says what to do, or it is not the moment
+  const tip = prefect.tips[tipKey(g)]
+  if (!tip) return
+  nudges++
+  idleFor = 0
+  notify(`${prefect.name}: ${tip}`)
+  showWayFor(wayMs, early || settingsOf(rec).arrows)
+  if (!early) glowUntil = Date.now() + 25000 // later on, his button pulses too: he has more to say
 }
 
-// The floor glow marks the Prefect after the idle hint, until the player reaches him (or 25 s pass).
+// His button pulses after a later tip (hud.tsx). The floor glow marks him only when there is nowhere better to lead the player.
 let glowUntil = 0
 export const lostNow = () => Date.now() < glowUntil
 export const lostStamp = () => glowUntil
@@ -109,7 +144,7 @@ function glowPrefect() {
   const me = playerXZ()
   if (Date.now() > glowUntil || !me) return
   if (Math.hypot(me.x - at.x, me.z - at.z) < prefect.approachM) glowUntil = 0
-  else highlightAt(at.x, 0, at.z, 1.6)
+  else if (!somewhereToGo()) highlightAt(at.x, 0, at.z, 1.6)
 }
 
 export function initPrefect() {
@@ -133,7 +168,7 @@ export function initPrefect() {
   Transform.create(hit, { position: Vector3.create(at.x, 1, at.z), scale: Vector3.create(0.8, 2, 0.8) })
   MeshCollider.setBox(hit, [ColliderLayer.CL_POINTER])
   pointerEventsSystem.onPointerDown({ entity: hit, opts: { button: InputAction.IA_POINTER, hoverText: 'Ask what is next', maxDistance: 8, showFeedback: true } }, oncePerTap(() => talk()))
-  engine.addSystem(watchIdle)
+  engine.addSystem(watchStuck)
   engine.addSystem(glowPrefect)
   engine.addSystem(watchApproach)
 }

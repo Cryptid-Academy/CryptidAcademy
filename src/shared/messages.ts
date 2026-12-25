@@ -65,6 +65,8 @@ export const Messages = {
   adminGrandHunt: Schemas.Map({ dummy: Schemas.Boolean }), // admin only: start a Grand Hunt now (to test it)
   adminVote: Schemas.Map({ dummy: Schemas.Boolean }), // admin only: ask for the community vote's counts and who answered what
   adminHour: Schemas.Map({ dummy: Schemas.Boolean }), // admin only: add an hour of active play to your own record (to test the Mothman set)
+  adminGuineas: Schemas.Map({ amount: Schemas.Int }), // admin only: add Guineas to your own purse (to test prices and upgrades)
+  adminUnlock: Schemas.Map({ creature: Schemas.String }), // admin only: catalogue a creature for yourself now, whatever your rank (to test it)
   adminFog: Schemas.Map({ dummy: Schemas.Boolean }), // admin only: start a fog bank now (to test it)
   adminClearFirsts: Schemas.Map({ dummy: Schemas.Boolean }), // admin only: empty the Book of Firsts (test names, before real players)
   adminResetNewPlayer: Schemas.Map({ address: Schemas.String }), // admin only: start a player over as brand new (replay onboarding)
@@ -80,7 +82,8 @@ export const Messages = {
   podiumsUpdate: Schemas.Map({ json: Schemas.String }), // WorldRecord['podiums'] | null (null = unavailable, show silhouettes)
   creditPlaces: Schemas.Map({ week: Schemas.String, left: Schemas.Int }), // Marketplace Credits places still open this ISO week, for the paid quest card
   pieceResult: Schemas.Map({ piece: Schemas.String, ok: Schemas.Boolean, text: Schemas.String }), // how a Mothman set claim went, for the reveal (client/ui/rewardCard.tsx)
-  notice: Schemas.Map({ text: Schemas.String, refused: Schemas.Boolean }), // short toast text for this player; refused: something they tried was refused (the client plays the error sound)
+  notice: Schemas.Map({ text: Schemas.String, refused: Schemas.Boolean, item: Schemas.String }), // item: its picture beside the words, or ''
+  // short toast text for this player; refused: something they tried was refused (the client plays the error sound)
   pickupSettled: Schemas.Map({ pickupId: Schemas.String, ok: Schemas.Boolean }), // the server's answer to one collect tap, sent before the player record that reflects it (shared/pending.ts)
   sightingLogged: Schemas.Map({ spawnId: Schemas.String }), // this player has this spawn in their field guide
   sightingRefused: Schemas.Map({ spawnId: Schemas.String }), // a tap to log it was turned down: it can be tried again

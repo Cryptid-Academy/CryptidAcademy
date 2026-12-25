@@ -24,6 +24,12 @@ function available(g: GoalDef, rec: PlayerRecord | null): boolean {
   // The upgrade goal waits until one is affordable, so it shows up the first time the player could buy one (KJ, 12 Nov:
   // the upgrades were never noticed).
   if (g.verb === 'upgrade' && !canAffordUpgrade(rec)) return false
+  if ((g.verb === 'feed' || g.look) && !(rec?.residents ?? []).length) return false // nobody at home to feed or photograph
+  // A step added to the track later (23 Dec) is for players who have not come this far: nobody is sent back to it.
+  if (g.added) {
+    const done = rec?.goals?.done ?? []
+    if (goals.slice(goals.indexOf(g) + 1).some((later) => done.includes(later.id))) return false
+  }
   return true
 }
 
@@ -92,6 +98,7 @@ function photographed(rec: PlayerRecord, creature: CreatureId): boolean {
 export function achieved(g: GoalDef, rec: PlayerRecord | null): boolean {
   if (!rec) return false
   if (g.pose) return printsOf(rec, g.creature).some((p) => p.pose === g.pose)
+  if (g.look === 'any') return Object.keys(rec.album ?? {}).length > 0
   if (g.look) return albumStars(rec, g.creature, g.look) > 0
   // A goal for one named creature is done once the record shows it, however it came about (KJ, 18 Nov: "Sight a Mothman" stayed
   // the goal after sighting, befriending and presenting one, because that all happened while an earlier goal was current).

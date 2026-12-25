@@ -59,7 +59,11 @@ describe('scripted first session', () => {
         world.pickups.set('p1', { id: 'p1', sampleId: bigfoot.sampleIds[0], position: { x: HERE!.x, y: 0, z: HERE!.z }, expiresAt: t + 600_000, collectedBy: new Set() })
         run({ type: 'collectSample', pickupId: 'p1', sampleId: bigfoot.sampleIds[0] })
       } else if (g.verb === 'identify') run({ type: 'identify', sampleId: bigfoot.sampleIds[0], creature: bigfoot.id })
-      else if (g.verb === 'sketch') run({ type: 'sketch', spawnId: first.id })
+      else if (g.verb === 'sketch') run({ type: 'sketch', spawnId: g.pose ? mk().id : first.id, ...(g.pose ? { pose: g.pose, stars: 1 } : {}) } as never)
+      else if (g.verb === 'forage') {
+        world.forage.set('f1', { id: 'f1', sampleId: baitOf(bigfoot.id), position: { x: HERE!.x, y: 0, z: HERE!.z }, expiresAt: t + 600_000, collectedBy: new Set() })
+        run({ type: 'collectForage', pickupId: 'f1', itemId: baitOf(bigfoot.id) })
+      }
       else if (g.verb === 'bait') {
         rec.inventory.bait[baitOf(bigfoot.id)] = 1 // (foraged: the forage spec covers the pickup)
         run({ type: 'saveSettings', settings: {} } as never) // any accepted intent lets the record settle
@@ -77,7 +81,7 @@ describe('scripted first session', () => {
       } else throw new Error(`the bot has no move for goal ${g.id} (${g.verb})`)
     }
     expect(seen.slice(0, 3)).toEqual(['g01_sample', 'g02_file', 'g03a_sketch'])
-    expect(rec.goals!.done).toEqual(expect.arrayContaining(['g05p_present', 'g06_three', 'g06c_build', 'g05c_settle']))
+    expect(rec.goals!.done).toEqual(expect.arrayContaining(['g05p_present', 'g06s_second', 'g06t_pose', 'g06u_food', 'g06_three', 'g06c_build', 'g05c_settle']))
     expect(currentGoal(rec)).toBeDefined() // never left with nothing to do
     expect(earnedAtBuild).toBeGreaterThanOrEqual(sanctuaryPrice) // no saving-up wall: the guided path alone pays for the first home
   })

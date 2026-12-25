@@ -17,7 +17,8 @@ export function highlightAt(x: number, _y: number, z: number, r: number) {
 }
 
 const WORLD_SPACE = 1 as never // ParticleSystem simulation space: particles stay where they were emitted
-const RING_Y = 0.22 // clear of the rug under Mr Quill (it flickered at 0.12: both surfaces at the same depth; KJ, 15 Dec)
+const RING_Y = 0.35 // well clear of the rug under Mr Quill (rug top 0.05, its glow 0.07). Still flickered at 0.12 and 0.22 (KJ, 15 and 23 Dec)
+const FACE_GAP = 0.01 // between the ring's two faces: at the same height they can flicker against each other
 let ring: Entity | null = null
 let misting = false
 let lastR = 0
@@ -57,14 +58,14 @@ function step() {
   want = null
 }
 
-// The indoor ring: two flat planes back to back, unlit.
+// The indoor ring: two flat planes back to back, a hair apart, unlit.
 function makeRing(): Entity {
   const e = engine.addEntity()
   Transform.create(e, { position: v(0, HIDDEN_Y, 0) })
   const src = 'assets/scene/Images/circleRing.png'
   for (const flip of [90, -90]) {
     const face = engine.addEntity()
-    Transform.create(face, { parent: e, rotation: Quaternion.fromEulerDegrees(flip, 0, 0) })
+    Transform.create(face, { parent: e, position: v(0, flip > 0 ? FACE_GAP : 0, 0), rotation: Quaternion.fromEulerDegrees(flip, 0, 0) })
     MeshRenderer.setPlane(face)
     Material.setBasicMaterial(face, { texture: Material.Texture.Common({ src }), alphaTexture: Material.Texture.Common({ src }), alphaTest: 0.5, diffuseColor: Color4.create(0.6, 0.48, 0.22, 1), castShadows: false })
   }

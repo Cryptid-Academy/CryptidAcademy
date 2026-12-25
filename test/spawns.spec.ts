@@ -60,6 +60,14 @@ describe('data tables', () => {
     expect(sceneJson.scene.parcels).toContain(sceneJson.scene.base)
   })
 
+  it('no two courtyard stands share a place', () => {
+    const stands = [...site.podiums.map(([x, z], i) => ({ id: `podium ${i}`, x, z })), { id: 'top scholar', ...site.topScholar! }, { id: 'feedback', ...site.lectern }, ...site.presents!.map((p) => ({ id: p.piece, x: p.x, z: p.z }))]
+    stands.forEach((a, i) => stands.slice(i + 1).forEach((b) => {
+      const room = a.id.startsWith('podium') || b.id.startsWith('podium') ? 3 : 1.5
+      expect(`${a.id} / ${b.id}: ${Math.hypot(a.x - b.x, a.z - b.z) >= room}`).toBe(`${a.id} / ${b.id}: true`)
+    }))
+  })
+
   it('layout.json fits the World: a podium per creature, stations and spawn on the map, scene.json spawn in step', () => {
     const inside = (x: number, z: number, [x0, z0, x1, z1]: number[]) => x >= x0 && x <= x1 && z >= z0 && z <= z1
     expect(site.podiums.length).toBeGreaterThanOrEqual(catalogue.length)

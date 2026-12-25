@@ -12,11 +12,11 @@ import { befriendableNow } from '../../shared/needs'
 import { shaken } from '../../shared/health'
 import { fullAdvice } from '../../shared/satchel'
 import { compassOf, upgrades } from '../../shared/upgrades'
-import { penAt } from '../../shared/sanctuary'
+import { insidePen, penAt, someoneEats } from '../../shared/sanctuary'
 import { clearAt, drawnRoute, huntArea } from '../../shared/nav'
 import { settingsOf } from '../../shared/settings'
 import { highlightAt } from './highlight'
-import { carrying, client, holdingSamples, myPen, notify, playerXZ, refuse } from './state'
+import { carrying, client, holdingFor, myPen, notify, playerXZ, refuse } from './state'
 import { baitFor, rarityOf, readsTier } from '../../shared/rarity'
 import { tierBait, tierStep } from '../../shared/research'
 import itemsJson from '../../shared/data/items.json'
@@ -135,12 +135,17 @@ export function tapCompass() {
 // Down to one heart (or none) the card and the arrows lead to Mrs Thistle for a hot drink, before anything else (KJ, 1 Dec: walk there).
 export const needsDrink = () => shaken(client.record) && !inBeat() && !compassActive()
 
+// Food in the satchel that someone at home will eat (the feeding step).
+export const holdingFood = () => items.some((i) => carrying(i.id) && someoneEats(client.record, i))
+
 // A full satchel takes over the card and the arrows (KJ, 30 Nov), except while the step in hand spends what you carry or a friend is following.
 export function fullStop(): 'bait' | 'samples' | null {
   const verb = currentGoal(client.record)?.verb
   const guidedElsewhere = currentGoal(client.record)?.guided && verb !== 'sample' && verb !== 'bait'
   if (inBeat() || compassActive() || myCompanion() || guidedElsewhere || verb === 'tame' || verb === 'present' || verb === 'companion' || verb === 'settle') return null
-  if (verb === 'identify' && holdingSamples()) return null
+  const g = currentGoal(client.record)
+  if (g && verb === 'identify' && holdingFor(g)) return null
+  if (verb === 'feed' && holdingFood()) return null
   return fullAdvice(client.record)
 }
 
@@ -150,6 +155,7 @@ function pickTarget(me: { x: number; z: number }, forGlow = false): { x: number;
     if (spots.length > 0) return nearest(spots, me)
     compass.until = 0 // it left: back to the goal
   }
+  if (leadingToPen(me)) return penAt(myPen())! // asked for, or their Sanctuary has moved: whatever the goal or the arrows setting says
   const g = currentGoal(client.record)
   if (inBeat()) return null // the reward beat: arrows rest until the next step shows
   if (needsDrink()) return front(COUNTER_DESK) // whatever the arrows setting says
@@ -158,8 +164,8 @@ function pickTarget(me: { x: number; z: number }, forGlow = false): { x: number;
   // A goal without arrows, or the player turned them off in Settings. Guided onboarding steps always show them: the
   // switch is for later play (playtest 13 Nov: a player who had switched them off got none through onboarding).
   // The floor glow (V1: highlights instead of arrows) marks the goal's target for everyone, whatever the arrows setting says.
-  if (!forGlow && Date.now() >= wayUntil && (g?.arrows === false || (!g?.guided && (!inOnboarding(g) || settingsOf(client.record).arrowsAsked) && !settingsOf(client.record).arrows))) return null
-  if ((g?.target === 'creature' || g?.target === 'sanctuary') && !myCompanion() && followingTrail()) return null // the prints lead now
+  if (!forGlow && !(arrowsLent && showingWay()) && (g?.arrows === false || (!g?.guided && (!inOnboarding(g) || settingsOf(client.record).arrowsAsked) && !settingsOf(client.record).arrows))) return null
+  if ((g?.target === 'creature' || g?.target === 'sanctuary') && !myCompanion() && followingTrail() && !showingWay()) return null // the prints lead now
   switch (g?.target) {
     case 'pickup':
       return nearest(pickupSpots(), me)
@@ -175,7 +181,7 @@ function pickTarget(me: { x: number; z: number }, forGlow = false): { x: number;
         const holdingRare = Object.entries(client.record?.inventory.samples ?? {}).some(([id, n]) => n > 0 && rare(items.find((i) => i.id === id) as ItemDef))
         return holdingRare ? front(LIBRARY_DESK) : nearest(pickupSpots(rare), me)
       }
-      return holdingSamples() ? front(LIBRARY_DESK) : nearest(pickupSpots(), me)
+      return holdingFor(g) ? front(LIBRARY_DESK) : nearest(pickupSpots((i) => g.creature === 'any' || i.creature === g.creature), me)
     }
     case 'upgrades': // the Sanctuary goal is a savings target first: arrows only once it can be bought
       if (g.verb === 'build' && (client.record?.guineas ?? 0) < (upgrades.find((u) => u.kind === 'sanctuary')?.price ?? 0)) return null
@@ -189,6 +195,7 @@ function pickTarget(me: { x: number; z: number }, forGlow = false): { x: number;
     case 'lamp':
       return site.lamp ?? null
     case 'sanctuary': // lead your companion home; without one, befriend one first
+      if (g.verb === 'feed') return holdingFood() ? penAt(myPen()) ?? null : nearest(forageSpots((id) => someoneEats(client.record, items.find((i) => i.id === id))), me)
       if (g.look && penAt(myPen())) return penAt(myPen())! // a photograph of a resident
       if (myCompanion() && penAt(myPen())) return penAt(myPen())!
       return g.verb === 'settle' ? befriendTarget(me, couldBefriend) : nearest(creatureSpots(), me) // no friend yet: lead to one first
@@ -213,6 +220,7 @@ function pickTarget(me: { x: number; z: number }, forGlow = false): { x: number;
       if (g.verb === 'companion' && myCompanion()) return null
       const species = (s: Spawn) => (g.verb === 'companion' ? couldBefriend(s) : g.creature === 'any' || s.creature === g.creature)
       if (g.verb !== 'tame' && g.verb !== 'companion') return nearest(creatureSpots(species), me)
+      if (g.needs && !carrying(g.needs.item)) return nearest(forageSpots((item) => item === g.needs!.item), me) // its food first, as the card says
       return befriendTarget(me, species)
     }
     default:
@@ -246,9 +254,34 @@ function hideFrom(i: number) {
   shown = Math.min(shown, i)
 }
 
-// 'Show me the way' (the Prefect): the arrows lead for a while whatever the Settings and the goal say.
+// Help for a stuck player (world/prefect.ts): for a while the way leads to the very spot, not the area round it. `arrows` lends the 3D
+// arrows too, whatever the goal says; without it only the glow shows.
 let wayUntil = 0
-export const showWayFor = (ms: number) => { wayUntil = Date.now() + ms }
+let arrowsLent = false
+const showingWay = () => Date.now() < wayUntil || Date.now() < penUntil
+// The way to your own Sanctuary, until you are there (a player, 25 Dec: it had moved and they could not find it).
+const PEN_WAY_MS = 120_000
+let penUntil = 0
+const leadingToPen = (me: { x: number; z: number }) => {
+  if (Date.now() >= penUntil) return false
+  if (penAt(myPen()) && !insidePen(myPen(), me, ARRIVED_M)) return true
+  penUntil = 0
+  return false
+}
+export function leadToPen() {
+  penUntil = Date.now() + PEN_WAY_MS
+  sinceRepick = REPICK_S
+}
+export function showWayFor(ms: number, arrows: boolean) {
+  wayUntil = Date.now() + ms
+  arrowsLent = arrows
+  sinceRepick = REPICK_S
+}
+// Is there anywhere to lead them just now? (No creature of that kind about, or its food not growing: no.)
+export function somewhereToGo(): boolean {
+  const me = playerXZ()
+  return !!me && (followingTrail() || pickTarget(me, true) !== null) // the tracks lead somewhere too
+}
 
 // The Prefect's hint (KJ, 24 Nov: he must not hand over the way): a compass point and a rough distance, never a marker.
 export function roughDirection(): string | null {
@@ -277,7 +310,7 @@ const SWAY_FREQ = 0.32 // radians per metre along the route
 // ring 7 m off that circled the Book of Firsts (KJ, 28 Nov).
 function discovery(t: Spot): boolean {
   const g = currentGoal(client.record)
-  if (!g || compassActive() || isDesk(t)) return false
+  if (!g || compassActive() || isDesk(t) || showingWay()) return false
   return g.target === 'pickup' || g.target === 'forage' || g.target === 'creature' || g.target === 'library'
 }
 function hintPoint(t: Spot): Spot {
@@ -295,7 +328,7 @@ function update(dt: number) {
     target = pickTarget(me)
     glowTarget = pickTarget(me, true)
     // Once the quarry is in view the guidance steps aside (KJ, 24 Nov: too many arrows and glows once a creature is seen).
-    if (currentGoal(client.record)?.target === 'creature') {
+    if (currentGoal(client.record)?.target === 'creature' && !showingWay()) {
       if (target && Math.hypot(target.x - me.x, target.z - me.z) < SEEN_M) target = null
       if (glowTarget && Math.hypot(glowTarget.x - me.x, glowTarget.z - me.z) < SEEN_M) glowTarget = null
     }

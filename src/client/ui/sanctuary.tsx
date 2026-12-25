@@ -3,12 +3,13 @@
 import ReactEcs, { UiEntity } from '@dcl/sdk/react-ecs'
 import { isMobile } from '@dcl/sdk/platform'
 import creaturesJson from '../../../shared/data/creatures.json'
-import { capacityOf, feedBonus, mutationById, mutationsSeen, residentsOf, sanctuary } from '../../../shared/sanctuary'
+import { capacityOf, feedBonus, mutationById, insidePen, mutationsSeen, residentsOf, sanctuary } from '../../../shared/sanctuary'
 import { CreatureDef, Resident } from '../../../shared/types'
-import { client, sendIntent } from '../state'
+import { client, myPen, playerXZ, sendIntent } from '../state'
+import { leadToPen } from '../onboarding'
 import { hud } from '../hud'
 import { tierWord } from '../greybox'
-import { closePanel, FADED, INK, layout, MAROON, openPanel, Pager, Panel, PANEL, PANEL_DIM, panelShowing, press, raised, tapped, Text } from './kit'
+import { closePanel, FADED, INK, layout, MAROON, openPanel, Pager, Panel, PANEL, PANEL_DIM, panelShowing, PAPER, press, raised, tapped, Text } from './kit'
 
 const creatures = creaturesJson as unknown as CreatureDef[]
 const PER_PAGE = () => (isMobile() ? 2 : 3) // phones: two at the bigger text (13 Nov)
@@ -63,6 +64,18 @@ export function SanctuaryBoard() {
     <UiEntity uiTransform={{ width: '100%', height: '100%', flexDirection: 'row' }}>
       <UiEntity uiTransform={{ width: '100%', height: '100%', padding: L.col.pad, borderRadius: 8, flexDirection: 'column', overflow: 'scroll' }} uiBackground={{ color: PANEL }}>
         <Text value={isMobile() ? `Residents ${list.length}/${capacityOf(rec)}` : `Residents ${list.length} of ${capacityOf(rec)} · new looks ${mutationsSeen(rec)} of ${sanctuary.mutations.length}`} size={L.col.title - 4} color={INK} height={L.col.titleH} />
+        {myPen() !== undefined && !insidePen(myPen(), playerXZ() ?? { x: 0, z: 0 }, 3) && (
+          <UiEntity
+            uiTransform={{ width: L.row.buy.w * 1.8, height: L.row.buy.h, margin: { bottom: L.col.pad }, borderRadius: 6, ...raised(INK, 2, 'penWay'), alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}
+            uiBackground={{ color: tapped('penWay', MAROON) }}
+            onMouseDown={press('penWay', () => {
+              leadToPen()
+              closePanel()
+            })}
+          >
+            <Text value="Show me the way" size={L.row.buy.size} color={PAPER} height={L.row.buy.h} align="middle-center" />
+          </UiEntity>
+        )}
         {list.length === 0 && <Text value="Lead a friend in to keep it here." size={L.col.line} color={FADED} height={L.col.lineH * 2} />}
         {list.slice(view.page * PER_PAGE(), (view.page + 1) * PER_PAGE()).map((r) => Row(r))}
         {pages > 1 && (

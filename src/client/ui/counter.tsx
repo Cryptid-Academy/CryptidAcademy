@@ -27,6 +27,7 @@ const PER_PAGE = 6
 const shop = { kind: null as UpgradeDef['kind'] | null, page: null as number | null, boughtAt: 0 }
 const REBUY_MS = 900 // the next size takes the bought one's place: a second tap in the same moment must not buy that too
 const SAID_MS = 6000
+const OF_A_PURCHASE = /^(Bought: |Your Sanctuary is ready)/ // shared/upgrades.ts boughtLine
 const PICTURE: Record<UpgradeDef['kind'], IconName> = {
   sanctuary: 'sanctuary', satchel: 'satchel', compass: 'compass', stride: 'footprint', lantern: 'lantern', spyglass: 'eye', larder: 'berries',
   loupe: 'magnifier', boots: 'feather', offer: 'wave', treats: 'candy', pen: 'paw', jars: 'sample', bursary: 'coin', grant: 'coin'
@@ -146,7 +147,8 @@ function Card(u: UpgradeDef, picked: boolean) {
 }
 
 function Detail(u: UpgradeDef) {
-  const said = Date.now() < hud.noticeUntil && Date.now() - shop.boughtAt < SAID_MS ? hud.notice : ''
+  const mine = OF_A_PURCHASE.test(hud.notice) || hud.notice === hud.refusal // not whatever else happens to be said just then (KJ, 25 Dec)
+  const said = mine && Date.now() < hud.noticeUntil && Date.now() - shop.boughtAt < SAID_MS ? hud.notice : ''
   const S = sized(SHOP)
   const short = u.price - (client.record?.guineas ?? 0)
   const level = upgradeLevel(u)

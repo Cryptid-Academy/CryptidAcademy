@@ -107,4 +107,4 @@ export function endlessGoal(rec: PlayerRecord, now = Date.now()): GoalDef | unde
 }
 
 // A photograph the goal in hand asks for, which the camera allows even when the creature's page needs no more.
-export const goalPhoto = (g: GoalDef | undefined, creature: CreatureId) => !!g && isEndless(g.id) && g.verb === 'sketch' && !g.look && (g.creature === 'any' || g.creature === creature)
+export const goalPhoto = (g: GoalDef | undefined, creature: CreatureId) => !!g && (isEndless(g.id) || !!g.pose) && g.verb === 'sketch' && !g.look && (g.creature === 'any' || g.creature === creature)

@@ -216,6 +216,7 @@ function InfoCard(S: (typeof SIZES)['desktop'], p: NonNullable<ReturnType<typeof
         ) : (
           <UiEntity uiTransform={{ width: '100%', flexDirection: 'column', margin: { top: 6 } }}>
             {Bar(S, TASK_ICON[p.need] ?? 'star', p.needText, task.fraction, task.label)}
+            {p.tip && task.fraction < 1 && <Text value={p.tip} size={S.line - 3} color={FADED} height={S.lineH} align="middle-center" grow />}
             {Bar(S, 'clock', 'Time spent in the Academy', played / p.hours, clock)}
             <Text value="Fill both and the tailor sends it." size={S.line - 2} color={FADED} height={S.lineH + 8} align="middle-center" />
           </UiEntity>

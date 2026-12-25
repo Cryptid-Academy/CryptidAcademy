@@ -95,7 +95,8 @@ export interface GoalDef {
   hold?: boolean // a step finished undisturbed: side voices, hunts and passing scenes wait (goals.ts held)
   guided?: boolean // a guided onboarding step: while one is current the player sees only what it needs (shared/goals.ts guided)
   pose?: string // endless goals (shared/endless.ts): the pose the photograph must catch
-  look?: string // or the Sanctuary look to photograph
+  look?: string // or the Sanctuary look to photograph ('any': any resident, any look)
+  added?: boolean // a step put into the track later: never offered to a player already past it (goals.ts available)
   scene?: { giver: 'counter' | 'library' | 'upgrades'; lines: string[] } // a short cutscene to this keeper, once, when the goal first becomes current: they set the task (KJ, 18 Nov)
 }
 
@@ -157,7 +158,8 @@ export interface LayoutDef {
   zones: { name: string; rect: [number, number, number, number]; color: string }[] // greybox floors
   building?: [number, number, number, number] // the Academy's outer footprint (scene metres, from the GLB): trails and dens keep clear of it
   spawn: Spot // where players arrive (keep scene.json spawnPoints in step)
-  podiums: [number, number][] // one per catalogued creature, in catalogue order
+  podiums: [number, number][] // one per catalogued creature, in catalogue order; nothing else stands there (test/spawns.spec.ts)
+  ownPlinths?: number[] // the podiums (by index) the Academy model has no plinth for: the scene draws one
   counter: Spot // bait counter
   baitShelf?: Spot & { yawDeg?: number } // the tall shelf the bait jars stand on, beside the Quartermaster (18 Nov: the jars on the counter hid her); yawDeg 0 faces south
   library: Spot // identification desk
@@ -347,6 +349,8 @@ export interface PlayerRecord {
   careDay?: string // UTC date of the last of those
   admired?: { day: string; who: string[] } // Sanctuaries this player admired today (once each per day)
   dish?: { spot: number; baitId: string; at: number } // the stakeout (shared/stakeout.ts): bait set on a dish stone at epoch ms `at`. One at a time
+  pen?: number // the Sanctuary pen this scholar had last (index into layout.sanctuaries): theirs again next visit if it is free
+  penMovedAt?: number // epoch ms when they were last given a different one: the client says so and leads them there
   lastSeen?: number // ms of the last save: how long the player was away when they come back (client/awayReel.ts)
   lastAway?: { since: number; at: number } // set on arrival: they were last seen at `since`, arrived at `at`. The client shows the reel once per arrival
   hearts?: number // shared/health.ts: 3 when absent; a creature's swat takes one, a hot drink restores them

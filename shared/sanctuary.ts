@@ -65,6 +65,8 @@ export function feedPoints(creature: string, item: ItemDef): number {
   const base = { favourite: 2, warm: 1, cold: 0.5, wrong: 0 }[reactionTo(creature, item)]
   return base * { normal: 1, gilded: 2, iridescent: 3 }[rarityOf(item)]
 }
+// Will anyone at home eat this?
+export const someoneEats = (rec: PlayerRecord | null, item: ItemDef | undefined): boolean => item?.kind === 'bait' && (rec?.residents ?? []).some((r) => feedPoints(r.creature, item) > 0)
 export const feedBonus = (r: Resident) => Math.min(sanctuary.feed?.maxBonus ?? 0, (r.fed ?? 0) * (sanctuary.feed?.perPoint ?? 0))
 
 export function mutateResidents(rec: PlayerRecord, now: number, rand: () => number): { mutation: string; creature: string }[] {
@@ -114,16 +116,40 @@ export const mutationsSeen = (rec: PlayerRecord | null) => new Set(residentsOf(r
 // ---------- Pens (phase 3): one per player present, in layout.sanctuaries ----------
 export const pens = site.sanctuaries ?? []
 export const penAt = (i: number | undefined) => (i === undefined ? undefined : pens[i])
+// Where resident k of `count` stands in pen i: a loose grid, nudged so it does not look planted. Up to the first capacity it is 3 x 2; a
+// Sanctuary with wings has a finer one, with its last corner (+x, +z) left free for the pantry crate.
+export function standAt(i: number, k: number, count: number): { x: number; z: number } {
+  const pen = pens[i]
+  const small = count <= sanctuary.capacity
+  const cols = small ? 3 : Math.ceil(Math.sqrt(count + 1))
+  const rows = small ? Math.ceil(sanctuary.capacity / cols) : Math.ceil((count + 1) / cols)
+  const jitter = (n: number) => ((Math.sin(n * 12.9898) * 43758.5453) % 1) * 0.6
+  return {
+    x: pen.x - pen.w / 2 + (((k % cols) + 0.5) / cols) * pen.w + jitter(k + i * 7 + 1),
+    z: pen.z - pen.d / 2 + ((Math.floor(k / cols) + 0.5) / rows) * pen.d + jitter(k + i * 7 + 5)
+  }
+}
 export const PEN_REACH_M = 4 // feeding and the larder work within this far of your own pen's fence
 export const insidePen = (i: number | undefined, p: { x: number; z: number }, margin = 0) => {
   const pen = penAt(i)
   return !!pen && Math.abs(p.x - pen.x) <= pen.w / 2 + margin && Math.abs(p.z - pen.z) <= pen.d / 2 + margin
 }
-// The lowest free pen, or undefined when every pen is taken.
-export function freePen(taken: Iterable<number>): number | undefined {
+// A free pen in front of the Academy (any of them, so that scholars who come at different times rarely remember the same one), else one
+// behind it; undefined when every pen is taken.
+export function freePen(taken: Iterable<number>, rand: () => number = Math.random): number | undefined {
   const used = new Set(taken)
-  for (let i = 0; i < pens.length; i++) if (!used.has(i)) return i
-  return undefined
+  const free = pens.map((_, i) => i).filter((i) => !used.has(i))
+  const front = free.filter((i) => !site.building || pens[i].z < site.building[1])
+  const from = front.length > 0 ? front : free
+  return from[Math.floor(rand() * from.length)]
+}
+// The pen for a scholar who is here (a player, 25 Dec: the lowest free one was handed out afresh each visit, so a returning scholar found an
+// empty pen where their friends had been). Theirs again if it is free, else another, which they then keep. `moved`: they have friends at home and
+// this is not the pen they knew (or it was never written down), so they must be told.
+export function choosePen(rec: PlayerRecord, taken: Iterable<number>, rand: () => number = Math.random): { pen: number; moved: boolean } | null {
+  const used = new Set(taken)
+  const pen = rec.pen !== undefined && pens[rec.pen] && !used.has(rec.pen) ? rec.pen : freePen(used, rand)
+  return pen === undefined ? null : { pen, moved: pen !== rec.pen && residentsOf(rec).length > 0 }
 }
 
 // ---------- Care (KJ, 10 Dec: "feed and grow / care for my creatures in the sanctuary") ----------

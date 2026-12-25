@@ -14,7 +14,8 @@
       "fungal": "It likes mushrooms.",
       "damp": "It likes wet places.",
       "night": "It likes things that grow at night.",
-      "flower": "Flowers interest it."
+      "flower": "Flowers interest it.",
+      "bitter": "It likes bitter things."
     },
     "dislikes": {
       "sweet": "Sweet things make it ill.",

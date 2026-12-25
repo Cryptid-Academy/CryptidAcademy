@@ -13,7 +13,7 @@ import { grandHunt, huntedWith } from '../../shared/grandHunt'
 import { currentGoal, held, ONBOARDING_LAST } from '../../shared/goals'
 import { denCentres, tracking } from '../../shared/tracking'
 import { carryLimitOf, lanternLit } from '../../shared/upgrades'
-import { freePen, hasSanctuary, sanctuary as sanctuaryCfg } from '../../shared/sanctuary'
+import { choosePen, hasSanctuary, sanctuary as sanctuaryCfg } from '../../shared/sanctuary'
 import { conditionsAt } from '../../shared/habitat'
 import { fogActive, FogBank, fogLengthMs, foggyWeights, nextFogAt, nightActive, nightCooldownMs, nightLengthMs, nightWeights, weather } from '../../shared/weather'
 import { weightForBigness } from '../../shared/motion'
@@ -45,7 +45,7 @@ import { createSpawn,
   spawnEndsAt,
   targetPickupCount,
   targetSpawnCount,
-  someoneWaiting, lacksGuidedCreature, gildedFileWanted, GILDED_SAMPLE_GAP_MS } from './spawns/spawns'
+  someoneWaiting, lacksGuidedCreature, sampleWanted, GILDED_SAMPLE_GAP_MS } from './spawns/spawns'
 import { creatureMissing } from '../../shared/needs'
 import { followEndsAt } from '../../shared/companion'
 
@@ -59,7 +59,7 @@ const PRESENCE_TIMEOUT_MS = 60_000 // three missed 20 s heartbeats
 const LOAD_FAILED = 'Progress is not loading. It will not be saved this visit.'
 
 // refused: the notice answers something the player tried and could not do, so their client plays the error sound.
-const notify = (address: string, text: string, refused = false) => room.send('notice', { text, refused }, { to: [address] })
+const notify = (address: string, text: string, refused = false, item = '') => room.send('notice', { text, refused, item }, { to: [address] })
 const short = (address: string) => address.slice(0, 8)
 
 // ---------- Player records (persisted, per player) ----------
@@ -336,7 +336,7 @@ const itemList = itemsJson as unknown as ItemDef[]
 const onGildedGoal = () => [...lastSeen.keys()].filter((a) => GILDED_GOALS.includes(currentGoal(records.get(a) ?? null)?.id ?? ''))
 const unlockedFor = (a: string) => catalogue.filter((c) => records.get(a)?.creatures[c.id]?.unlocked === true)
 
-const gildedDueAt = new Map<string, number>() // when each waiting player's next gilded sample is due (gildedFileWanted)
+const gildedDueAt = new Map<string, number>() // when each waiting player's next asked-for sample is due (sampleWanted)
 // Everything lying on the grounds, samples and bait alike: a new one of either keeps clear of all of them.
 const findSpots = () => [...world.pickups.values(), ...world.forage.values()].map((p) => ({ x: p.position.x, z: p.position.z }))
 
@@ -410,6 +410,7 @@ function tickForage(now: number) {
     const baits = rec && g?.verb === 'tame' && g.rarity ? tierBait(rec, g.rarity, g.creature) : null
     const wanted = plantsWanted(rec).map((i) => [i])
     if (baits) wanted.push(baits.map((b) => b.item))
+    if (g?.needs && !(rec?.inventory.bait[g.needs.item] ?? 0)) wanted.push([g.needs.item]) // the food the step names, whenever it grows
     for (const ids of wanted) {
       if ([...world.forage.values()].some((p) => ids.includes(p.sampleId) && !p.collectedBy.has(address) && (!p.ownedBy || p.ownedBy === address))) continue
       const item = growingNow(ids, cond)
@@ -472,7 +473,8 @@ function tickForage(now: number) {
       rec.inventory.bait[fav] = 1
       for (const p of world.forage.values()) if (p.ownedBy === address) p.collectedBy.add(address)
       sendState(address, rec)
-      notify(address, forageConfig.giftLine)
+      notify(address, forageConfig.giftLine.replace('{bait}', itemDefs.find((i) => i.id === fav)?.name ?? 'bait'), false, fav)
+      console.log(`[SERVER] gift ${short(address)} ${fav} (${misses} wrong offers, ${Math.round((now - since) / 1000)} s)`)
       settleHeldBait(address, rec)
       void saveRecord(rec)
       changed = true
@@ -561,16 +563,22 @@ function broadcastRanksNow(to?: string[]) {
 }
 
 // ---------- Sanctuary pens (phase 3): one per player present ----------
-// Given on arrival (lowest free pen), freed when they leave; everyone is sent every pen's owner and residents, so
+// Given on arrival (the one they had last, if it is free), freed when they leave; everyone is sent every pen's owner and residents, so
 // players can walk over and visit each other's Sanctuaries.
 function givePen(address: string) {
   const a = address.toLowerCase()
   if (world.pens.has(a)) return
   const rec = [...records.entries()].find(([k]) => k.toLowerCase() === a)?.[1]
   if (!hasSanctuary(rec ?? null)) return // built at the counter first
-  const i = freePen(world.pens.values())
-  if (i === undefined) return console.log(`[SERVER] no free Sanctuary pen for ${short(address)}`)
-  world.pens.set(a, i)
+  const given = rec && choosePen(rec, world.pens.values())
+  if (!given) return console.log(`[SERVER] no free Sanctuary pen for ${short(address)}`)
+  world.pens.set(a, given.pen)
+  if (rec.pen !== given.pen) {
+    rec.pen = given.pen
+    if (given.moved) rec.penMovedAt = Date.now()
+    sendState(rec.address, rec)
+    void saveRecord(rec)
+  }
   broadcastPens()
 }
 function broadcastPens(to?: string[]) {
@@ -1035,15 +1043,15 @@ function tickSpawns() {
     pickupsChanged = true
   }
   for (const a of lastSeen.keys()) {
-    const wanted = gildedFileWanted(records.get(a) ?? null)
+    const wanted = sampleWanted(records.get(a) ?? null)
     if (!wanted) continue
     const has = [...world.pickups.values()].some((p) => {
       const item = itemList.find((i) => i.id === p.sampleId)
-      return !p.ownedBy && !p.collectedBy.has(a) && item?.creature === wanted && rarityOf(item) === 'gilded'
+      return !p.ownedBy && !p.collectedBy.has(a) && item?.creature === wanted.creature && rarityOf(item) === wanted.tier
     })
     if (has) gildedDueAt.set(a, now + GILDED_SAMPLE_GAP_MS)
     else if (now >= (gildedDueAt.get(a) ?? 0)) {
-      const p = rollPickup(`k${++pickupCounter}`, now, playerPositions(), Math.random, [wanted], 'gilded', findSpots())
+      const p = rollPickup(`k${++pickupCounter}`, now, playerPositions(), Math.random, [wanted.creature], wanted.tier, findSpots())
       world.pickups.set(p.id, { ...p, collectedBy: new Set() })
       pickupsChanged = true
     }
@@ -1350,6 +1358,7 @@ async function strikeAdmins() {
 // `npx sdk-commands storage env set ADMIN_ADDRESSES --value 0x…,0x…`. Kept out of the public repo. Empty = no admins.
 let admins = new Set<string>()
 let adminsKnown = false // nothing is written in the Book of Firsts before we know who the admins are
+const ADMIN_GRANT_MAX = 10_000
 const isAdmin = (address: string) => admins.has(address.toLowerCase())
 
 async function loadAdmins() {
@@ -1934,6 +1943,27 @@ export function initServer() {
     sendState(c.from, rec)
     void saveRecord(rec)
     notify(c.from, `Hours played: ${(rec.activeS / 3600).toFixed(1)}.`)
+  })
+  room.onMessage('adminGuineas', async (d, c) => {
+    if (!c || !isAdmin(c.from)) return
+    const rec = records.get(c.from)
+    if (!rec) return notify(c.from, LOAD_FAILED)
+    const amount = Math.max(0, Math.min(ADMIN_GRANT_MAX, Math.round(d.amount) || 0))
+    rec.guineas += amount
+    sendState(c.from, rec)
+    notify(c.from, (await saveRecord(rec)) ? `+${amount} Guineas (admin).` : 'Not saved. Try again.')
+    console.log(`[SERVER] admin ${short(c.from)} took ${amount} Guineas`)
+  })
+  room.onMessage('adminUnlock', async (d, c) => {
+    if (!c || !isAdmin(c.from)) return
+    const rec = records.get(c.from)
+    if (!rec) return notify(c.from, LOAD_FAILED)
+    const def = catalogue.find((k) => k.id === d.creature)
+    const p = rec.creatures[d.creature]
+    if (!def || !p) return notify(c.from, 'No such creature in this build.')
+    p.unlocked = true
+    sendState(c.from, rec)
+    notify(c.from, (await saveRecord(rec)) ? `${def.name} unlocked (admin).` : 'Not saved. Try again.')
   })
   room.onMessage('adminClearFirsts', async (_d, c) => {
     if (!c || !isAdmin(c.from)) return

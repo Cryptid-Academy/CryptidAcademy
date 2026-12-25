@@ -354,6 +354,15 @@ export function initProps() {
       setGreyboxShape(base, 'box', [ColliderLayer.CL_PHYSICS])
       paint(base, Color4.create(0.55, 0.5, 0.42, 1))
     }
+    if (site.environment && site.ownPlinths?.includes(i)) {
+      // The Academy model has four plinths and all are taken: a brick one with a gilt top, as those.
+      for (const [y, h, w, color] of [[0.15, 0.3, 2.2, Color4.create(0.42, 0.2, 0.13, 1)], [0.35, 0.1, 2, Color4.create(0.72, 0.48, 0.16, 1)]] as const) {
+        const slab = engine.addEntity()
+        Transform.create(slab, { parent: plinth, position: v(0, y, 0), scale: v(w, h, w) })
+        setGreyboxShape(slab, 'box')
+        paint(slab, color)
+      }
+    }
     const figure = engine.addEntity()
     const g = def.model.greybox
     Transform.create(figure, { parent: plinth, position: v(0, HIDDEN_Y, 0), scale: v(...g.scale) })
@@ -413,7 +422,7 @@ export function initProps() {
 
   // The bait counter is gone (KJ, 18 Nov): the bait stands on the shelf (world/baitStand.ts), and Mrs Thistle opens her desk when tapped.
 
-  // Leave feedback: KJ's postbox (14 Dec), the playtest's feedback form, any time. On the open west side of the courtyard,
+  // Leave feedback: KJ's postbox (14 Dec), the playtest's feedback form, any time. On the east side of the courtyard (KJ, 25 Dec),
   // twice the size, clear of the presents (KJ, 14 Dec: they were fighting); layout.json lectern, its front (+Z) to the
   // arrivals. The box for taps and bumps is its own, unseen.
   const turned = Quaternion.fromEulerDegrees(0, LECTERN.yawDeg ?? 0, 0)

@@ -6,6 +6,7 @@
 // is hidden by the brown cover (KJ, 27 Nov: the view was seen snapping back): it closes behind the photograph, the view changes under it, it opens.
 import ReactEcs, { UiEntity } from '@dcl/sdk/react-ecs'
 import { AvatarModifierArea, AvatarModifierType, engine, Entity, InputAction, inputSystem, MainCamera, PointerEventType, Transform, VirtualCamera } from '@dcl/sdk/ecs'
+import { talkHasKey } from './dialogue'
 import { freezePlayer, releasePlayer } from '../inputLock'
 import { Color4, Vector3 } from '@dcl/sdk/math'
 import { holdCreature, releaseCreature } from './hold'
@@ -48,7 +49,7 @@ type Shot = { print?: Print; creature: string; height: number; radius: number; a
 let shot: Shot | null = null
 export const shooting = () => shot !== null
 // Whether a wild creature may be seen now: during a photograph only its subject is, so nothing walks into the picture.
-export const inPicture = (spawnId: string) => !shot || shot.spawnId === spawnId
+export const inPicture = (spawnId: string) => !close && (!shot || shot.spawnId === spawnId)
 // Whether this wild creature is being photographed: it holds still, facing as it was, so the print is what you framed.
 export const sitting = (spawnId: string) => shot?.spawnId === spawnId
 // What the shutter would catch now: the pose, and the side of it the camera is on.
@@ -97,11 +98,8 @@ function raise(s: Shot) {
   Transform.create(view.target)
   Transform.create(view.cam)
   aim(s)
-  VirtualCamera.create(view.cam, { lookAtEntity: view.target as unknown as number, fov: FOV_DEG, defaultTransition: { transitionMode: VirtualCamera.Transition.Time(RAISE_S) } })
-  MainCamera.createOrReplace(engine.CameraEntity, { virtualCameraEntity: view.cam as unknown as number })
+  show(view)
   freezePlayer('camera')
-  Transform.create(view.hide, { position: Vector3.clone(me) })
-  AvatarModifierArea.create(view.hide, { area: Vector3.create(3, 5, 3), modifiers: [AvatarModifierType.AMT_HIDE_AVATARS], excludeIds: [] })
 }
 function aim(s: Shot) {
   const at = s.at()
@@ -119,6 +117,37 @@ function lower() {
   }
   for (const e of [view.cam, view.target, view.hide]) engine.removeEntity(e)
   view = null
+}
+
+// A close look at something that is not photographed (a resident about to be let go): the same view, framed clear of the dialogue box, which
+// fills the lower part of the screen. dir: from the thing toward the camera. tall: everything to be seen, its arrow included.
+const CLOSE = { desktop: { back: 2.1, up: 0.38 }, mobile: { back: 2.8, up: 0.5 } } // up: how far above the middle it stands, as a share of half the picture
+let close = false
+export function closeUp(at: { x: number; z: number }, dir: { x: number; z: number }, tall: number, radius: number) {
+  const me = Transform.getOrNull(engine.PlayerEntity)?.position
+  if (shot || view || !me) return
+  close = true
+  const { back, up } = isMobile() ? CLOSE.mobile : CLOSE.desktop
+  const far = radius + tall * back
+  const y = Math.max(0.8, tall * 0.45)
+  const pitch = Math.atan((tall / 2 - y) / far) - (up * FOV_DEG * Math.PI) / 360
+  view = { cam: engine.addEntity(), target: engine.addEntity(), hide: engine.addEntity(), dx: dir.x, dz: dir.z }
+  Transform.create(view.target, { position: Vector3.create(at.x, y + far * Math.tan(pitch), at.z) })
+  Transform.create(view.cam, { position: Vector3.create(at.x + dir.x * far, y, at.z + dir.z * far) })
+  show(view)
+  freezePlayer('closeUp')
+}
+export function endCloseUp() {
+  if (!close) return
+  close = false
+  lower()
+  releasePlayer('closeUp') // whatever took the view meanwhile, the hold is ours to give back
+}
+function show(v: NonNullable<typeof view>) {
+  VirtualCamera.create(v.cam, { lookAtEntity: v.target as unknown as number, fov: FOV_DEG, defaultTransition: { transitionMode: VirtualCamera.Transition.Time(RAISE_S) } })
+  MainCamera.createOrReplace(engine.CameraEntity, { virtualCameraEntity: v.cam as unknown as number })
+  Transform.create(v.hide, { position: Vector3.clone(Transform.get(engine.PlayerEntity).position) })
+  AvatarModifierArea.create(v.hide, { area: Vector3.create(3, 5, 3), modifiers: [AvatarModifierType.AMT_HIDE_AVATARS], excludeIds: [] })
 }
 
 function press() {
@@ -151,7 +180,7 @@ function step() {
   }
   if (!s.open()) return end()
   aim(s)
-  if (inputSystem.isTriggered(InputAction.IA_PRIMARY, PointerEventType.PET_DOWN)) press()
+  if (!talkHasKey() && inputSystem.isTriggered(InputAction.IA_PRIMARY, PointerEventType.PET_DOWN)) press()
   else if ((Date.now() - s.startedAt) / 1000 > RING_S + 0.15) s.startedAt = Date.now() // the rings run again, for as long as you like
 }
 

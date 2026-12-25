@@ -10,7 +10,7 @@
   "guidedLifetimeSeconds": 900,
   "guidedAroundM": [10, 18],
   "giftAfterSeconds": 75,
-  "giftLine": "Here, dear, I found one in the back. Offer it gently.",
+  "giftLine": "Mrs Thistle gave you some bait: {bait}. Offer it gently.",
   "kinds": [
     { "item": "bait_bigfoot", "weight": 5, "when": ["any"] },
     { "item": "bait_mothman", "weight": 4, "when": ["night", "fog"], "atLeast": 3 },

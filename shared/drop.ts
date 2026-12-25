@@ -6,13 +6,21 @@ import { residentsOf } from './sanctuary'
 import { PlayerRecord } from './types'
 
 export type PieceNeed = 'sightings' | 'photo' | 'resident' | 'gilded' | 'iridescent'
-export interface Piece { id: string; name: string; urn: string; need: PieceNeed; count?: number; short: string; needText: string; hours: number; keyVar: string }
+export interface Piece { id: string; name: string; urn: string; need: PieceNeed; count?: number; short: string; needText: string; tip?: string; hours: number; keyVar: string }
 export const drop = dropJson as unknown as { creature: string; supply: number; rewardsUrl: string; pieces: Piece[] }
 export const pieceById = (id: string) => drop.pieces.find((p) => p.id === id)
 
 // Active play: each heartbeat that saw the player move or tap adds the time since the one before, up to this much.
 export const ACTIVE_STEP_S = 30
 export const hoursPlayed = (rec: PlayerRecord | null) => (rec?.activeS ?? 0) / 3600
+
+// The best photograph of the set's creature, wherever it was taken (player report, 25 Dec): photoStars only counts ordinary wild ones, and a
+// full page refuses more of those, so a scholar with 2 stars could never reach 3. Prints of rare ones and polaroids at home count too.
+export function bestPhoto(rec: PlayerRecord | null): number {
+  const page = rec?.research?.[drop.creature]
+  const home = Object.entries(rec?.album ?? {}).filter(([key]) => key.startsWith(`${drop.creature}:`)).map(([, stars]) => stars)
+  return Math.max(page?.photoStars ?? 0, ...(page?.prints ?? []).map((p) => p.stars), ...home)
+}
 
 export function milestoneMet(rec: PlayerRecord | null, p: Piece): boolean {
   if (!rec) return false
@@ -21,7 +29,7 @@ export function milestoneMet(rec: PlayerRecord | null, p: Piece): boolean {
     case 'sightings':
       return (c?.sightings ?? 0) >= (p.count ?? 1)
     case 'photo':
-      return (rec.research?.[drop.creature]?.photoStars ?? 0) >= (p.count ?? 1)
+      return bestPhoto(rec) >= (p.count ?? 1)
     case 'resident': {
       const f = pageFill(rec, drop.creature)
       return residentsOf(rec).some((r) => r.creature === drop.creature) && f.filled >= f.total
@@ -39,7 +47,7 @@ export function progressText(rec: PlayerRecord | null, p: Piece): string {
     case 'sightings':
       return of(c?.sightings ?? 0, p.count ?? 1)
     case 'photo':
-      return `${of(rec?.research?.[drop.creature]?.photoStars ?? 0, p.count ?? 1)} stars`
+      return `${of(bestPhoto(rec), p.count ?? 1)} stars`
     case 'resident': {
       const f = rec ? pageFill(rec, drop.creature) : { filled: 0, total: 1 }
       const home = !!rec && residentsOf(rec).some((r) => r.creature === drop.creature)
@@ -63,8 +71,8 @@ export function taskBar(rec: PlayerRecord | null, p: Piece): { fraction: number;
   switch (p.need) {
     case 'sightings':
       return part(c?.sightings ?? 0, p.count ?? 1)
-    case 'photo':
-      return part(rec?.research?.[drop.creature]?.photoStars ?? 0, p.count ?? 1)
+    case 'photo': // stars of one photograph, not a count of photographs (player question, 25 Dec: "is that 3 pictures on 3 days?")
+      return { ...part(bestPhoto(rec), p.count ?? 1), label: `Best photo: ${Math.min(bestPhoto(rec), p.count ?? 1)} of ${p.count ?? 1} stars` }
     case 'resident': {
       const f = rec ? pageFill(rec, drop.creature) : { filled: 0, total: 1 }
       const home = !!rec && residentsOf(rec).some((r) => r.creature === drop.creature)

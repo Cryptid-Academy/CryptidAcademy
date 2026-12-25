@@ -189,6 +189,7 @@ export type IconName = 'guide' | 'quests' | 'sanctuary' | 'compass' | 'lantern' 
 // Pictures before words (KJ, 24 Nov: nobody reads): one glyph per ingredient and sample, per taste tag and per reaction, tinted by the item.
 export const itemGlyph = (id: string): IconName =>
   id.includes('mothman') && id.startsWith('bait') ? 'mushroom'
+    : id.includes('green_man') ? 'leaf'
     : id.startsWith('bait_') ? 'berries'
     : id === 'forage_clover' ? 'clover'
     : id === 'forage_toadstool' ? 'mushroom'

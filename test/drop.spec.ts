@@ -1,6 +1,6 @@
 // The Mothman set (10 Dec): each piece on its own (a milestone plus hours of active play), never another piece.
 import { describe, expect, it, jest } from '@jest/globals'
-import { drop, hoursPlayed, milestoneMet, pieceById, pieceState, refusalText } from '../shared/drop'
+import { drop, hoursPlayed, milestoneMet, pieceById, pieceState, refusalText, taskBar } from '../shared/drop'
 import { newRecord } from '../src/server/state/rules'
 import { Resident } from '../shared/types'
 
@@ -49,6 +49,24 @@ describe('the Mothman set', () => {
     expect(milestoneMet(rec, piece('trousers'))).toBe(true)
     rec.identifiedSamples = ['sample_mothman_feather']
     expect(milestoneMet(rec, piece('trousers'))).toBe(false) // page not full
+  })
+  it('any 3-star Mothman photograph earns the gloves: a rare one, or one at home (player report, 25 Dec: a full page at 2 stars was stuck)', () => {
+    const rec = newRecord('0xd', 0)
+    rec.research = { mothman: { sketches: 2, photoStars: 2 } }
+    rec.album = { 'bigfoot:normal': 3 }
+    expect(milestoneMet(rec, piece('gloves'))).toBe(false)
+    rec.album['mothman:wee'] = 3
+    expect(milestoneMet(rec, piece('gloves'))).toBe(true)
+    rec.album = {}
+    rec.research.mothman.prints = [{ pose: 'idle', stars: 3 }]
+    expect(milestoneMet(rec, piece('gloves'))).toBe(true)
+  })
+  it('the gloves bar speaks of stars on one photograph, not of three photographs (player question, 25 Dec)', () => {
+    const rec = newRecord('0xd', 0)
+    rec.research = { mothman: { sketches: 5, photoStars: 1 } }
+    expect(taskBar(rec, piece('gloves'))).toEqual({ fraction: 1 / 3, label: 'Best photo: 1 of 3 stars' })
+    rec.research.mothman.photoStars = 3
+    expect(taskBar(rec, piece('gloves')).fraction).toBe(1)
   })
   it('a claimed piece stays claimed', () => {
     const rec = newRecord('0xd', 0)

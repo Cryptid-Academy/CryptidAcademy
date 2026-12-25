@@ -1,6 +1,7 @@
 // The community vote: who is asked, what may be answered, and the sheet that keeps every answer.
 import { describe, expect, it } from '@jest/globals'
 import creaturesJson from '../shared/data/creatures.json'
+import { catalogue } from '../shared/rumours'
 import { ONBOARDING_LAST } from '../shared/goals'
 import { addVoice, askedPrefix, rareKinds, REPORT_MOST, VOICES_KEPT, voteAllows, voteConfig, voteDue, voteReport, wasAsked } from '../shared/vote'
 import { newRecord } from '../src/server/state/rules'
@@ -10,8 +11,7 @@ import { CreatureDef, VoteVoice } from '../shared/types'
 const friendOfAll = () => {
   const rec = newRecord('0xv', 0)
   rec.goals = { done: [ONBOARDING_LAST], progress: null }
-  rec.creatures.bigfoot.state = 'tamed'
-  rec.creatures.mothman.state = 'befriended'
+  for (const c of catalogue) rec.creatures[c.id].state = c.id === 'mothman' ? 'befriended' : 'tamed'
   return rec
 }
 
@@ -67,7 +67,7 @@ describe('community vote', () => {
   })
   it('shows the rare kinds until every one is befriended', () => {
     const rec = friendOfAll()
-    expect(rareKinds(rec).map((k) => k.found)).toEqual([false, false, false, false])
+    expect(rareKinds(rec).map((k) => k.found)).toEqual(catalogue.flatMap(() => [false, false]))
     rec.creatures.bigfoot.raritiesTamed = ['gilded']
     expect(rareKinds(rec).filter((k) => k.found)).toHaveLength(1)
     rec.creatures.bigfoot.raritiesTamed = ['gilded', 'iridescent']

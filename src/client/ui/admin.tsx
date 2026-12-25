@@ -148,6 +148,8 @@ export function AdminBoard() {
         {AdminButton('Rain 1 min', () => forceRain())}
         {AdminButton('Night', () => room.send('adminNight', { dummy: true }))}
         {AdminButton('Fog bank', () => room.send('adminFog', { dummy: true }))}
+        {AdminButton('+1,000 G', () => room.send('adminGuineas', { amount: 1000 }))}
+        {AdminButton('+10,000 G', () => room.send('adminGuineas', { amount: 10000 }))}
         {AdminButton('+1 hour', () => room.send('adminHour', { dummy: true }))}
         {AdminButton(Date.now() - clearFirstsAt < CONFIRM_MS ? 'Sure? Tap' : 'Clear Firsts', clearFirsts)}
         {AdminButton(galleryShown() ? 'Gallery off' : 'Gallery', toggleGallery)}

@@ -114,6 +114,55 @@
   "placeholder": true
  },
  {
+  "id": "g06s_second",
+  "text": "Find another Bigfoot",
+  "verb": "sight",
+  "creature": "bigfoot",
+  "count": 2,
+  "minWeightKg": null,
+  "rarity": null,
+  "requires": null,
+  "target": "creature",
+  "reward": {
+   "guineas": 25
+  },
+  "added": true,
+  "placeholder": true
+ },
+ {
+  "id": "g06t_pose",
+  "text": "Photograph a Bigfoot waving",
+  "verb": "sketch",
+  "creature": "bigfoot",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": null,
+  "requires": null,
+  "pose": "wave",
+  "target": "creature",
+  "reward": {
+   "guineas": 25
+  },
+  "added": true,
+  "placeholder": true
+ },
+ {
+  "id": "g06u_food",
+  "text": "Gather food for your next friend",
+  "verb": "forage",
+  "creature": "any",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": null,
+  "requires": null,
+  "target": "forage",
+  "reward": {
+   "guineas": 15
+  },
+  "added": true,
+  "placeholder": true
+ },
+ {
   "id": "g06_three",
   "text": "Find 3 Bigfoot",
   "verb": "sight",
@@ -124,7 +173,7 @@
   "requires": null,
   "target": "creature",
   "reward": {
-   "guineas": 150
+   "guineas": 100
   },
   "placeholder": true
  },
@@ -174,6 +223,39 @@
   }
  },
  {
+  "id": "g05f_feed",
+  "text": "Feed your friend at home",
+  "verb": "feed",
+  "creature": "any",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": null,
+  "requires": null,
+  "target": "sanctuary",
+  "reward": {
+   "guineas": 15
+  },
+  "added": true,
+  "placeholder": true
+ },
+ {
+  "id": "g05h_home",
+  "text": "Photograph your friend at home",
+  "verb": "sketch",
+  "creature": "any",
+  "count": 1,
+  "minWeightKg": null,
+  "rarity": null,
+  "requires": null,
+  "look": "any",
+  "target": "sanctuary",
+  "reward": {
+   "guineas": 15
+  },
+  "added": true,
+  "placeholder": true
+ },
+ {
   "id": "g06b_upgrade",
   "text": "Choose an upgrade at the counter",
   "verb": "upgrade",
@@ -218,7 +300,7 @@
   "reward": {
    "guineas": 15
   },
-  "arrows": false,
+  "arrows": true,
   "placeholder": true,
   "scene": {
    "giver": "library",
@@ -242,7 +324,7 @@
   "reward": {
    "guineas": 10
   },
-  "arrows": false,
+  "arrows": true,
   "placeholder": true
  },
  {
@@ -260,7 +342,7 @@
   "reward": {
    "guineas": 10
   },
-  "arrows": false,
+  "arrows": true,
   "placeholder": true
  },
  {
@@ -314,7 +396,7 @@
   "reward": {
    "guineas": 40
   },
-  "arrows": false,
+  "arrows": true,
   "placeholder": true
  },
  {

@@ -64,7 +64,10 @@ function pageWidth(): number {
   return (inner * parseFloat(L.panel.width)) / 100 - 2 * (L.pad + 4) - 2 * L.col.pad - SCROLLBAR
 }
 // Phones have their own sizes, made to fit; desktop windows come in every width.
-const sizes = () => (isMobile() ? sized(SIZES) : fitGuide(sized(SIZES), pageWidth()))
+const sizes = () => {
+  const s = isMobile() ? sized(SIZES) : fitGuide(sized(SIZES), pageWidth())
+  return { ...s, tabW: Math.min(s.tabW, Math.floor(pageWidth() / (creatures.length + 1)) - 8) } // every creature's tab and the album in one row (23 Dec: a third creature pushed the album off narrow windows)
+}
 
 const guide = { page: creatures[0]?.id ?? '', records: false, album: albumCreatures[0]?.id ?? '', print: '', together: false } // together: the photographs of you with it are showing; records: the creature's further records are showing; album: whose polaroids; print: the pose shown large ('' = the newest)
 

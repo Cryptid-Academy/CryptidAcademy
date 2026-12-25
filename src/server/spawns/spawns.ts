@@ -161,6 +161,17 @@ export function gildedFileWanted(rec: PlayerRecord | null): CreatureId | null {
   return step?.kind === 'file' ? step.creature : null
 }
 
+// The sample a scholar's step waits on: a golden one (above), or an ordinary one of the creature the goal names (23 Dec: "Find a Mothman
+// sample" had arrows but often no sample to lead to). null when none is needed or one is already in the satchel.
+export function sampleWanted(rec: PlayerRecord | null): { creature: CreatureId; tier: Rarity } | null {
+  const gilded = gildedFileWanted(rec)
+  if (gilded) return { creature: gilded, tier: 'gilded' }
+  const g = currentGoal(rec)
+  if (!rec || g?.verb !== 'identify' || g.creature === 'any' || g.rarity !== null) return null
+  const held = items.some((i) => i.kind === 'sample' && i.creature === g.creature && (rec.inventory.samples[i.id] ?? 0) > 0)
+  return held ? null : { creature: g.creature, tier: 'normal' }
+}
+
 // A foraged patch on a creature's route (V1 phase 4c), kept away from players and other patches/samples. `kinds` is what may grow now
 // (the caller filters by the player-visible rules); `forced` makes it one given ingredient (a guided player's favourite).
 export function rollForage(id: string, now: number, players: Vec2[], rand: Rand, cond: ForageConditions, others: Vec2[] = [], forced?: string, around?: { x: number; z: number; lo: number; hi: number }): Pickup {

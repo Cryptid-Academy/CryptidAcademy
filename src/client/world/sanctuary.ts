@@ -5,25 +5,27 @@
 // ignores a mask on the picture itself). The picture is only requested near the pen. Your own pen's ring is gold.
 // Tap someone else's plaque to admire their Sanctuary (a little for both of you, once a day each).
 // Greybox residents: the creatures' own shapes, colours, tiers and mutations, slowly looking about; at most
-// PER_PEN per pen, for phones (the Sanctuary panel lists all of yours).
+// PER_PEN in someone else's pen, for phones; near your own, all of yours.
 import { groundY } from '../../../shared/ground'
 import { openCare } from '../ui/care'
-import { Choice, keeperAt, Node, startTalk } from '../ui/dialogue'
+import { Choice, keeperAt, Node, startTalk, talkNode } from '../ui/dialogue'
 import { screenFree } from '../calm'
 import { Animator, Billboard, BillboardMode, ColliderLayer, engine, Entity, GltfContainer, InputAction, Material, MeshCollider, MeshRenderer, pointerEventsSystem, TextAlignMode, TextShape, Transform, VisibilityComponent } from '@dcl/sdk/ecs'
 import { Color3, Color4, Quaternion, Vector3 } from '@dcl/sdk/math'
 import creaturesJson from '../../../shared/data/creatures.json'
 import { scaleForWeight } from '../../../shared/motion'
-import { capacityOf, fullLine, hasSanctuary, insidePen, larderCapacity, mutationById, pens } from '../../../shared/sanctuary'
+import { capacityOf, fullLine, hasSanctuary, insidePen, larderCapacity, mutationById, pens, stageOf, standAt } from '../../../shared/sanctuary'
 import { site } from '../../../shared/layout'
 import { forSale } from '../../../shared/upgrades'
 import upgradesJson from '../../../shared/data/upgrades.json'
 import { CreatureDef, PenView, Resident } from '../../../shared/types'
 import { nametagsShown } from '../plate'
-import { client, myPen, oncePerTap, playerXZ, reportHere, sendIntent } from '../state'
+import { client, myPen, oncePerTap, playerXZ, reportHere, sendIntent, serverNow } from '../state'
 import { room } from '../../shared/messages'
 import { openLarder } from '../ui/larder'
-import { shooting, startShot } from '../ui/camera'
+import { showTitleCard } from '../ui/titlecard'
+import { leadToPen } from '../onboarding'
+import { closeUp, endCloseUp, shooting, startShot } from '../ui/camera'
 import { albumSrc, albumStars, looksOf } from '../../../shared/album'
 import { setFxTargets, FxTarget } from './mutationFx'
 import { myCompanion, residentOut } from '../creatures/creatures'
@@ -33,11 +35,14 @@ import { outlineNear, playTogether, showCopy, setFinish, setRim, syncClips, unsy
 
 const sanctuaryPrice = (upgradesJson as { kind: string; price: number }[]).find((u) => u.kind === 'sanctuary')?.price ?? 0
 const creatures = creaturesJson as unknown as CreatureDef[]
-const PER_PEN = 6
+const PER_PEN = 6 // creatures shown in someone else's pen, and in your own from afar (phones)
+const ALL_MINE_M = 36 // this close to your own pen, every one of your residents stands in it: tapping it there is the only way to feed or photograph it
+const ALL_MINE_SLACK_M = 4
 const WOOD = Color4.create(0.16, 0.1, 0.06, 1) // dark wood, as the courtyard benches (KJ, 4 Dec: the lighter brown read orange under the warm lights)
 const PLAQUE_DARK = Color3.create(0.085, 0.078, 0.067)
 const RING_MINE = Color3.create(0.98, 0.78, 0.3)
 const RING_OTHER = Color3.create(0.957, 0.918, 0.824)
+const FENCE_MINE = { albedoColor: Color4.create(0.98, 0.78, 0.3, 1), emissiveColor: RING_MINE, emissiveIntensity: 0.6, metallic: 0, roughness: 0.8 } // your own fence is gold (a player, 25 Dec: light the player's Sanctuary very clearly)
 const FACE_RANGE_M = 30 // the avatar picture is only fetched this close (The Living Garden: fetching every face at join was costly)
 const IMG = (f: string) => `assets/scene/Images/${f}` // circleFrame, circleRing and roundedPanel come from The Living Garden
 const hidden = Vector3.create(0, HIDDEN_Y, 0)
@@ -47,7 +52,7 @@ type Figure = { root: Entity; body: Entity; head: Entity; tag: Entity; skin: Ent
 const CRATE_SCALE = 3 // 2.5 times the first size (KJ, 15 Dec)
 const CRATE_MID_X = -0.029 // the model sits a little off its origin
 const CRATE = { w: 3, h: 1.5, d: 1.25 }
-type PenSlot = { crate: Entity; plaque: Entity; face: Entity; ring: Entity; text: Entity; hit: Entity; figures: Figure[]; key: string; faceOwner: string; owner: string }
+type PenSlot = { fence: Entity[]; crate: Entity; plaque: Entity; face: Entity; ring: Entity; text: Entity; hit: Entity; figures: Figure[]; key: string; faceOwner: string; owner: string }
 const slots: PenSlot[] = []
 const viewMutation = new Map<Entity, string>() // figure root -> its mutation id, for the particle pool
 let clock = 0
@@ -68,13 +73,37 @@ const cutout = (src: string, c: Color3) => ({
   castShadows: false
 })
 
+// Built when a pen first needs one more (player report, 25 Dec), so eight pens do not each hold entities for 18.
+function buildFigure(): Figure {
+  const root = engine.addEntity()
+  Transform.create(root, { position: hidden })
+  const body = engine.addEntity()
+  Transform.create(body, { parent: root })
+  const head = engine.addEntity()
+  Transform.create(head, { parent: root })
+  MeshRenderer.setSphere(head)
+  const tag = engine.addEntity()
+  Transform.create(tag, { position: hidden, scale: tagsShown ? Vector3.One() : Vector3.Zero() })
+  TextShape.create(tag, { text: '', fontSize: 1.8, textColor: Color4.White(), outlineWidth: 0.2, outlineColor: Color4.create(0.1, 0.06, 0.03, 1) })
+  Billboard.create(tag, { billboardMode: BillboardMode.BM_Y })
+  const skin = engine.addEntity() // KJ's model, a child of the root (the greybox body stays the stand-in for a creature without one)
+  Transform.create(skin, { parent: root, scale: Vector3.create(0, 0, 0) })
+  const dark = engine.addEntity() // the toon's black outline shell, round the model (KJ, 26 Nov: the pen's creatures lacked the toon look)
+  Transform.create(dark, { parent: root, scale: Vector3.create(0, 0, 0) })
+  const tap = engine.addEntity() // your own residents: tap for a polaroid
+  Transform.create(tap, { position: hidden })
+  return { root, body, head, tag, skin, dark, tap, near: true, fresh: false, home: { root: hidden, tag: hidden, tap: hidden } }
+}
+
 function buildPen(i: number): PenSlot {
   const pen = pens[i]
+  const fence: Entity[] = []
   const box = (pos: Vector3, scale: Vector3) => {
     const e = engine.addEntity()
     Transform.create(e, { position: pos, scale })
     MeshRenderer.setBox(e)
     paint(e, WOOD)
+    fence.push(e)
   }
   const [x0, x1, z0, z1] = [pen.x - pen.w / 2, pen.x + pen.w / 2, pen.z - pen.d / 2, pen.z + pen.d / 2]
   for (const [x, z] of [[x0, z0], [x1, z0], [x0, z1], [x1, z1]]) box(Vector3.create(x, 0.6, z), Vector3.create(0.2, 1.2, 0.2)) // corner posts
@@ -100,27 +129,6 @@ function buildPen(i: number): PenSlot {
   // A tap target over the plaque (a billboard has no collider of its own here): tap to admire.
   const hit = engine.addEntity()
   Transform.create(hit, { position: hidden, scale: Vector3.create(3.2, 1.3, 0.3) })
-  const figures: Figure[] = []
-  for (let k = 0; k < PER_PEN; k++) {
-    const root = engine.addEntity()
-    Transform.create(root, { position: hidden })
-    const body = engine.addEntity()
-    Transform.create(body, { parent: root })
-    const head = engine.addEntity()
-    Transform.create(head, { parent: root })
-    MeshRenderer.setSphere(head)
-    const tag = engine.addEntity()
-    Transform.create(tag, { position: hidden })
-    TextShape.create(tag, { text: '', fontSize: 1.8, textColor: Color4.White(), outlineWidth: 0.2, outlineColor: Color4.create(0.1, 0.06, 0.03, 1) })
-    Billboard.create(tag, { billboardMode: BillboardMode.BM_Y })
-    const skin = engine.addEntity() // KJ's model, a child of the root (the greybox body stays the stand-in for a creature without one)
-    Transform.create(skin, { parent: root, scale: Vector3.create(0, 0, 0) })
-    const dark = engine.addEntity() // the toon's black outline shell, round the model (KJ, 26 Nov: the pen's creatures lacked the toon look)
-    Transform.create(dark, { parent: root, scale: Vector3.create(0, 0, 0) })
-    const tap = engine.addEntity() // your own residents: tap for a polaroid
-    Transform.create(tap, { position: hidden })
-    figures.push({ root, body, head, tag, skin, dark, tap, near: true, fresh: false, home: { root: hidden, tag: hidden, tap: hidden } })
-  }
   // The larder crate, in the pen's south-east corner (your own pen only, once the Sanctuary is built): tap to store or take bait.
   // `crate` is an unseen box for taps and bumps; KJ's pantry crate (14 Dec) is fitted into it, standing on the ground.
   const crate = engine.addEntity()
@@ -128,19 +136,7 @@ function buildPen(i: number): PenSlot {
   const crateModel = engine.addEntity()
   Transform.create(crateModel, { parent: crate, position: Vector3.create((-CRATE_MID_X * CRATE_SCALE) / CRATE.w, -0.5, 0), scale: Vector3.create(CRATE_SCALE / CRATE.w, CRATE_SCALE / CRATE.h, CRATE_SCALE / CRATE.d) })
   GltfContainer.create(crateModel, { src: 'assets/scene/Models/PantryCrate.glb', visibleMeshesCollisionMask: ColliderLayer.CL_NONE, invisibleMeshesCollisionMask: ColliderLayer.CL_NONE })
-  return { crate, plaque, face, ring, text, hit, figures, key: '', faceOwner: '\u0000', owner: '' }
-}
-
-// Where resident k stands in pen i: a loose grid, nudged so it does not look planted.
-function standAt(i: number, k: number): { x: number; z: number } {
-  const pen = pens[i]
-  const cols = 3
-  const rows = Math.ceil(PER_PEN / cols)
-  const jitter = (n: number) => ((Math.sin(n * 12.9898) * 43758.5453) % 1) * 0.6
-  return {
-    x: pen.x - pen.w / 2 + (((k % cols) + 0.5) / cols) * pen.w + jitter(k + i * 7 + 1),
-    z: pen.z - pen.d / 2 + ((Math.floor(k / cols) + 0.5) / rows) * pen.d + jitter(k + i * 7 + 5)
-  }
+  return { fence, crate, plaque, face, ring, text, hit, figures: [], key: '', faceOwner: '\u0000', owner: '' }
 }
 
 // Only your own pen and the nearest other one show their creatures (KJ, 27 Nov: eight full pens at once is too much for a phone). The
@@ -148,6 +144,7 @@ function standAt(i: number, k: number): { x: number; z: number } {
 const SWITCH_M = 4
 let neighbour = -1
 let drawn = new Set<number>()
+let allMine = false
 function choosePens(me: { x: number; z: number } | null) {
   const mine = client.pens.find((p) => p.address === client.record?.address.toLowerCase())?.pen
   const away = (i: number) => (me ? Math.hypot(me.x - pens[i].x, me.z - pens[i].z) : i)
@@ -155,6 +152,7 @@ function choosePens(me: { x: number; z: number } | null) {
   const nearest = others.sort((a, b) => away(a) - away(b))[0]
   if (!others.includes(neighbour) || (nearest !== undefined && away(nearest) + SWITCH_M < away(neighbour))) neighbour = nearest ?? -1
   drawn = new Set([mine ?? -1, neighbour])
+  if (me) allMine = mine !== undefined && !!pens[mine] && away(mine) < ALL_MINE_M + (allMine ? ALL_MINE_SLACK_M : 0)
 }
 
 // What each pen should show: its keeper (yours from your own record, so a new resident appears at once) or nobody.
@@ -181,12 +179,18 @@ function refreshPen(i: number, s: PenSlot, me: { x: number; z: number } | null) 
   const mine = !!v && v.address === client.record?.address.toLowerCase()
   const unbuilt = mine && !hasSanctuary(client.record) // reset or new: the pen is assigned but not bought yet
   const show = drawn.has(i)
-  const key = v ? `${show}|${v.address}|${v.name}|${v.residents.map((r) => `${r.id}:${r.mutation ?? ''}:${Math.round(r.weightKg)}`).join(',')}|${unbuilt}|${mine}|${mine ? larderCapacity(client.record) : 0}` : 'empty'
+  // Your own keep their places (one out for a walk leaves a gap, the first ones are those seen from afar); another scholar's newest show.
+  const own = mine ? (client.record?.residents ?? []) : []
+  const count = mine && allMine ? own.length : PER_PEN
+  const places = mine ? Math.max(capacityOf(client.record), own.length) : PER_PEN
+  const key = v ? `${show}|${count}|${own.length}|${mine ? capacityOf(client.record) : 0}|${places}|${v.address}|${v.name}|${v.residents.map((r) => `${r.id}:${r.mutation ?? ''}:${Math.round(r.weightKg)}`).join(',')}|${unbuilt}|${mine}|${mine ? larderCapacity(client.record) : 0}` : 'empty'
   if (key !== s.key) {
     s.key = key
     s.owner = v?.address ?? ''
     const behind = !!site.building && pen.z > site.building[3] // a pen behind the Academy: its plate faces away from the wall
-    const plaqueAt = Vector3.create(pen.x, 2.6, pen.z + (behind ? 1 : -1) * (pen.d / 2 + 0.4))
+    for (const e of s.fence) mine && !unbuilt ? Material.setPbrMaterial(e, FENCE_MINE) : paint(e, WOOD)
+    const plaqueAt = Vector3.create(pen.x, mine ? 3.3 : 2.6, pen.z + (behind ? 1 : -1) * (pen.d / 2 + 0.4))
+    Transform.getMutable(s.plaque).scale = mine ? Vector3.create(1.2, 1.2, 1.2) : Vector3.create(0.75, 0.75, 0.75)
     Transform.getMutable(s.plaque).position = plaqueAt // an empty pen keeps a plaque that says what a Sanctuary is (KJ, 11 Dec)
     const crateOn = mine && !unbuilt && larderCapacity(client.record) > 0 // only once the Pantry crate is bought (KJ, 25 Nov: it was unclear whether I had one)
     const corner = { x: pen.x + pen.w / 2 - CRATE.w / 2 - 0.4, z: pen.z + pen.d / 2 - CRATE.d / 2 - 0.4 }
@@ -199,7 +203,7 @@ function refreshPen(i: number, s: PenSlot, me: { x: number; z: number } | null) 
       pointerEventsSystem.onPointerDown({ entity: s.crate, opts: { button: InputAction.IA_POINTER, hoverText: 'Pantry crate', maxDistance: 8, showFeedback: true } }, oncePerTap(openLarder))
     } else MeshCollider.deleteFrom(s.crate)
     Transform.getMutable(s.hit).position = v && !mine ? plaqueAt : hidden
-    TextShape.getMutable(s.text).text = v ? (unbuilt ? `Buy a Sanctuary from ${keeperAt('upgrades')?.name ?? 'the shopkeeper'}\nto house your friends.\n${sanctuaryPrice} Guineas` : mine ? 'Your Sanctuary' : `${v.name || 'A scholar'}'s Sanctuary`) : 'A Sanctuary\nBefriend creatures and raise them here.'
+    TextShape.getMutable(s.text).text = v ? (unbuilt ? `Buy a Sanctuary from ${keeperAt('upgrades')?.name ?? 'the shopkeeper'}\nto house your friends.\n${sanctuaryPrice} Guineas` : mine ? `Your Sanctuary\n${own.length} of ${capacityOf(client.record)} friends` : `${v.name || 'A scholar'}'s Sanctuary`) : 'A Sanctuary\nBefriend creatures and raise them here.'
     Material.setBasicMaterial(s.ring, cutout(IMG('circleRing.png'), mine ? RING_MINE : RING_OTHER))
     pointerEventsSystem.removeOnPointerDown(s.hit)
     if (v && !mine) {
@@ -207,9 +211,11 @@ function refreshPen(i: number, s: PenSlot, me: { x: number; z: number } | null) 
       const owner = v.address
       pointerEventsSystem.onPointerDown({ entity: s.hit, opts: { button: InputAction.IA_POINTER, hoverText: 'Admire', maxDistance: 14, showFeedback: true } }, oncePerTap(() => room.send('admire', { owner })))
     } else MeshCollider.deleteFrom(s.hit)
-    const list = show ? (v?.residents ?? []).slice(-PER_PEN) : []
+    const list: (Pick<Resident, 'id' | 'creature' | 'rarity' | 'weightKg' | 'mutation'> | undefined)[] = !show ? [] : mine ? own.slice(0, count).map((r) => (residentOut(r.id) ? undefined : r)) : (v?.residents ?? []).slice(-PER_PEN)
+    while (s.figures.length < list.length) s.figures.push(buildFigure())
     s.figures.forEach((f, k) => {
       const r = list[k]
+      for (const [id, held] of figureOf) if (held.f === f) figureOf.delete(id) // whoever stood here before
       if (r) figureOf.set(r.id, { f, creature: r.creature })
       const def = r && creatures.find((c) => c.id === r.creature)
       pointerEventsSystem.removeOnPointerDown(f.tap)
@@ -229,7 +235,7 @@ function refreshPen(i: number, s: PenSlot, me: { x: number; z: number } | null) 
       const g = def.model.greybox
       const m = mutationById(r.mutation)
       const size = scaleForWeight(def, r.weightKg) * (m?.scale ?? 1)
-      const at = standAt(i, k)
+      const at = standAt(i, k, places)
       Object.assign(Transform.getMutable(f.root), { position: Vector3.create(at.x, 0.06, at.z), scale: Vector3.create(size, size, size) })
       Object.assign(Transform.getMutable(f.body), { position: Vector3.create(0, g.scale[1] / 2, 0), scale: Vector3.create(...g.scale) })
       Object.assign(Transform.getMutable(f.head), { position: Vector3.create(0, g.scale[1] * 0.85, g.scale[2] * 0.55), scale: Vector3.create(0.4, 0.4, 0.4) })
@@ -286,7 +292,7 @@ function refreshPen(i: number, s: PenSlot, me: { x: number; z: number } | null) 
       ts.textColor = tint
       f.home = { root: Transform.get(f.root).position, tag: Transform.get(f.tag).position, tap: mine ? Transform.get(f.tap).position : hidden }
       f.fresh = true // just redrawn: its outline is judged again
-      staged = false // a pen redrawn during a photograph is cleared again
+      redrawn = true // a pen redrawn during a photograph is cleared again
     })
   }
   // The keeper's picture, fetched only once someone is near the pen.
@@ -309,6 +315,7 @@ function refreshPen(i: number, s: PenSlot, me: { x: number; z: number } | null) 
 // While it is taken the sitter turns to face you (stage below).
 let posing: { root: Entity; yaw: number } | null = null
 let staged = false
+let redrawn = false
 let tagsShown = true
 function stage() {
   if (nametagsShown() !== tagsShown) {
@@ -316,11 +323,12 @@ function stage() {
     const k = tagsShown ? 1 : 0
     for (const s of slots) for (const f of s.figures) Transform.getMutable(f.tag).scale = Vector3.create(k, k, k)
   }
-  const on = shooting()
+  const on = shooting() || pointed !== null
   if (!on) posing = null
-  if (on === staged) return
+  if (on === staged && !redrawn) return // redrawn: setting staged back instead left the other pens' creatures hidden for good
   staged = on
-  // During any photograph only its sitter stands: no other resident, in any pen, gets into the picture. After it, all go back.
+  redrawn = false
+  // During any photograph (and while one is pointed out) only its sitter stands: no other resident, in any pen, gets into the picture. After it, all go back.
   for (const s of slots) {
     for (const f of s.figures) {
       Transform.getMutable(f.root).position = on && f.root !== posing?.root ? hidden : f.home.root
@@ -355,19 +363,64 @@ function fullNode(spawnId: string): Node {
     ]
   }
 }
+// Which one is it? Its picture, size and time here, as its care card says them (player report, 25 Dec: "Mothman, Mothman, Mothman").
+function aboutOf(r: Resident): string {
+  const days = Math.floor((serverNow() - r.keptAt) / 86_400_000)
+  return `${stageOf(r.creature, r.weightKg).name} · ${Math.round(r.weightKg)} kg · ${days < 1 ? 'new today' : days === 1 ? 'here 1 day' : `here ${days} days`}`
+}
+// While the player is asked about one, the camera shows that one alone, under a big arrow (KJ, 25 Dec: a glow and a nametag were not clear enough).
+let asked: { id: string; node: Node } | null = null
+let pointed: Figure | null = null
+let arrow: Entity | null = null
+const ARROW_M = 1.3 // from the top of its head to the top of the arrow, its bob included
+function makeArrow(): Entity {
+  const e = engine.addEntity()
+  Transform.create(e, { position: hidden })
+  for (const [y, h, bottom, top] of [[0.25, 0.5, 0, 0.42], [0.72, 0.45, 0.16, 0.16]]) {
+    const part = engine.addEntity()
+    Transform.create(part, { parent: e, position: Vector3.create(0, y, 0), scale: Vector3.create(1, h, 1) })
+    MeshRenderer.setCylinder(part, bottom, top)
+    Material.setPbrMaterial(part, { ...FENCE_MINE, emissiveIntensity: 1.5, castShadows: false })
+  }
+  return e
+}
+function pointOut() {
+  if (asked && talkNode() !== asked.node) asked = null
+  const f = (asked && figureOf.get(asked.id)?.f) || null
+  const here = f && f.home.root !== hidden ? f : null
+  if (here !== pointed) {
+    if (pointed) {
+      endCloseUp()
+      if (arrow) Transform.getMutable(arrow).position = hidden
+    }
+    pointed = here
+    if (here) {
+      const at = here.home.root
+      const pen = pens[myPen() ?? 0]
+      const away = Math.hypot(pen.x - at.x, pen.z - at.z)
+      const dir = away > 0.5 ? { x: (pen.x - at.x) / away, z: (pen.z - at.z) / away } : { x: 0, z: -1 } // from the middle of the pen, so no plaque or fence is in the way
+      const box = Transform.get(here.tap).scale // its size, as drawn
+      posing = { root: here.root, yaw: (Math.atan2(dir.x, dir.z) * 180) / Math.PI }
+      closeUp(at, dir, box.y + ARROW_M, box.x / 2)
+    }
+  }
+  if (!here) return
+  arrow ??= makeArrow()
+  Transform.getMutable(arrow).position = Vector3.create(here.home.root.x, Transform.get(here.tap).scale.y + 0.2 + Math.abs(Math.sin(Date.now() / 260)) * 0.15, here.home.root.z)
+}
 function letGoNode(spawnId: string): Node {
   return {
     text: 'Who goes back to the wild?',
     choices: [
-      ...(client.record?.residents ?? []).filter((r) => !residentOut(r.id)).map((r): Choice => ({ label: residentName(r), go: () => sureNode(spawnId, r) })),
+      ...(client.record?.residents ?? []).filter((r) => !residentOut(r.id)).map((r): Choice => ({ label: residentName(r), sub: aboutOf(r), pic: albumSrc(r.creature, looksOf(r)[0]), go: () => sureNode(spawnId, r) })),
       { label: 'Back', go: () => fullNode(spawnId) }
     ]
   }
 }
 // Asked twice: it cannot be undone.
 function sureNode(spawnId: string, r: Resident): Node {
-  return {
-    text: `Let your ${residentName(r)} go? You cannot call it back.`,
+  const node: Node = {
+    text: `Let this ${residentName(r)} go? You cannot call it back.\n${aboutOf(r)}`,
     choices: [
       { label: 'Let it go', go: () => {
         if (!sendIntent({ type: 'release', residentId: r.id })) return { text: 'Not just now.' }
@@ -377,6 +430,8 @@ function sureNode(spawnId: string, r: Resident): Node {
       { label: 'Keep it', go: () => letGoNode(spawnId) }
     ]
   }
+  asked = { id: r.id, node }
+  return node
 }
 
 // Leading your companion into your own pen keeps it (a newly befriended one moves in; a resident back from a walk
@@ -453,6 +508,39 @@ function keepInStep(dt: number) {
   }
 }
 
+// Over your own pen: the Sanctuary sign in a gold ring, high enough to find from across the grounds. It grows with the distance, so it reads the
+// same from afar, and is put away once you are at the pen or taking a photograph.
+const MARK_NEAR_M = 13
+let mark: Entity | null = null
+function markMine(me: { x: number; z: number } | null) {
+  const pen = hasSanctuary(client.record) ? pens[myPen() ?? -1] : undefined
+  const away = pen && me ? Math.hypot(me.x - pen.x, me.z - pen.z) : 0
+  if (!mark) {
+    if (!pen) return
+    mark = engine.addEntity()
+    Transform.create(mark, { position: hidden })
+    Billboard.create(mark, { billboardMode: BillboardMode.BM_Y })
+    Material.setBasicMaterial(plane(mark, Vector3.Zero(), Vector3.One()), cutout(IMG('circleRing.png'), RING_MINE))
+    Material.setBasicMaterial(plane(mark, Vector3.create(0, 0, -0.05), Vector3.create(0.62, 0.62, 0.62)), cutout(IMG('icons/sanctuary.png'), RING_MINE))
+  }
+  const size = pen && away > MARK_NEAR_M && !shooting() ? Math.round(Math.min(6, Math.max(2, away / 14)) * 5) / 5 : 0 // in steps, so it is not rewritten every frame
+  const t = Transform.get(mark)
+  if (t.scale.x === size && (size === 0 || (t.position.x === pen!.x && t.position.z === pen!.z))) return
+  Object.assign(Transform.getMutable(mark), { position: size > 0 ? Vector3.create(pen!.x, 5.5 + size / 2, pen!.z) : hidden, scale: Vector3.create(size, size, size) })
+}
+
+// Given another pen than last time: say so once the screen is free, and lead the way.
+const MOVED_FRESH_MS = 180_000
+let movedTold = 0
+function tellMoved() {
+  const at = client.record?.penMovedAt ?? 0
+  if (at === 0 || at === movedTold || myPen() === undefined || !screenFree()) return
+  movedTold = at
+  if (serverNow() - at > MOVED_FRESH_MS) return // from an earlier visit
+  showTitleCard('THIS WAY TO YOUR SANCTUARY', 'It may have moved. All your friends are safe.', 'sanctuary')
+  leadToPen()
+}
+
 function update(dt: number) {
   const me = playerXZ()
   act()
@@ -460,6 +548,9 @@ function update(dt: number) {
   choosePens(me)
   slots.forEach((s, i) => refreshPen(i, s, me))
   leadHome(me)
+  markMine(me)
+  pointOut()
+  tellMoved()
   stage()
   const fx: FxTarget[] = []
   slots.forEach((s) =>

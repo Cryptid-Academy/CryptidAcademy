@@ -122,12 +122,40 @@ describe('the Sanctuary, phase 2', () => {
 
 describe('together (phase 3)', () => {
   const { admireSanctuary, partyShare } = require('../src/server/state/rules') as typeof import('../src/server/state/rules')
-  const { freePen, pens } = require('../shared/sanctuary') as typeof import('../shared/sanctuary')
+  const { choosePen, freePen, pens } = require('../shared/sanctuary') as typeof import('../shared/sanctuary')
 
-  it('pens go to the lowest free one, and run out', () => {
-    expect(freePen([])).toBe(0)
-    expect(freePen([0, 2])).toBe(1)
+  it('pens in front of the Academy go first, and run out', () => {
+    for (const r of [0, 0.3, 0.6, 0.99]) expect(freePen([], () => r)).toBeLessThan(4)
+    expect(freePen([0, 2, 3], () => 0.99)).toBe(1)
+    expect(freePen([0, 1, 2, 3], () => 0)).toBe(4)
     expect(freePen(pens.map((_, i) => i))).toBeUndefined()
+  })
+
+  it('a returning scholar has the pen they had; another only if it is taken, and then they are told (a player, 25 Dec)', () => {
+    const rec = newRecord('0xaaa', NOW)
+    expect(choosePen(rec, [], () => 0)).toEqual({ pen: 0, moved: false }) // nobody at home yet: nothing to tell
+    addResident(rec, creature(), NOW)
+    expect(choosePen(rec, [], () => 0)?.moved).toBe(true) // from before pens were written down
+    rec.pen = 5
+    expect(choosePen(rec, [0, 1])).toEqual({ pen: 5, moved: false })
+    expect(choosePen(rec, [5], () => 0)).toEqual({ pen: 0, moved: true })
+    rec.pen = 99 // a layout with fewer pens
+    expect(choosePen(rec, [], () => 0)).toEqual({ pen: 0, moved: true })
+    expect(choosePen(rec, pens.map((_, i) => i))).toBeNull()
+  })
+
+  it('every resident has a place of its own inside the pen, clear of the pantry crate, at every size (player report, 25 Dec: 15 rooms, 6 shown)', () => {
+    const { standAt } = require('../shared/sanctuary') as typeof import('../shared/sanctuary')
+    for (let count = 1; count <= 24; count++) {
+      pens.forEach((pen, i) => {
+        const at = Array.from({ length: count }, (_, k) => standAt(i, k, count))
+        at.forEach((a, k) => {
+          expect(Math.abs(a.x - pen.x) < pen.w / 2 && Math.abs(a.z - pen.z) < pen.d / 2).toBe(true)
+          if (count > sanctuary.capacity) expect(a.x > pen.x + pen.w / 2 - 3.4 && a.z > pen.z + pen.d / 2 - 1.65).toBe(false) // the crate's corner
+          at.slice(k + 1).forEach((b) => expect(Math.hypot(a.x - b.x, a.z - b.z)).toBeGreaterThan(1.2))
+        })
+      })
+    }
   })
 
   it('admiring a Sanctuary pays both, once per Sanctuary per day, never your own', () => {

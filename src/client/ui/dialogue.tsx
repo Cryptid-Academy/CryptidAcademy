@@ -8,7 +8,7 @@ import { isMobile } from '@dcl/sdk/platform'
 import { setTyping } from '../sfx'
 import ReactEcs, { UiEntity } from '@dcl/sdk/react-ecs'
 import { Color4 } from '@dcl/sdk/math'
-import { engine, UiCanvasInformation } from '@dcl/sdk/ecs'
+import { engine, InputAction, inputSystem, PointerEventType, UiCanvasInformation } from '@dcl/sdk/ecs'
 import { currentGoal } from '../../../shared/goals'
 import keepersJson from '../../../shared/data/keepers.json'
 import { KeeperDef } from '../../../shared/types'
@@ -31,7 +31,7 @@ export type Choice = { label: string; sub?: string; item?: string; glyph?: IconN
 // A row of small picture cards above the line: things found and still to find.
 export type Tiles = { title: string; items: { top: string; bottom: string; glyph: IconName; done: boolean }[] }
 // across: the choices stand side by side, picture over words, instead of one under another. pic: a full picture on an across card
-// (KJ, 11 Dec: the creature's portrait and its name to pick from, not a description), and the cards grow to hold it.
+// (KJ, 11 Dec: the creature's portrait and its name to pick from, not a description), and the cards grow to hold it; on a row, a small one on the left.
 export type Node = { who?: string; text: string; tiles?: Tiles; across?: boolean; choices?: Choice[]; next?: () => Node | null; enter?: () => void }
 
 const talk = { who: '', node: null as Node | null, since: 0, page: 0, onEnd: null as (() => void) | null, at: null as { x: number; z: number } | null }
@@ -75,6 +75,40 @@ function go(next: Node | null) {
   if (next) show(next)
   else endTalk()
 }
+
+// The buttons, shared by a tap and a key. The first press finishes a line still being typed, the next one moves on (playtest 15 Dec).
+const stillTyping = (node: Node) => Date.now() - talk.since < node.text.length * TYPE_MS
+const finishLine = (node: Node) => void (talk.since = Date.now() - node.text.length * TYPE_MS)
+function skipTalk() {
+  if (!talk.node) return
+  if (stillTyping(talk.node)) return finishLine(talk.node)
+  skips++
+  endTalk()
+}
+function nextLine() {
+  if (talk.node && ready()) go(talk.node.next ? talk.node.next() : null)
+}
+
+// Keys on a computer (KJ, 25 Dec): E for Next, Done or a lone button, F for Skip, each with its hint. A real choice stays a click, so a quick
+// E cannot let a creature go or spend Guineas.
+const keyed = (label: string, key: 'E' | 'F') => (isMobile() ? label : `${label} [${key}]`)
+let keyAt = 0
+export const talkNode = () => talk.node
+// E also takes a photograph and offers food: not with a press meant for a conversation, nor the one that just closed it.
+export const talkHasKey = () => talking() || Date.now() - keyAt < 250
+function keys() {
+  const node = talk.node
+  if (!node || isMobile() || !ready() || !panelShowing('dialogue')) return
+  const down = (action: InputAction) => inputSystem.isTriggered(action, PointerEventType.PET_DOWN)
+  if (down(InputAction.IA_PRIMARY)) {
+    keyAt = Date.now()
+    if (stillTyping(node)) return finishLine(node)
+    const all = node.choices ?? []
+    if (all.length === 0) press('talkNext', nextLine)()
+    else if (all.length === 1) press(node.across ? 'across0' : 'talk0', () => go(all[0].go()))()
+  } else if (down(InputAction.IA_SECONDARY)) press('talkSkip', skipTalk)()
+}
+engine.addSystem(keys)
 
 const SIZES = {
   desktop: { left: '33%', width: '60%', bottom: '4%', pad: 16, name: 26, nameH: 36, text: 26, lineH: 34, textW: 1000, choice: 23, subSize: 16, btnH: 62, gap: 8, skipW: 110, tileTitle: 22, tileIcon: 30, tileLine: 20, acrossH: 112 },
@@ -141,8 +175,9 @@ export function DialogueBox() {
   const height = S.pad * 2 + S.nameH + tilesH + textH + 14 + rows * rowH + tallerBy + (across && !typing ? cardH + S.gap : 0)
   const who = node.who ?? talk.who
   const finish = () => {
-    if (typing) talk.since = Date.now() - node.text.length * TYPE_MS
+    if (typing) finishLine(node)
   }
+  const name = (c: Choice) => (all.length === 1 ? keyed(c.label, 'E') : c.label)
   return (
     <UiEntity
       uiTransform={{ positionType: 'absolute', position: { bottom: S.bottom as Pct, left: S.left as Pct }, width: S.width as Pct, minHeight: height, padding: S.pad, borderRadius: 4, borderWidth: 3, borderColor: GOLD, flexDirection: 'column' }}
@@ -154,8 +189,8 @@ export function DialogueBox() {
         <UiEntity uiTransform={{ width: '70%', height: S.nameH }}>
           <Text value={who} size={S.name} color={GOLD} height={S.nameH} />
         </UiEntity>
-        <UiEntity uiTransform={{ width: S.skipW, height: S.nameH, borderRadius: 6, ...raised(INK, 2, 'talkSkip'), alignItems: 'center', justifyContent: 'center' }} uiBackground={{ color: tapped('talkSkip', PANEL) }} onMouseDown={press('talkSkip', () => { if (typing) return finish() /* the first tap finishes the line, the next one skips (playtest 15 Dec) */; skips++; endTalk() })}>
-          <Text value="Skip" size={S.subSize + 2} color={INK} height={S.nameH} align="middle-center" />
+        <UiEntity uiTransform={{ width: S.skipW, height: S.nameH, borderRadius: 6, ...raised(INK, 2, 'talkSkip'), alignItems: 'center', justifyContent: 'center' }} uiBackground={{ color: tapped('talkSkip', PANEL) }} onMouseDown={press('talkSkip', skipTalk)}>
+          <Text value={keyed('Skip', 'F')} size={S.subSize + 2} color={INK} height={S.nameH} align="middle-center" />
         </UiEntity>
       </UiEntity>
       {node.tiles && (
@@ -186,7 +221,7 @@ export function DialogueBox() {
             >
               {c.pic && <UiEntity uiTransform={{ width: Math.round(cardH * 0.62), height: Math.round(cardH * 0.62), borderRadius: 6, flexShrink: 0 }} uiBackground={{ textureMode: 'stretch', texture: { src: c.pic } }} />}
               {c.glyph && !c.pic && <Icon name={c.glyph} size={Math.round(S.acrossH * 0.4)} color={c.tint ?? GOLD} />}
-              <Text value={c.label} size={S.choice} color={INK} height={Math.round(S.acrossH * 0.28)} align="middle-center" />
+              <Text value={name(c)} size={S.choice} color={INK} height={Math.round(S.acrossH * 0.28)} align="middle-center" />
               {c.sub && <Text value={c.sub} size={S.subSize} color={FADED} height={Math.round(S.acrossH * 0.2)} align="middle-center" />}
             </UiEntity>
           ))}
@@ -201,10 +236,11 @@ export function DialogueBox() {
             onMouseDown={press(`talk${i}`, () => ready() && go(c.go()))}
           >
             <UiEntity uiTransform={{ width: '100%', height: '100%', flexDirection: 'row', alignItems: 'center' }}>
-              {c.item && <ItemIcon id={c.item} size={S.btnH - 14} />}
-              {c.glyph && !c.item && <Icon name={c.glyph} size={S.btnH - 14} color={c.tint ?? GOLD} />}
-              <UiEntity uiTransform={{ width: c.item || c.glyph ? '80%' : '100%', flexDirection: 'column', margin: { left: c.item || c.glyph ? 10 : 0 }, justifyContent: 'center', flexShrink: 1 }}>
-                <Text value={c.label} size={S.choice} color={INK} height={c.sub ? Math.round(S.btnH * 0.55) : S.btnH} />
+              {c.pic && <UiEntity uiTransform={{ width: S.btnH - 10, height: S.btnH - 10, borderRadius: 6, flexShrink: 0 }} uiBackground={{ textureMode: 'stretch', texture: { src: c.pic } }} />}
+              {c.item && !c.pic && <ItemIcon id={c.item} size={S.btnH - 14} />}
+              {c.glyph && !c.item && !c.pic && <Icon name={c.glyph} size={S.btnH - 14} color={c.tint ?? GOLD} />}
+              <UiEntity uiTransform={{ width: c.item || c.glyph || c.pic ? '80%' : '100%', flexDirection: 'column', margin: { left: c.item || c.glyph || c.pic ? 10 : 0 }, justifyContent: 'center', flexShrink: 1 }}>
+                <Text value={name(c)} size={S.choice} color={INK} height={c.sub ? Math.round(S.btnH * 0.55) : S.btnH} />
                 {c.sub && <Text value={c.sub} size={S.subSize} color={FADED} height={subH(c)} />}
               </UiEntity>
             </UiEntity>
@@ -216,8 +252,8 @@ export function DialogueBox() {
         </UiEntity>
       )}
       {!typing && all.length === 0 && (
-        <UiEntity uiTransform={{ width: '100%', height: S.btnH, margin: { top: S.gap }, borderRadius: 6, ...raised(MAROON, 3, 'talkNext'), alignItems: 'center', justifyContent: 'center', flexShrink: 0 }} uiBackground={{ color: tapped('talkNext', pulse(PANEL, GLOW)) }} onMouseDown={press('talkNext', () => ready() && go(node.next ? node.next() : null))}>
-          <Text value={node.next ? 'Next' : 'Done'} size={S.choice} color={INK} height={S.btnH} align="middle-center" />
+        <UiEntity uiTransform={{ width: '100%', height: S.btnH, margin: { top: S.gap }, borderRadius: 6, ...raised(MAROON, 3, 'talkNext'), alignItems: 'center', justifyContent: 'center', flexShrink: 0 }} uiBackground={{ color: tapped('talkNext', pulse(PANEL, GLOW)) }} onMouseDown={press('talkNext', nextLine)}>
+          <Text value={keyed(node.next ? 'Next' : 'Done', 'E')} size={S.choice} color={INK} height={S.btnH} align="middle-center" />
         </UiEntity>
       )}
     </UiEntity>

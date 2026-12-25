@@ -87,8 +87,8 @@ describe('the arrows and the props', () => {
       expect(pathClear(path, [a, b])).toBe(true)
     }
   })
-  it('go round every courtyard podium', () => {
-    for (const [x, z] of site.podiums) {
+  it('go round every courtyard podium and stand', () => {
+    for (const [x, z] of [...site.podiums, [site.topScholar!.x, site.topScholar!.z], ...site.presents!.filter((p) => p.y !== undefined).map((p) => [p.x, p.z])]) {
       const a = { x, z: z - 3.6 }
       const b = { x, z: z + 3.6 }
       const path = drawnRoute(a, b)

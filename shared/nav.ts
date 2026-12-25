@@ -63,6 +63,8 @@ export const propRects: Rect[] = [
   ...(site.solids ?? []).map(([x0, z0, x1, z1]): Rect => [x0, z0, x1, z1]),
   ...benches(),
   ...site.podiums.flatMap(([x, z]) => box({ x, z }, 1.65, 1.65)), // plinth, stone step and plaque
+  ...box(site.topScholar, 1.2, 1.2), // the leader's stand
+  ...(site.presents ?? []).filter((p) => p.y !== undefined).flatMap((p) => box(p, 1.2, 1.2)), // the present on a plinth
   ...box(site.lectern, 1.2, 1.2), // the feedback postbox
   ...box(site.teaUrn, 1.1, 1.1),
   ...box(site.phone, 0.5, 0.5),

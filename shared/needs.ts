@@ -28,6 +28,8 @@ export function creatureMissing(rec: PlayerRecord | null | undefined, wild: Spaw
   if (g.verb === 'sight' && g.creature !== 'any' && g.rarity === null) {
     kinds = rec.creatures[g.creature]?.unlocked ? [g.creature] : []
     fresh = true
+  } else if (g.verb === 'sketch' && g.pose && g.creature !== 'any') {
+    kinds = rec.creatures[g.creature]?.unlocked ? [g.creature] : [] // one already photographed can pose again
   } else if (!hasFriend && (g.verb === 'settle' || g.verb === 'companion' || (g.verb === 'present' && g.rarity === null && !residentToShow(rec)))) {
     kinds = catalogue.map((c) => c.id).filter((id) => befriendableNow(rec, id))
   }

@@ -2,9 +2,9 @@
   "carryLimit": 6,
   "feedbackGuineas": 25,
   "rewards": {
-    "sighting": 5,
-    "identify": 10,
-    "tame": 25
+    "sighting": 4,
+    "identify": 8,
+    "tame": 20
   },
   "firstFindMultiplier": 2,
   "paidCapPerWeek": 20,
@@ -17,7 +17,7 @@
     "placeholder": true
   },
   "offer": {
-    "perfect": 10,
+    "perfect": 8,
     "good": 3,
     "placeholder": true
   }

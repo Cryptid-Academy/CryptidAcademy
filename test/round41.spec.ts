@@ -42,6 +42,6 @@ describe('the golden steps', () => {
   it('come long after the Sanctuary, not straight after the first friend', () => {
     const ids = goals.map((g) => g.id)
     expect(ids.indexOf('g10a_gilded_sample')).toBeGreaterThan(ids.indexOf('g12_tame_mothman'))
-    expect(ids[ids.indexOf('g05p_present') + 1]).toBe('g06_three')
+    expect(ids[ids.indexOf('g05p_present') + 1]).toBe('g06s_second')
   })
 })

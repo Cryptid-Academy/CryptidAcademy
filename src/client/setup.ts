@@ -222,10 +222,11 @@ export function initClient() {
     if (data.refused) {
       if (shouted(data.text)) return // the tap already said it
       playSound('error') // the server refused something the player tried (playtest 13 Nov: no error sound)
+      hud.refusal = data.text
       if (!shoutFor(data.text)) notify(data.text) // a big card replaces the toast; never both
       return
     }
-    notify(data.text)
+    notify(data.text, data.item)
   })
   room.onMessage('spawnTimer', (data) => (client.nextSpawnAt = data.at))
   room.onMessage('adminStatus', (data) => (client.isAdmin = data.on))

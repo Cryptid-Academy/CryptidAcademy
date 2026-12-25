@@ -1,5 +1,5 @@
 {
-  "note": "The Prefect (V1 phase 2): a disapproving staff member who always says what to do next, so a player who skipped the story or lost the thread is never stuck. Stands by the Academy's spawn (standAt = metres from the spawn point). idleHintSeconds: with the goal unchanged and nothing open this long, a notice points the player to the Prefect. wayMs: how long the 3D arrows lead after 'Show me the way', whatever the Settings say. Placeholder name, look and lines for KJ.",
+  "note": "The Prefect (V1 phase 2): a disapproving staff member who always says what to do next, so a player who skipped the story or lost the thread is never stuck. Stands by the Academy's spawn (standAt = metres from the spawn point). stuck: with no progress for firstS (onboarding) or laterS (after it) and the screen free, he says one tip and the way lights up to the exact spot for wayMs; again every againS, at most onboardingMax times a goal, once a goal after onboarding. tips: by goal verb, or a special case (prefect.ts tipKey). Placeholder name, look and lines for KJ.",
   "name": "Prefect Grimsby",
   "body": "male",
   "wearables": [
@@ -23,8 +23,28 @@
     "z": -12
   },
   "yawDeg": 200,
-  "idleHintSeconds": 90,
-  "wayMs": 60000,
+  "stuck": { "firstS": 45, "laterS": 90, "againS": 120, "onboardingMax": 3, "wayMs": 30000 },
+  "tips": {
+    "sample": "Samples lie outside on the grounds. Tap one to pick it up.",
+    "identify": "Take your sample to Mr Quill in the library.",
+    "sketch": "Walk up slowly, then tap the creature to photograph it.",
+    "pose": "Aim your camera and wait. It strikes the pose every few seconds.",
+    "bait": "Tap a plant on the grounds to gather it.",
+    "forage": "Tap a plant on the grounds to gather it.",
+    "tame": "Tap the creature to offer your bait. If it refuses, try another plant.",
+    "noBait": "Gather some bait first. Then offer it to a creature.",
+    "sight": "Walk up to the creature slowly and tap it.",
+    "present": "Bring your friend to Mr Quill in the library.",
+    "companion": "Stay close to your friend and watch what it does.",
+    "saving": "Find creatures and hand in samples to earn Guineas.",
+    "build": "Mr Brasswick sells the Sanctuary. Visit his desk.",
+    "settle": "Walk to your Sanctuary. Your friend will follow you.",
+    "feed": "Go to your Sanctuary and tap your friend to feed it.",
+    "home": "Go to your Sanctuary, tap your friend and choose the camera.",
+    "upgrade": "Mr Brasswick has something you can afford.",
+    "claim": "Your reward is waiting on the quest board.",
+    "away": "Nothing to be found just now. Keep exploring and look again soon."
+  },
   "greet": [
     "Hmph. Lost already?",
     "Scholars must pay attention.",

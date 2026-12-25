@@ -7,7 +7,7 @@ import { openExternalUrl } from '~system/RestrictedActions'
 import { isMobile } from '@dcl/sdk/platform'
 import { photoState } from './world/photoZone'
 import { pouredHearts } from './world/tea'
-import { anyPanelOpen, panelShowing, carriedCount, carryLimit, FADED, GOLD, CREAM, Icon, pulse, IconButton, IconName, INK, MAROON, ON_GOLD, PANEL, PANEL_DIM, PAPER, press, raised, SELECTED, sized, tapped, Text, WARN } from './ui/kit'
+import { anyPanelOpen, panelShowing, carriedCount, carryLimit, FADED, GOLD, CREAM, Icon, pulse, IconButton, IconName, INK, ItemIcon, MAROON, ON_GOLD, PANEL, PANEL_DIM, PAPER, press, raised, SELECTED, sized, tapped, Text, WARN } from './ui/kit'
 import { Color4 } from '@dcl/sdk/math'
 import { site } from '../../shared/layout'
 import { highlightAt } from './highlight'
@@ -44,8 +44,8 @@ import { boardFor, isoWeekKey } from '../../shared/quests'
 import { compassOf, upgrades } from '../../shared/upgrades'
 import { settingsOf } from '../../shared/settings'
 import { currentGoal, fitsPresent, goalCount, guidedStep, ONBOARDING_LAST, residentToShow } from '../../shared/goals'
-import { client, holdingSamples, notify, playerXZ, sendIntent, serverNow } from './state'
-import { compassActive, fullStop, inBeat, needsDrink, tapCompass } from './onboarding'
+import { client, holdingFor, holdingSamples, notify, playerXZ, sendIntent, serverNow } from './state'
+import { compassActive, fullStop, holdingFood, inBeat, needsDrink, tapCompass } from './onboarding'
 import { fullAdvice } from '../../shared/satchel'
 import { deskInReach } from './desks'
 import { openSettings, SettingsBoard } from './ui/settings'
@@ -66,7 +66,7 @@ import { foundNow, myCompanion } from './creatures/creatures'
 // The HUD and every panel. The renderer uses screenInset 'interactable', so the explorer keeps all of it clear of
 // its own HUD (chat, minimap, joystick) on every device. The root fills its area: the phone client clips children
 // to their parent's box, so a size-less root shows nothing there. Panels hide the HUD and show notices themselves.
-export const hud = { notice: '', noticeUntil: 0 }
+export const hud = { notice: '', noticeUntil: 0, noticeItem: '', refusal: '' } // noticeItem: the picture beside it; refusal: the last line that turned the player down
 
 // ---------- The shout (KJ, 13 Nov: "gotta yell the your satchel's full") ----------
 // A refusal that matters shows big and centred, over any open panel, for SHOUT_MS, with a short shake as it lands.
@@ -780,7 +780,9 @@ export function goalText(): string | null {
     const held = Object.entries(client.record?.inventory.samples ?? {}).some(([id, n]) => n > 0 && rarityOf(items.find((i) => i.id === id)) === g.rarity)
     return held ? `${lead}Hand your ${rarityWord(g.rarity)} sample to ${keeperAt('library')?.name ?? 'the keeper'}` : `${lead}${g.text.replace(' and hand it in', '')}`
   }
-  if (g.verb === 'identify' && g.target === 'library' && !holdingSamples()) return `${lead}Explore the grounds to find samples` // the arrows lead to the samples while there is nothing to file
+  if (g.verb === 'feed' && !holdingFood()) return 'Gather food for your friend'
+  if (g.verb === 'identify' && g.creature !== 'any' && holdingFor(g)) return `Take your sample to ${keeperAt('library')?.name ?? 'the library'}`
+  if (g.verb === 'identify' && g.creature === 'any' && g.target === 'library' && !holdingSamples()) return `${lead}Explore the grounds to find samples` // the arrows lead to the samples while there is nothing to file
   // A rare-tier hunt, once a sample of that tier is filed: just the hunt (KJ, 17 Nov).
   if (g.rarity && g.target === 'creature' && readsTier(items, client.record?.identifiedSamples, g.rarity)) return `${lead}${g.text.split(':')[0]}`
   return `${lead}${g.textFound && foundNow() ? g.textFound : g.text}`
@@ -810,11 +812,16 @@ function Toast() {
             padding: { left: 14, right: 14 },
             borderRadius: 6,
             borderWidth: 2,
-            borderColor: GOLD
+            borderColor: GOLD,
+            flexDirection: 'row',
+            alignItems: 'center'
           }}
           uiBackground={{ color: PANEL }}
         >
-          <Text value={hud.notice} size={S.toast} color={INK} height={toastH} align="middle-center" />
+          {hud.noticeItem !== '' && <ItemIcon id={hud.noticeItem} size={Math.round(S.toast * 1.6)} />}
+          <UiEntity uiTransform={{ flexGrow: 1, flexShrink: 1, flexBasis: 0, height: toastH }}>
+            <Text value={hud.notice} size={S.toast} color={INK} height={toastH} align="middle-center" />
+          </UiEntity>
         </UiEntity>
       )}
     </UiEntity>
